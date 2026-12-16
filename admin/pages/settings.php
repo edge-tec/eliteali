@@ -1341,7 +1341,7 @@ function testGlobalPostback() {
       <div class="form-row">
         <div class="form-group">
           <label class="form-check">
-            <input type="checkbox" name="enforce_2fa_admin" <?= s('enforce_2fa_admin', '1') === '1' ? 'checked' : '' ?>>
+            <input type="checkbox" name="enforce_2fa_admin" <?= sChecked('enforce_2fa_admin') ?>>
             <div class="form-check-indicator"></div>
             <span class="form-check-label">Mandatory 2FA for Admins (Recommended)</span>
           </label>

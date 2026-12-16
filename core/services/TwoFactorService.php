@@ -34,8 +34,7 @@ class TwoFactorService {
 
     /**
      * Check whether 2FA is mandatory for a given role.
-     * Admin 2FA is mandatory by default (configurable via setting, default '1').
-     * Manager and Advertiser 2FA are configurable (default '0').
+     * 2FA is optional by default for all roles (configurable via settings, default '0').
      */
     public function isRoleMandatory(string $role, ?callable $settingFn = null): bool {
         $get = $settingFn ?? function(string $k, string $d): string {
@@ -52,7 +51,7 @@ class TwoFactorService {
             }
         };
         return match ($role) {
-            'admin'      => $get('enforce_2fa_admin', '1') === '1',
+            'admin'      => $get('enforce_2fa_admin', '0') === '1',
             'manager'    => $get('enforce_2fa_manager', '0') === '1',
             'advertiser' => $get('enforce_2fa_advertiser', '0') === '1',
             'affiliate'  => $get('enforce_2fa_affiliate', '0') === '1',

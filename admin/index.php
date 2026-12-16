@@ -67,8 +67,12 @@ if ($page === 'impersonate' && isset($_GET['id'])) {
 }
 
 // Enforce mandatory 2FA enrollment before accessing any other admin page
-if (!empty($_SESSION['require_2fa_enrollment']) && $page !== 'security') {
-    redirect('/admin/security');
+if (!empty($_SESSION['require_2fa_enrollment'])) {
+    if (setting('enforce_2fa_admin', '0') !== '1') {
+        unset($_SESSION['require_2fa_enrollment']);
+    } elseif ($page !== 'security') {
+        redirect('/admin/security');
+    }
 }
 
 // Mark notifications read
