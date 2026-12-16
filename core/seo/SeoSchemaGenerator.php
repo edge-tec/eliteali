@@ -9,8 +9,8 @@ class SeoSchemaGenerator {
      * Build schema output based on page meta and custom type
      */
     public static function buildSchema(string $type, array $params = []): array {
-        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://eliteali.com'), '/');
-        $brandName = setting('brand_name', 'eliteali.com');
+        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://mailszo.com'), '/');
+        $brandName = setting('brand_name', 'mailszo.com');
         $logoPath = setting('logo_path', '') ?: '/assets/img/favicon.png';
         $logoUrl = str_starts_with($logoPath, 'http') ? $logoPath : ($siteUrl . '/' . ltrim($logoPath, '/'));
 
@@ -78,7 +78,7 @@ class SeoSchemaGenerator {
                     'dateModified' => $params['updated_at'] ?? date('c'),
                     'author' => [
                         '@type' => 'Person',
-                        'name' => $params['author'] ?? setting('author', 'eliteali.com Team')
+                        'name' => $params['author'] ?? setting('author', 'mailszo.com Team')
                     ],
                     'publisher' => [
                         '@type' => 'Organization',
@@ -114,8 +114,8 @@ class SeoSchemaGenerator {
             case 'FAQ':
             case 'FAQPage':
                 $questions = $params['faq'] ?? [
-                    ['q' => 'What is eliteali.com?', 'a' => 'eliteali.com is an enterprise CPA affiliate network providing exclusive offers and fast payouts.'],
-                    ['q' => 'How to join eliteali.com?', 'a' => 'Sign up for free as an affiliate or advertiser on our platform.']
+                    ['q' => 'What is mailszo.com?', 'a' => 'mailszo.com is an enterprise CPA affiliate network providing exclusive offers and fast payouts.'],
+                    ['q' => 'How to join mailszo.com?', 'a' => 'Sign up for free as an affiliate or advertiser on our platform.']
                 ];
                 $faqList = [];
                 foreach ($questions as $q) {
@@ -138,10 +138,10 @@ class SeoSchemaGenerator {
                 return [
                     '@context' => 'https://schema.org',
                     '@type' => 'HowTo',
-                    'name' => $params['title'] ?? 'How to monetize traffic with eliteali.com',
+                    'name' => $params['title'] ?? 'How to monetize traffic with mailszo.com',
                     'description' => $params['description'] ?? 'Step-by-step guide to starting affiliate campaigns.',
                     'step' => $params['steps'] ?? [
-                        ['@type' => 'HowToStep', 'name' => 'Create Account', 'text' => 'Register on eliteali.com affiliate portal.'],
+                        ['@type' => 'HowToStep', 'name' => 'Create Account', 'text' => 'Register on mailszo.com affiliate portal.'],
                         ['@type' => 'HowToStep', 'name' => 'Choose Offer', 'text' => 'Select top converting CPA offer.'],
                         ['@type' => 'HowToStep', 'name' => 'Get Payouts', 'text' => 'Earn revenue and request payouts.']
                     ]

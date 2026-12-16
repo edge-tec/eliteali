@@ -1,6 +1,6 @@
 <?php
 /**
- * Migration: eliteali.com Advanced In-House Fraud Detection & Prevention Engine
+ * Migration: mailszo.com Advanced In-House Fraud Detection & Prevention Engine
  * Non-destructive, idempotent schema creation for both MySQL and SQLite (tests).
  */
 if (!function_exists('run_migration_v20261203_01')) {
@@ -247,7 +247,7 @@ function run_migration_v20261203_01(?PDO $pdo = null): void {
 }
 
 return [
-    'description' => 'eliteali.com Advanced In-House Fraud Detection & Prevention Engine — IP Intelligence Cache, Threat Intel DB, Fraud Events Telemetry, Scoped Rules, Visitor Velocity Windows, and Clicks risk metadata columns.',
+    'description' => 'mailszo.com Advanced In-House Fraud Detection & Prevention Engine — IP Intelligence Cache, Threat Intel DB, Fraud Events Telemetry, Scoped Rules, Visitor Velocity Windows, and Clicks risk metadata columns.',
     'up'   => [
         fn(?PDO $pdo = null) => run_migration_v20261203_01($pdo),
     ],

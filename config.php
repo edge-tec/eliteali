@@ -8,6 +8,6 @@ define('DB_NAME', 'edgecash');
 define('DB_USER', 'root');
 define('DB_PASS', '');
 define('SITE_URL', '');
-define('SITE_NAME', 'eliteali.com');
+define('SITE_NAME', 'mailszo.com');
 define('APP_KEY', 'change-this-to-a-random-secret-key-32chars');
 define('INSTALLED', false); // Set to true after installation

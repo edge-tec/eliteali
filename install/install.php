@@ -4,7 +4,7 @@ if (file_exists(__DIR__ . '/../config.php')) {
     require_once __DIR__ . '/../config.php';
     if (defined('INSTALLED') && INSTALLED === true) {
         http_response_code(403);
-        exit('eliteali.com is already installed. Remove config.php to reinstall.');
+        exit('mailszo.com is already installed. Remove config.php to reinstall.');
     }
 }
 define('INSTALL_MODE', true);
@@ -45,7 +45,7 @@ if ($step === 2 && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->execute([$_SESSION['install']['admin_user'], $_SESSION['install']['admin_email'], $adminPass, $apiKey]);
 
         $defaults = [
-            'site_name' => $_SESSION['install']['site_name'] ?? 'eliteali.com',
+            'site_name' => $_SESSION['install']['site_name'] ?? 'mailszo.com',
             'site_url' => $_SESSION['install']['site_url'] ?? '',
             'currency' => 'USD',
             'timezone' => 'UTC',
@@ -68,7 +68,7 @@ if ($step === 2 && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $s = $pdo->prepare("INSERT INTO settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)");
         foreach ($defaults as $k => $v) $s->execute([$k, $v]);
 
-        $cfg = "<?php\ndefine('DB_HOST', " . var_export($host, true) . ");\ndefine('DB_PORT', " . var_export((int)$port, true) . ");\ndefine('DB_NAME', " . var_export($name, true) . ");\ndefine('DB_USER', " . var_export($user, true) . ");\ndefine('DB_PASS', " . var_export($pass, true) . ");\ndefine('SITE_URL', " . var_export(rtrim($_SESSION['install']['site_url'] ?? '', '/'), true) . ");\ndefine('SITE_NAME', " . var_export($_SESSION['install']['site_name'] ?? 'eliteali.com', true) . ");\ndefine('APP_KEY', " . var_export(bin2hex(random_bytes(32)), true) . ");\ndefine('INSTALLED', true);\n";
+        $cfg = "<?php\ndefine('DB_HOST', " . var_export($host, true) . ");\ndefine('DB_PORT', " . var_export((int)$port, true) . ");\ndefine('DB_NAME', " . var_export($name, true) . ");\ndefine('DB_USER', " . var_export($user, true) . ");\ndefine('DB_PASS', " . var_export($pass, true) . ");\ndefine('SITE_URL', " . var_export(rtrim($_SESSION['install']['site_url'] ?? '', '/'), true) . ");\ndefine('SITE_NAME', " . var_export($_SESSION['install']['site_name'] ?? 'mailszo.com', true) . ");\ndefine('APP_KEY', " . var_export(bin2hex(random_bytes(32)), true) . ");\ndefine('INSTALLED', true);\n";
         file_put_contents(dirname(__DIR__) . '/config.php', $cfg);
         file_put_contents(__DIR__ . '/installed.lock', date('Y-m-d H:i:s'));
 
@@ -97,7 +97,7 @@ $checks = [
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>eliteali.com – Installer</title>
+<title>mailszo.com – Installer</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
@@ -143,7 +143,7 @@ $checks = [
 <body>
 <div class="installer">
   <div class="logo">
-    <h1>eliteali.com</h1>
+    <h1>mailszo.com</h1>
     <p>CPA Affiliate Tracking Platform</p>
   </div>
   <div class="steps">
@@ -181,7 +181,7 @@ $checks = [
     <form method="POST">
       <div class="form-group">
         <label>Site Name</label>
-        <input type="text" name="site_name" value="eliteali.com" required>
+        <input type="text" name="site_name" value="mailszo.com" required>
       </div>
       <div class="form-group">
         <label>Site URL</label>
@@ -252,7 +252,7 @@ $checks = [
       </svg>
     </div>
     <h2 style="text-align:center">Installation Complete!</h2>
-    <p class="sub" style="text-align:center">eliteali.com has been installed successfully.</p>
+    <p class="sub" style="text-align:center">mailszo.com has been installed successfully.</p>
     <div class="success-detail">
       <p>Login URL</p>
       <strong><?= htmlspecialchars($_SESSION['install']['site_url'] ?? '/') ?></strong>

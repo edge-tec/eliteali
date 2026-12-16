@@ -25,7 +25,7 @@ class SeoSitemapGenerator {
      * Generate master sitemap index (sitemap.xml)
      */
     public static function generateMasterIndex(): string {
-        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://eliteali.com'), '/');
+        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://mailszo.com'), '/');
         $now = date('c');
 
         $subSitemaps = [
@@ -54,7 +54,7 @@ class SeoSitemapGenerator {
      * Generate dynamic sub-sitemaps
      */
     public static function generateSubSitemap(string $type): string {
-        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://eliteali.com'), '/');
+        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://mailszo.com'), '/');
         $pdo = db();
 
         $urls = [];

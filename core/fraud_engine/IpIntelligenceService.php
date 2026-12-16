@@ -540,7 +540,7 @@ class IpIntelligenceService
                 CURLOPT_CONNECTTIMEOUT_MS => 600,
                 CURLOPT_FOLLOWLOCATION => false,
                 CURLOPT_HTTPHEADER     => $headers,
-                CURLOPT_USERAGENT      => 'eliteali.com-FraudEngine/2.0',
+                CURLOPT_USERAGENT      => 'mailszo.com-FraudEngine/2.0',
             ]);
             $raw = curl_exec($ch);
             $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);

@@ -195,7 +195,7 @@ class InvoiceService {
     }
 
     public function renderPrintableHtml(array $invoice, array $advertiser): string {
-        $siteName = function_exists('setting') ? setting('site_name', 'eliteali.com') : 'eliteali.com';
+        $siteName = function_exists('setting') ? setting('site_name', 'mailszo.com') : 'mailszo.com';
         $items = json_decode((string)($invoice['line_items_json'] ?? '[]'), true) ?: [];
         ob_start();
         ?><!DOCTYPE html>

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================
-#   eliteali.com — Hostvra Deployment Script
+#   mailszo.com — Hostvra Deployment Script
 #   Target Directory: /var/www/mailszo.com/public_html
 #   Usage: bash deploy-hostvra.sh
 # =============================================================
@@ -11,7 +11,7 @@ SITE_DIR="/var/www/mailszo.com/public_html"
 REPO_URL="https://github.com/edge-tec/eliteali.git"
 
 echo "============================================"
-echo "  eliteali.com — Hostvra Deployment"
+echo "  mailszo.com — Hostvra Deployment"
 echo "  Target: ${SITE_DIR}"
 echo "============================================"
 echo ""
@@ -113,7 +113,7 @@ echo "  Next Steps on Hostvra:"
 echo "============================================"
 echo "  1. Create a MySQL database & user in Hostvra Panel."
 echo "  2. Open the Web Installer in your browser:"
-echo "       https://eliteali.com/install/install.php"
+echo "       https://mailszo.com/install/install.php"
 echo "     (or https://mailszo.com/install/install.php)"
 echo "  3. Add these 6 Cron Jobs in Hostvra Panel -> Cron Jobs:"
 echo ""

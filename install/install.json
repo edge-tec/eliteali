@@ -1,8 +1,8 @@
 {
-  "_comment": "eliteali.com Auto-Install Configuration. Fill in all required fields then run: php install/auto_install.php OR visit /install/auto_install.php",
+  "_comment": "mailszo.com Auto-Install Configuration. Fill in all required fields then run: php install/auto_install.php OR visit /install/auto_install.php",
 
   "site": {
-    "name": "eliteali.com",
+    "name": "mailszo.com",
     "url": "http://localhost",
     "timezone": "UTC",
     "currency": "USD"

@@ -1,7 +1,7 @@
 {
   "id": "default",
   "name": "Default Dark",
-  "description": "The original eliteali.com dark theme with purple accents",
+  "description": "The original mailszo.com dark theme with purple accents",
   "preview_gradient": "linear-gradient(135deg,#0d1117,#161b27)",
   "accent_color": "#7c3aed",
   "font": "Inter"

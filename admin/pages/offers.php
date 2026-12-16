@@ -912,7 +912,7 @@ if ($action === 'edit' && $id) {
         <hr style="border:none;border-top:1px solid var(--border-color);margin:20px 0">
 
         <h3 style="font-size:14px;margin:0 0 8px">Direct / No-Redirect Tracking (Google / Facebook / TikTok Ads)</h3>
-        <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px">Allow affiliates to track traffic on landing pages via the eliteali.com JavaScript SDK without triggering 302 redirect penalties from ad networks.</p>
+        <p style="font-size:12px;color:var(--text-muted);margin:0 0 12px">Allow affiliates to track traffic on landing pages via the mailszo.com JavaScript SDK without triggering 302 redirect penalties from ad networks.</p>
 
         <label class="form-check">
           <input type="checkbox" name="direct_tracking_enabled" <?= !isset($editOffer['direct_tracking_enabled']) || $editOffer['direct_tracking_enabled'] ? 'checked' : '' ?>>

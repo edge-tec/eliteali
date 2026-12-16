@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCsrf($_POST['csrf'] ?? '')) {
     }
 
     if ($action === 'test_telegram') {
-        $ok = sendManagerTelegramAlert($mgId, 'Test Alert Connected', 'Your Telegram Bot real-time alerts for eliteali.com Manager are working!');
+        $ok = sendManagerTelegramAlert($mgId, 'Test Alert Connected', 'Your Telegram Bot real-time alerts for mailszo.com Manager are working!');
         flash($ok ? 'success' : 'warning', $ok ? 'Test Telegram alert sent!' : 'Could not send Telegram alert. Make sure Admin configured the Telegram Bot Token and your Chat ID is saved & you started the bot.');
         redirect('/manager/profile');
     }

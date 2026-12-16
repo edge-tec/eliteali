@@ -467,7 +467,7 @@ class FraudDetector {
                 CURLOPT_SSL_VERIFYPEER => true,
                 CURLOPT_FOLLOWLOCATION => false,
                 CURLOPT_HTTPHEADER     => $headers,
-                CURLOPT_USERAGENT      => 'eliteali.com/2 FraudDetector',
+                CURLOPT_USERAGENT      => 'mailszo.com/2 FraudDetector',
             ]);
             $body = curl_exec($ch);
             $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);

@@ -203,7 +203,7 @@ class DeliveryQueueService
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_MAXREDIRS      => 3,
             CURLOPT_HTTPHEADER     => $hdrLines,
-            CURLOPT_USERAGENT      => 'eliteali.com-DeliveryQueue/2.0',
+            CURLOPT_USERAGENT      => 'mailszo.com-DeliveryQueue/2.0',
         ];
         if (strtoupper($method) === 'POST') {
             $opts[CURLOPT_POST] = true;

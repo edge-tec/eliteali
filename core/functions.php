@@ -625,7 +625,7 @@ function shortenUrl(string $url, int $affiliateId): ?string {
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_SSL_VERIFYPEER => true,
             CURLOPT_SSL_VERIFYHOST => 2,
-            CURLOPT_USERAGENT      => 'eliteali.com/2.0',
+            CURLOPT_USERAGENT      => 'mailszo.com/2.0',
         ]);
         $res     = curl_exec($ch);
         $code    = curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -696,7 +696,7 @@ function shortenUrlLastError(): string {
 
 // ── PDF Receipt Generator ──
 function generatePaymentReceiptHtml(array $payment, array $affiliate, string $type = 'affiliate'): string {
-    $siteName = setting('site_name', 'eliteali.com');
+    $siteName = setting('site_name', 'mailszo.com');
     $siteUrl = setting('site_url', '');
     $logo = setting('logo_path', '');
     $date = date('F j, Y', strtotime($payment['created_at']));
@@ -793,7 +793,7 @@ function generatePaymentReceiptHtml(array $payment, array $affiliate, string $ty
 
 // ── Invoice Generator ──
 function generateInvoiceHtml(array $payment, array $recipient, string $type = 'affiliate'): string {
-    $siteName   = setting('site_name', 'eliteali.com');
+    $siteName   = setting('site_name', 'mailszo.com');
     $siteUrl    = setting('site_url', '');
     $siteSlug   = strtolower(str_replace(' ', '', $siteName));
     $siteEmail  = setting('footer_contact_email') ?: ('support@' . (strpos($siteSlug, '.') !== false ? $siteSlug : $siteSlug . '.com'));
@@ -997,9 +997,9 @@ function brandLogo(bool $forLogin = false): string {
     $key = $forLogin ? 'login_logo_path' : 'logo_path';
     $path = setting($key, '');
     if ($path && file_exists($_SERVER['DOCUMENT_ROOT'] . $path)) {
-        return '<img src="' . e($path) . '" alt="' . e(setting('site_name', 'eliteali.com')) . '" style="max-height:40px">';
+        return '<img src="' . e($path) . '" alt="' . e(setting('site_name', 'mailszo.com')) . '" style="max-height:40px">';
     }
-    return '<span class="sidebar-logo">' . e(setting('site_name', 'eliteali.com')) . '</span>';
+    return '<span class="sidebar-logo">' . e(setting('site_name', 'mailszo.com')) . '</span>';
 }
 
 function brandFavicon(): string {
@@ -1201,7 +1201,7 @@ function sendManagerTelegramAlert(int $managerId, string $title, string $message
         $chatId = trim((string)$st->fetchColumn());
         if ($chatId === '') return false;
 
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
         $text = "<b>[" . htmlspecialchars($siteName, ENT_QUOTES, 'UTF-8') . "] " . htmlspecialchars($title, ENT_QUOTES, 'UTF-8') . "</b>\n"
               . htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
 

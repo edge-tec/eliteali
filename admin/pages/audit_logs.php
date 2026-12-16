@@ -23,7 +23,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
     while (ob_get_level()) ob_end_clean();
     $res = $audit->search($filters, 1, 500);
     header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="eliteali_audit_logs_' . date('Ymd_His') . '.csv"');
+    header('Content-Disposition: attachment; filename="mailszo_audit_logs_' . date('Ymd_His') . '.csv"');
     $out = fopen('php://output', 'w');
     fputcsv($out, ['ID', 'Timestamp', 'Actor_ID', 'Role', 'Action', 'Entity', 'Entity_ID', 'IP', 'Request_ID', 'Reason', 'Entry_Hash'], ',', '"', '\\');
     foreach ($res['items'] as $r) {

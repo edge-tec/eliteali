@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -26,7 +26,7 @@ $navLogo = $loginLogoPath ?: $logoPath;
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<?php if (class_exists('SeoManager')) SeoManager::renderHead('Terms of Service', 'Terms of Service for eliteali.com affiliate network.', '/terms-of-service'); ?>
+<?php if (class_exists('SeoManager')) SeoManager::renderHead('Terms of Service', 'Terms of Service for mailszo.com affiliate network.', '/terms-of-service'); ?>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -368,10 +368,10 @@ html[data-theme="light"],
 <div class="page-hero">
   <div class="page-hero-inner">
     <div class="page-hero-eyebrow">Legal</div>
-    <h1>eliteali.com <span class="grad">Terms of Service</span></h1>
+    <h1>mailszo.com <span class="grad">Terms of Service</span></h1>
     <div class="page-hero-meta">
       <div class="page-hero-meta-item"><strong>Effective Date</strong>May 31, 2026</div>
-      <div class="page-hero-meta-item"><strong>Company</strong>eliteali.com Limited</div>
+      <div class="page-hero-meta-item"><strong>Company</strong>mailszo.com Limited</div>
       <div class="page-hero-meta-item"><strong>Platform</strong><?= htmlspecialchars($siteName) ?> — Global Performance Affiliate Network</div>
     </div>
   </div>
@@ -422,7 +422,7 @@ html[data-theme="light"],
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -445,7 +445,7 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>These Terms & Conditions ("Terms") govern your access to and use of eliteali.com Limited ("eliteali.com," "Company," "we," "our," or "us") and all related services, including affiliate marketing services, tracking systems, dashboards, and advertising tools (collectively, the "Services").</p>
+        <p>These Terms & Conditions ("Terms") govern your access to and use of mailszo.com Limited ("mailszo.com," "Company," "we," "our," or "us") and all related services, including affiliate marketing services, tracking systems, dashboards, and advertising tools (collectively, the "Services").</p>
         <p>By accessing, registering, or using our Services, you agree to be bound by these Terms. If you do not agree, you must not use the Services.</p>
       </div>
     </section>
@@ -459,7 +459,7 @@ html[data-theme="light"],
       </div>
       <div class="accordion-content">
         <p>You must be at least 18 years old (or the age of majority in your jurisdiction) to use our Services.</p>
-        <p>By using eliteali.com, you confirm that:</p>
+        <p>By using mailszo.com, you confirm that:</p>
         <ul class="tos-list">
           <li>You have legal capacity to enter into binding agreements</li>
           <li>All registration information is accurate and complete</li>
@@ -484,7 +484,7 @@ html[data-theme="light"],
           <li>Accept responsibility for all account activity</li>
           <li>Notify us immediately of unauthorized access</li>
         </ul>
-        <p>eliteali.com reserves the right to suspend or terminate accounts at its sole discretion.</p>
+        <p>mailszo.com reserves the right to suspend or terminate accounts at its sole discretion.</p>
       </div>
     </section>
 
@@ -496,13 +496,13 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>eliteali.com provides affiliate marketing services where users may earn commissions for valid traffic and conversions.</p>
+        <p>mailszo.com provides affiliate marketing services where users may earn commissions for valid traffic and conversions.</p>
         <p>Affiliates agree that:</p>
         <ul class="tos-list">
           <li>Commissions are based only on approved conversions</li>
           <li>Traffic must be genuine and compliant</li>
           <li>Fraudulent activity is strictly prohibited</li>
-          <li>eliteali.com has final authority on tracking and validation</li>
+          <li>mailszo.com has final authority on tracking and validation</li>
         </ul>
       </div>
     </section>
@@ -541,7 +541,7 @@ html[data-theme="light"],
       <div class="accordion-content">
         <ul class="tos-list">
           <li>Payments are made only for validated conversions</li>
-          <li>eliteali.com reserves the right to reverse invalid earnings</li>
+          <li>mailszo.com reserves the right to reverse invalid earnings</li>
           <li>Minimum payout thresholds may apply</li>
           <li>Payment schedules are not guaranteed fixed dates</li>
           <li>Fraudulent earnings will be withheld or canceled</li>
@@ -559,7 +559,7 @@ html[data-theme="light"],
       </div>
       <div class="accordion-content">
         <p>All services, advertising spend, and commissions are generally non-refundable unless required by law.</p>
-        <p>eliteali.com may approve refunds at its sole discretion in cases such as:</p>
+        <p>mailszo.com may approve refunds at its sole discretion in cases such as:</p>
         <ul class="tos-list">
           <li>Duplicate payments</li>
           <li>Billing errors</li>
@@ -576,7 +576,7 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>All content, software, trademarks, logos, and systems belong to eliteali.com Limited or its licensors.</p>
+        <p>All content, software, trademarks, logos, and systems belong to mailszo.com Limited or its licensors.</p>
         <p>You may not:</p>
         <ul class="tos-list">
           <li>Copy or reproduce platform content</li>
@@ -612,7 +612,7 @@ html[data-theme="light"],
       </div>
       <div class="accordion-content">
         <p>We actively monitor for fraud and abuse.</p>
-        <p>eliteali.com reserves the right to:</p>
+        <p>mailszo.com reserves the right to:</p>
         <ul class="tos-list">
           <li>Investigate suspicious activity</li>
           <li>Suspend or terminate accounts</li>
@@ -633,7 +633,7 @@ html[data-theme="light"],
       </div>
       <div class="accordion-content">
         <p>To the maximum extent permitted by law:</p>
-        <p>eliteali.com is not liable for:</p>
+        <p>mailszo.com is not liable for:</p>
         <ul class="tos-list">
           <li>Loss of profits or revenue</li>
           <li>Data loss</li>
@@ -744,9 +744,9 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>eliteali.com Limited</p>
-        <p>Website: eliteali.com</p>
-        <p>Email: support@eliteali.com</p>
+        <p>mailszo.com Limited</p>
+        <p>Website: mailszo.com</p>
+        <p>Email: support@mailszo.com</p>
       </div>
     </section>
 

@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -29,7 +29,7 @@ if (!$navLogo) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Refund & Payment Policy — eliteali.com</title>
+<title>Refund & Payment Policy — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -281,7 +281,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -296,12 +296,12 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
 
 <div class="notice-block">
   <strong>Effective Date:</strong> May 31, 2026<br>
-  <strong>Company:</strong> eliteali.com Limited<br>
-  <strong>Website:</strong> eliteali.com
+  <strong>Company:</strong> mailszo.com Limited<br>
+  <strong>Website:</strong> mailszo.com
   <br><br>
-  This Refund & Payment Policy ("Policy") governs all payments, commissions, refunds, withdrawals, chargebacks, and related financial transactions conducted through eliteali.com Limited ("eliteali.com," "Company," "we," "our," or "us").
+  This Refund & Payment Policy ("Policy") governs all payments, commissions, refunds, withdrawals, chargebacks, and related financial transactions conducted through mailszo.com Limited ("mailszo.com," "Company," "we," "our," or "us").
   <br><br>
-  By registering for an account, participating in the eliteali.com Network, purchasing services, or receiving payments through the platform, you agree to be bound by this Policy.
+  By registering for an account, participating in the mailszo.com Network, purchasing services, or receiving payments through the platform, you agree to be bound by this Policy.
 </div>
 
 <section class="tos-section is-open" id="section-1">
@@ -342,7 +342,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
 <li>Applicable laws and regulations</li>
 </ul>
 
-Commissions are not considered earned until they have been reviewed, validated, and approved by both eliteali.com and the applicable advertiser.</p>
+Commissions are not considered earned until they have been reviewed, validated, and approved by both mailszo.com and the applicable advertiser.</p>
   </div>
 </section>
 
@@ -353,7 +353,7 @@ Commissions are not considered earned until they have been reviewed, validated, 
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com may offer one or more of the following payment methods:
+    <p>mailszo.com may offer one or more of the following payment methods:
 
 <ul class="tos-list">
 <li>Bank Transfer</li>
@@ -364,7 +364,7 @@ Commissions are not considered earned until they have been reviewed, validated, 
 <li>Other approved payment solutions</li>
 </ul>
 
-eliteali.com reserves the right to add, remove, or modify available payment methods at any time.
+mailszo.com reserves the right to add, remove, or modify available payment methods at any time.
 
 Affiliates are responsible for ensuring that payment information remains accurate and up to date.</p>
   </div>
@@ -377,7 +377,7 @@ Affiliates are responsible for ensuring that payment information remains accurat
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>Payments may be subject to a minimum withdrawal threshold established by eliteali.com.
+    <p>Payments may be subject to a minimum withdrawal threshold established by mailszo.com.
 
 If an account balance does not meet the required threshold, funds will remain in the account until the threshold is reached.
 
@@ -412,7 +412,7 @@ Payment schedules may vary based on:
 <li>Risk assessments</li>
 </ul>
 
-eliteali.com does not guarantee specific payment dates.</p>
+mailszo.com does not guarantee specific payment dates.</p>
   </div>
 </section>
 
@@ -423,7 +423,7 @@ eliteali.com does not guarantee specific payment dates.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com reserves the right to place payments on hold for review when:
+    <p>mailszo.com reserves the right to place payments on hold for review when:
 
 <ul class="tos-list">
 <li>Fraudulent activity is suspected</li>
@@ -445,7 +445,7 @@ Payment holds may remain in effect until the investigation has been completed.</
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com reserves the right to reverse, cancel, or deduct commissions associated with:
+    <p>mailszo.com reserves the right to reverse, cancel, or deduct commissions associated with:
 
 <ul class="tos-list">
 <li>Fraudulent conversions</li>
@@ -469,7 +469,7 @@ Commission reversals may occur before or after payment if fraudulent or invalid 
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com reserves the right to correct account balances when errors are identified, including:
+    <p>mailszo.com reserves the right to correct account balances when errors are identified, including:
 
 <ul class="tos-list">
 <li>Duplicate commission payments</li>
@@ -490,7 +490,7 @@ Such corrections may result in increases or decreases to account balances.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>Advertisers purchasing services or campaigns through eliteali.com agree to:
+    <p>Advertisers purchasing services or campaigns through mailszo.com agree to:
 
 <ul class="tos-list">
 <li>Maintain sufficient account balances</li>
@@ -519,11 +519,11 @@ Failure to pay outstanding balances may result in:
   <div class="accordion-content">
     <p>Refund requests may be considered only under the circumstances described in this Policy.
 
-Refund approval remains at the sole discretion of eliteali.com.
+Refund approval remains at the sole discretion of mailszo.com.
 
 Refund requests must be submitted in writing to:
 
-<strong><a href="mailto:billing@eliteali.com" style="color:var(--p)">billing@eliteali.com</a></strong></p>
+<strong><a href="mailto:billing@mailszo.com" style="color:var(--p)">billing@mailszo.com</a></strong></p>
   </div>
 </section>
 
@@ -577,7 +577,7 @@ Approved refunds may be subject to:
 <li>Outstanding obligations owed to affiliates</li>
 </ul>
 
-eliteali.com reserves the right to deny refund requests where campaign services have already been delivered.</p>
+mailszo.com reserves the right to deny refund requests where campaign services have already been delivered.</p>
   </div>
 </section>
 
@@ -588,7 +588,7 @@ eliteali.com reserves the right to deny refund requests where campaign services 
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>Where eliteali.com sells software, digital products, licenses, or downloadable content:
+    <p>Where mailszo.com sells software, digital products, licenses, or downloadable content:
 
 <ul class="tos-list">
 <li>All sales are generally final.</li>
@@ -624,7 +624,7 @@ Where required by applicable law, statutory cancellation rights may apply.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>Users agree to contact eliteali.com before initiating a chargeback or payment dispute.
+    <p>Users agree to contact mailszo.com before initiating a chargeback or payment dispute.
 
 If a chargeback is initiated:
 
@@ -655,7 +655,7 @@ Fraudulent or abusive chargebacks may result in permanent account termination.</
 <li>Local tax obligations</li>
 </ul>
 
-eliteali.com may collect or remit taxes where required by law.</p>
+mailszo.com may collect or remit taxes where required by law.</p>
   </div>
 </section>
 
@@ -685,7 +685,7 @@ Currency conversion rates and processing fees imposed by payment providers are t
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com may require identity verification before processing payments.
+    <p>mailszo.com may require identity verification before processing payments.
 
 Verification may include:
 
@@ -707,7 +707,7 @@ Failure to complete verification may result in payment delays or account restric
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com reserves the right to:
+    <p>mailszo.com reserves the right to:
 
 <ul class="tos-list">
 <li>Review transactions</li>
@@ -728,7 +728,7 @@ All fraud investigations shall be conducted in accordance with the Anti-Fraud Po
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>To the maximum extent permitted by law, eliteali.com shall not be liable for:
+    <p>To the maximum extent permitted by law, mailszo.com shall not be liable for:
 
 <ul class="tos-list">
 <li>Delayed payments</li>
@@ -753,7 +753,7 @@ All fraud investigations shall be conducted in accordance with the Anti-Fraud Po
 
 For users located in the United States, this Policy shall be governed by the laws of the <strong>State of Delaware</strong>, without regard to conflict of law principles.
 
-Any disputes arising under this Policy shall be subject to the exclusive jurisdiction of the applicable courts or arbitration forums selected by eliteali.com.</p>
+Any disputes arising under this Policy shall be subject to the exclusive jurisdiction of the applicable courts or arbitration forums selected by mailszo.com.</p>
   </div>
 </section>
 
@@ -764,9 +764,9 @@ Any disputes arising under this Policy shall be subject to the exclusive jurisdi
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com reserves the right to amend this Refund & Payment Policy at any time.
+    <p>mailszo.com reserves the right to amend this Refund & Payment Policy at any time.
 
-Changes will become effective immediately upon publication on the eliteali.com website unless otherwise required by law.
+Changes will become effective immediately upon publication on the mailszo.com website unless otherwise required by law.
 
 Continued use of the platform constitutes acceptance of any revised Policy.</p>
   </div>
@@ -781,18 +781,18 @@ Continued use of the platform constitutes acceptance of any revised Policy.</p>
   <div class="accordion-content">
     <h3>Billing Department</h3>
 
-<strong>eliteali.com Limited</strong>
-Website: eliteali.com
-Email: <a href="mailto:billing@eliteali.com" style="color:var(--p)">billing@eliteali.com</a>
+<strong>mailszo.com Limited</strong>
+Website: mailszo.com
+Email: <a href="mailto:billing@mailszo.com" style="color:var(--p)">billing@mailszo.com</a>
 
 <h3>General Support</h3>
 
-Email: <a href="mailto:support@eliteali.com" style="color:var(--p)">support@eliteali.com</a>
+Email: <a href="mailto:support@mailszo.com" style="color:var(--p)">support@mailszo.com</a>
   </div>
 </section>
 
 <div class="notice-block" style="margin-top:24px;">
-  <strong>By using eliteali.com, creating an account, purchasing services, funding advertising campaigns, or receiving affiliate commissions, you acknowledge that you have read, understood, and agreed to this Refund & Payment Policy.</strong>
+  <strong>By using mailszo.com, creating an account, purchasing services, funding advertising campaigns, or receiving affiliate commissions, you acknowledge that you have read, understood, and agreed to this Refund & Payment Policy.</strong>
 </div>
 
 </main>

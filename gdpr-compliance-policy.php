@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -29,7 +29,7 @@ if (!$navLogo) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GDPR Compliance Policy — eliteali.com</title>
+<title>GDPR Compliance Policy — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -276,7 +276,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -291,12 +291,12 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
 
 <div class="notice-block">
   <strong>Effective Date:</strong> May 31, 2026<br>
-  <strong>Company:</strong> eliteali.com Limited<br>
-  <strong>Website:</strong> eliteali.com
+  <strong>Company:</strong> mailszo.com Limited<br>
+  <strong>Website:</strong> mailszo.com
   <br><br>
-  This GDPR Compliance Policy ("Policy") explains how eliteali.com Limited ("eliteali.com," "Company," "we," "our," or "us") collects, processes, stores, protects, and transfers personal data in accordance with the <strong>UK General Data Protection Regulation (UK GDPR)</strong>, the <strong>EU General Data Protection Regulation (EU GDPR)</strong>, the <strong>Data Protection Act 2018</strong>, and other applicable privacy laws.
+  This GDPR Compliance Policy ("Policy") explains how mailszo.com Limited ("mailszo.com," "Company," "we," "our," or "us") collects, processes, stores, protects, and transfers personal data in accordance with the <strong>UK General Data Protection Regulation (UK GDPR)</strong>, the <strong>EU General Data Protection Regulation (EU GDPR)</strong>, the <strong>Data Protection Act 2018</strong>, and other applicable privacy laws.
   <br><br>
-  This Policy applies to all visitors, affiliates, advertisers, publishers, customers, business partners, and users of the eliteali.com platform and services.
+  This Policy applies to all visitors, affiliates, advertisers, publishers, customers, business partners, and users of the mailszo.com platform and services.
 </div>
 
 <section class="tos-section is-open" id="section-1">
@@ -306,13 +306,13 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>For the purposes of applicable data protection laws, eliteali.com Limited acts as the Data Controller for personal data collected through the eliteali.com website and services.
+    <p>For the purposes of applicable data protection laws, mailszo.com Limited acts as the Data Controller for personal data collected through the mailszo.com website and services.
 
 <strong>Data Controller</strong>
 
-eliteali.com Limited
-Website: eliteali.com
-Email: <a href="mailto:privacy@eliteali.com" style="color:var(--p)">privacy@eliteali.com</a></p>
+mailszo.com Limited
+Website: mailszo.com
+Email: <a href="mailto:privacy@mailszo.com" style="color:var(--p)">privacy@mailszo.com</a></p>
   </div>
 </section>
 
@@ -323,7 +323,7 @@ Email: <a href="mailto:privacy@eliteali.com" style="color:var(--p)">privacy@elit
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com is committed to:
+    <p>mailszo.com is committed to:
 
 <ul class="tos-list">
 <li>Processing personal data lawfully, fairly, and transparently.</li>
@@ -467,7 +467,7 @@ Users may withdraw consent at any time.</p>
     <p>We use personal data to:
 
 <ul class="tos-list">
-<li>Operate and manage the eliteali.com platform.</li>
+<li>Operate and manage the mailszo.com platform.</li>
 <li>Verify user identities.</li>
 <li>Process affiliate commissions and payments.</li>
 <li>Detect and prevent fraud.</li>
@@ -487,7 +487,7 @@ Users may withdraw consent at any time.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com uses cookies, pixels, and similar technologies to:
+    <p>mailszo.com uses cookies, pixels, and similar technologies to:
 
 <ul class="tos-list">
 <li>Authenticate users.</li>
@@ -554,7 +554,7 @@ All third-party recipients are required to maintain appropriate safeguards for p
   <div class="accordion-content">
     <p>Personal data may be transferred outside the United Kingdom or European Economic Area (EEA).
 
-Where such transfers occur, eliteali.com will implement appropriate safeguards, including:
+Where such transfers occur, mailszo.com will implement appropriate safeguards, including:
 
 <ul class="tos-list">
 <li>Standard Contractual Clauses (SCCs)</li>
@@ -595,7 +595,7 @@ Upon expiration of retention periods, personal data will be securely deleted or 
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com implements appropriate technical and organizational measures to protect personal data, including:
+    <p>mailszo.com implements appropriate technical and organizational measures to protect personal data, including:
 
 <ul class="tos-list">
 <li>SSL/TLS encryption</li>
@@ -622,7 +622,7 @@ Despite our efforts, no system can guarantee absolute security.</p>
 
 <h3>Right of Access</h3>
 
-Request access to personal data held by eliteali.com.
+Request access to personal data held by mailszo.com.
 
 <h3>Right to Rectification</h3>
 
@@ -663,9 +663,9 @@ Submit complaints to the relevant data protection authority.</p>
   <div class="accordion-content">
     <p>Requests relating to privacy rights may be submitted to:
 
-<strong>Email:</strong> <a href="mailto:privacy@eliteali.com" style="color:var(--p)">privacy@eliteali.com</a>
+<strong>Email:</strong> <a href="mailto:privacy@mailszo.com" style="color:var(--p)">privacy@mailszo.com</a>
 
-eliteali.com will respond within the timeframes required by applicable law, typically within one month of receiving a valid request.
+mailszo.com will respond within the timeframes required by applicable law, typically within one month of receiving a valid request.
 
 We may request identity verification before fulfilling requests.</p>
   </div>
@@ -678,7 +678,7 @@ We may request identity verification before fulfilling requests.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com may use automated systems to:
+    <p>mailszo.com may use automated systems to:
 
 <ul class="tos-list">
 <li>Detect fraud</li>
@@ -698,7 +698,7 @@ Such systems are designed to protect the integrity of the platform and are subje
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com services are not intended for individuals under the age of 18.
+    <p>mailszo.com services are not intended for individuals under the age of 18.
 
 We do not knowingly collect personal data from children.
 
@@ -713,7 +713,7 @@ If we become aware that personal data from a child has been collected, we will t
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>In the event of a personal data breach, eliteali.com will:
+    <p>In the event of a personal data breach, mailszo.com will:
 
 <ul class="tos-list">
 <li>Investigate the incident promptly.</li>
@@ -733,7 +733,7 @@ If we become aware that personal data from a child has been collected, we will t
   <div class="accordion-content">
     <p>Our platform may contain links to third-party websites.
 
-eliteali.com is not responsible for the privacy practices or content of third-party services.
+mailszo.com is not responsible for the privacy practices or content of third-party services.
 
 Users should review the privacy policies of any third-party websites they visit.</p>
   </div>
@@ -746,7 +746,7 @@ Users should review the privacy policies of any third-party websites they visit.
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com may amend this GDPR Compliance Policy from time to time.
+    <p>mailszo.com may amend this GDPR Compliance Policy from time to time.
 
 Any updates will be published on the website with a revised effective date.
 
@@ -763,16 +763,16 @@ Continued use of the platform after publication constitutes acceptance of the up
   <div class="accordion-content">
     <h3>Privacy and Data Protection Officer</h3>
 
-<strong>eliteali.com Limited</strong>
-Website: eliteali.com
-Email: <a href="mailto:privacy@eliteali.com" style="color:var(--p)">privacy@eliteali.com</a>
+<strong>mailszo.com Limited</strong>
+Website: mailszo.com
+Email: <a href="mailto:privacy@mailszo.com" style="color:var(--p)">privacy@mailszo.com</a>
 
 For all privacy, GDPR, data access, correction, deletion, portability, or compliance-related inquiries, please contact the Privacy Department using the details above.
   </div>
 </section>
 
 <div class="notice-block" style="margin-top:24px;">
-  <strong>By using eliteali.com, registering an account, submitting personal information, or participating in the eliteali.com Network, you acknowledge that you have read and understood this GDPR Compliance Policy and consent to the processing of your personal data as described herein, where consent is the lawful basis for processing.</strong>
+  <strong>By using mailszo.com, registering an account, submitting personal information, or participating in the mailszo.com Network, you acknowledge that you have read and understood this GDPR Compliance Policy and consent to the processing of your personal data as described herein, where consent is the lawful basis for processing.</strong>
 </div>
 
 </main>

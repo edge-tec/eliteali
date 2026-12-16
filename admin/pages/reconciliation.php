@@ -7,7 +7,7 @@ $svc = new ReconciliationService($db);
 if (isset($_GET['sample']) && $_GET['sample'] === '1') {
     while (ob_get_level()) ob_end_clean();
     header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="eliteali_reconciliation_sample.csv"');
+    header('Content-Disposition: attachment; filename="mailszo_reconciliation_sample.csv"');
     echo "click_id,transaction_id,conversion_id,action,payout,advertiser_payout,reason\n";
     echo "clk_example_001,,0,approve,15.00,22.00,Advertiser confirmed sale\n";
     echo "clk_example_002,,0,reject,,,Chargeback / invalid lead\n";

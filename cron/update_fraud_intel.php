@@ -1,6 +1,6 @@
 <?php
 /**
- * Cron Worker: eliteali.com Fraud Threat Intelligence Sync & Data Retention Cleanup.
+ * Cron Worker: mailszo.com Fraud Threat Intelligence Sync & Data Retention Cleanup.
  *
  * Responsibilities:
  *  1. Sync live Tor Project exit node IP list into `fraud_threat_intel`
@@ -11,7 +11,7 @@
  *  6. Enforce configurable `fraud_events` retention policy (`fraud_event_retention_days`, default 90d)
  *
  * Recommended cron schedule (aaPanel):
- *   Every 6 hours:  0 0,6,12,18 * * * php /www/wwwroot/eliteali.com/cron/update_fraud_intel.php
+ *   Every 6 hours:  0 0,6,12,18 * * * php /www/wwwroot/mailszo.com/cron/update_fraud_intel.php
  */
 if (php_sapi_name() !== 'cli') {
     http_response_code(403);
@@ -39,7 +39,7 @@ function fetchThreatFeedLines(string $url, int $timeoutSec = 10): array
             CURLOPT_TIMEOUT        => $timeoutSec,
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_MAXREDIRS      => 3,
-            CURLOPT_USERAGENT      => 'eliteali.com-FraudIntel/2.0',
+            CURLOPT_USERAGENT      => 'mailszo.com-FraudIntel/2.0',
         ]);
         $res = @curl_exec($ch);
         $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
@@ -51,7 +51,7 @@ function fetchThreatFeedLines(string $url, int $timeoutSec = 10): array
         $ctx = stream_context_create([
             'http' => [
                 'timeout'    => $timeoutSec,
-                'user_agent' => 'eliteali.com-FraudIntel/2.0',
+                'user_agent' => 'mailszo.com-FraudIntel/2.0',
             ],
         ]);
         $res = @file_get_contents($url, false, $ctx);

@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -26,7 +26,7 @@ $navLogo = $loginLogoPath ?: $logoPath;
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fraud Detection System — eliteali.com</title>
+<title>Fraud Detection System — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -342,7 +342,7 @@ html[data-theme="light"],
 <div class="page-hero">
   <div class="page-hero-inner">
     <div class="page-hero-eyebrow">Legal</div>
-    <h1>eliteali.com <span class="grad">Fraud Detection System</span></h1>
+    <h1>mailszo.com <span class="grad">Fraud Detection System</span></h1>
     <div class="page-hero-meta">
       <div class="page-hero-meta-item"><strong>Effective Date</strong>June 1, 2026</div>
       <div class="page-hero-meta-item"><strong>Last Updated</strong>June 1, 2026</div>
@@ -390,7 +390,7 @@ html[data-theme="light"],
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -402,7 +402,7 @@ html[data-theme="light"],
   <main class="tos-content">
 
     <div class="notice-block">
-      At <strong>eliteali.com</strong>, we are committed to maintaining a fair, transparent, and high-quality affiliate network. To protect both advertisers and affiliates, we use a multi-layer Fraud Detection System that ensures only genuine traffic is rewarded.
+      At <strong>mailszo.com</strong>, we are committed to maintaining a fair, transparent, and high-quality affiliate network. To protect both advertisers and affiliates, we use a multi-layer Fraud Detection System that ensures only genuine traffic is rewarded.
       <br><br>
       This page explains how our system works and why it matters for your success.
     </div>
@@ -434,7 +434,7 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>eliteali.com uses a combination of:</p>
+        <p>mailszo.com uses a combination of:</p>
         <h3>Automated Detection</h3>
         <p>Our system continuously monitors traffic using automated technology that analyzes:</p>
         <ul class="tos-list">
@@ -629,7 +629,7 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>eliteali.com fraud detection is designed to:</p>
+        <p>mailszo.com fraud detection is designed to:</p>
         <ul class="tos-list">
           <li>Protect advertisers</li>
           <li>Protect honest affiliates</li>
@@ -647,7 +647,7 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>By using eliteali.com, you agree to our fraud detection and compliance systems, which are essential for maintaining a safe and profitable affiliate ecosystem.</p>
+        <p>By using mailszo.com, you agree to our fraud detection and compliance systems, which are essential for maintaining a safe and profitable affiliate ecosystem.</p>
       </div>
     </section>
 

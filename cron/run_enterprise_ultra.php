@@ -1,12 +1,12 @@
 <?php
 /**
- * Cron Worker: eliteali.com Enterprise Pro Ultra Automation
+ * Cron Worker: mailszo.com Enterprise Pro Ultra Automation
  *  1. Smartlink Epsilon-Greedy Auto-EPC Weight Optimization
  *  2. Custom Tracking Domain DNS & SSL Expiry Health Checks
  *  3. Daily Executive Digest (fires once per day at 08:xx UTC, or with --digest)
  *
  * Recommended schedule (aaPanel):
- *   Hourly:  0 * * * * php /www/wwwroot/eliteali.com/cron/run_enterprise_ultra.php
+ *   Hourly:  0 * * * * php /www/wwwroot/mailszo.com/cron/run_enterprise_ultra.php
  */
 if (php_sapi_name() !== 'cli') {
     http_response_code(403);

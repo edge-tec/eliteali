@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCsrf($_POST['csrf'] ?? '')) {
             );
             flash('success', 'Alert channel saved (token/webhook encrypted).');
         } elseif ($act === 'test_alert') {
-            $res = $svc->sendAlert('test', 'Test Notification', 'eliteali.com Telegram/Slack real-time alert integration is working!');
+            $res = $svc->sendAlert('test', 'Test Notification', 'mailszo.com Telegram/Slack real-time alert integration is working!');
             flash($res['sent'] > 0 ? 'success' : 'warning', "Test alert sent={$res['sent']}, failed={$res['failed']}.");
         } elseif ($act === 'add_rule') {
             $svc->addRule($_POST);

@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -29,7 +29,7 @@ if (!$navLogo) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cookie Policy — eliteali.com</title>
+<title>Cookie Policy — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -270,7 +270,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -285,10 +285,10 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
 
 <div class="notice-block">
   <strong>Effective Date:</strong> May 31, 2026<br>
-  <strong>Company:</strong> eliteali.com Limited<br>
-  <strong>Website:</strong> eliteali.com
+  <strong>Company:</strong> mailszo.com Limited<br>
+  <strong>Website:</strong> mailszo.com
   <br><br>
-  This Cookie Policy ("Policy") explains how eliteali.com Limited ("eliteali.com," "Company," "we," "our," or "us") uses cookies and similar tracking technologies on eliteali.com and related services.
+  This Cookie Policy ("Policy") explains how mailszo.com Limited ("mailszo.com," "Company," "we," "our," or "us") uses cookies and similar tracking technologies on mailszo.com and related services.
   <br><br>
   This Policy should be read together with our Privacy Policy and GDPR Compliance Policy.
   <br><br>
@@ -324,7 +324,7 @@ Cookies help websites function properly and allow us to:
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com uses the following categories of cookies:
+    <p>mailszo.com uses the following categories of cookies:
 
 <h3>2.1 Strictly Necessary Cookies</h3>
 
@@ -425,7 +425,7 @@ These third parties may collect and process data according to their own privacy 
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com uses cookies to:
+    <p>mailszo.com uses cookies to:
 
 <ul class="tos-list">
 <li>Operate and maintain secure login systems</li>
@@ -447,7 +447,7 @@ These third parties may collect and process data according to their own privacy 
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>As an affiliate marketing network, eliteali.com uses cookies and tracking technologies to:
+    <p>As an affiliate marketing network, mailszo.com uses cookies and tracking technologies to:
 
 <ul class="tos-list">
 <li>Attribute conversions to affiliates</li>
@@ -592,7 +592,7 @@ We do not control third-party cookies and recommend reviewing their individual p
   <div class="accordion-content">
     <p>Some browsers offer a "Do Not Track" (DNT) feature.
 
-At present, eliteali.com does not respond to DNT signals due to the lack of a universal industry standard.</p>
+At present, mailszo.com does not respond to DNT signals due to the lack of a universal industry standard.</p>
   </div>
 </section>
 
@@ -614,7 +614,7 @@ At present, eliteali.com does not respond to DNT signals due to the lack of a un
 
 Any updates will be posted on this page with a revised effective date.
 
-Continued use of eliteali.com after updates constitutes acceptance of the revised Policy.</p>
+Continued use of mailszo.com after updates constitutes acceptance of the revised Policy.</p>
   </div>
 </section>
 
@@ -627,15 +627,15 @@ Continued use of eliteali.com after updates constitutes acceptance of the revise
   <div class="accordion-content">
     <p>If you have any questions about this Cookie Policy or our use of cookies, please contact us:
 
-<strong>eliteali.com Limited</strong>
-Website: eliteali.com
-Email: <a href="mailto:privacy@eliteali.com" style="color:var(--p)">privacy@eliteali.com</a>
-Support: <a href="mailto:support@eliteali.com" style="color:var(--p)">support@eliteali.com</a></p>
+<strong>mailszo.com Limited</strong>
+Website: mailszo.com
+Email: <a href="mailto:privacy@mailszo.com" style="color:var(--p)">privacy@mailszo.com</a>
+Support: <a href="mailto:support@mailszo.com" style="color:var(--p)">support@mailszo.com</a></p>
   </div>
 </section>
 
 <div class="notice-block" style="margin-top:24px;">
-  <strong>By continuing to use eliteali.com, you acknowledge that you have read and understood this Cookie Policy and agree to the use of cookies as described herein, where consent is required.</strong>
+  <strong>By continuing to use mailszo.com, you acknowledge that you have read and understood this Cookie Policy and agree to the use of cookies as described herein, where consent is required.</strong>
 </div>
 
 </main>

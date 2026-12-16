@@ -1,14 +1,14 @@
 /**
- * eliteali.com First-Party Cookieless Direct-Linking & Attribution JS SDK (v2.0)
+ * mailszo.com First-Party Cookieless Direct-Linking & Attribution JS SDK (v2.0)
  *
  * Enables 100% redirect-free campaign tracking compliant with Google Ads,
  * Meta/Facebook Ads, and TikTok Ads while feeding live client-side bot/automation
- * telemetry into the eliteali.com Fraud Detection Engine.
+ * telemetry into the mailszo.com Fraud Detection Engine.
  *
  * Quick Drop-In Usage:
- *   <script src="https://eliteali.com/assets/js/edgecash-sdk.js"
+ *   <script src="https://mailszo.com/assets/js/edgecash-sdk.js"
  *           data-campaign="123"
- *           data-domain="https://eliteali.com"
+ *           data-domain="https://mailszo.com"
  *           data-cookie-days="30"
  *           async></script>
  *

@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -26,7 +26,7 @@ $navLogo = $loginLogoPath ?: $logoPath;
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>App Usage Conditions — eliteali.com</title>
+<title>App Usage Conditions — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -342,7 +342,7 @@ html[data-theme="light"],
 <div class="page-hero">
   <div class="page-hero-inner">
     <div class="page-hero-eyebrow">Legal</div>
-    <h1>eliteali.com <span class="grad">App Usage Conditions</span></h1>
+    <h1>mailszo.com <span class="grad">App Usage Conditions</span></h1>
     <div class="page-hero-meta">
       <div class="page-hero-meta-item"><strong>Effective Date</strong>June 1, 2026</div>
       <div class="page-hero-meta-item"><strong>Last Updated</strong>June 1, 2026</div>
@@ -397,7 +397,7 @@ html[data-theme="light"],
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -409,7 +409,7 @@ html[data-theme="light"],
   <main class="tos-content">
 
     <div class="notice-block">
-      These Conditions govern the use of the <strong>eliteali.com mobile application ("App")</strong>. By using the App, you agree to follow all conditions stated below.
+      These Conditions govern the use of the <strong>mailszo.com mobile application ("App")</strong>. By using the App, you agree to follow all conditions stated below.
     </div>
 
             <!-- Section 1 -->
@@ -423,7 +423,7 @@ html[data-theme="light"],
         <p>By installing, accessing, or using the App, you confirm that:</p>
         <ul class="tos-list">
           <li>You have read and accepted these Conditions</li>
-          <li>You agree to comply with all eliteali.com policies</li>
+          <li>You agree to comply with all mailszo.com policies</li>
           <li>You understand that violation may result in account restriction or termination</li>
         </ul>
       </div>
@@ -443,7 +443,7 @@ html[data-theme="light"],
           <li>All activities performed under your account</li>
           <li>Keeping your information accurate and updated</li>
         </ul>
-        <p>eliteali.com is not responsible for unauthorized access caused by user negligence.</p>
+        <p>mailszo.com is not responsible for unauthorized access caused by user negligence.</p>
       </div>
     </section>
 
@@ -486,7 +486,7 @@ html[data-theme="light"],
           <li>Fraud detection systems</li>
           <li>Chargebacks or reversals</li>
         </ul>
-        <p>eliteali.com may adjust or remove earnings at any time if invalid activity is detected.</p>
+        <p>mailszo.com may adjust or remove earnings at any time if invalid activity is detected.</p>
       </div>
     </section>
 
@@ -525,7 +525,7 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>eliteali.com continuously monitors traffic using:</p>
+        <p>mailszo.com continuously monitors traffic using:</p>
         <ul class="tos-list">
           <li>Device fingerprinting</li>
           <li>IP validation</li>
@@ -573,7 +573,7 @@ html[data-theme="light"],
           <li>Advertiser settlement cycles</li>
           <li>Compliance verification</li>
         </ul>
-        <p>eliteali.com may delay, hold, or cancel payments if required.</p>
+        <p>mailszo.com may delay, hold, or cancel payments if required.</p>
       </div>
     </section>
 
@@ -673,7 +673,7 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>eliteali.com may:</p>
+        <p>mailszo.com may:</p>
         <ul class="tos-list">
           <li>Update features</li>
           <li>Modify tracking systems</li>
@@ -729,7 +729,7 @@ html[data-theme="light"],
       </div>
       <div class="accordion-content">
         <p>You are responsible for ensuring your activities comply with laws in your country.</p>
-        <p>eliteali.com is not responsible for legal issues arising from misuse of the App.</p>
+        <p>mailszo.com is not responsible for legal issues arising from misuse of the App.</p>
       </div>
     </section>
 
@@ -760,7 +760,7 @@ html[data-theme="light"],
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>By continuing to use the eliteali.com App, you agree that:</p>
+        <p>By continuing to use the mailszo.com App, you agree that:</p>
         <ul class="tos-list">
           <li>You understand these Conditions</li>
           <li>You accept all risks associated with affiliate marketing</li>

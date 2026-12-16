@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # =============================================================
-#   eliteali.com — Quick Update Script (Hostvra / Linux)
+#   mailszo.com — Quick Update Script (Hostvra / Linux)
 #   Run after code changes: bash update.sh
 # =============================================================
 
@@ -15,7 +15,7 @@ if [ ! -d "$SITE_DIR" ]; then
 fi
 
 echo "============================================"
-echo "  eliteali.com — Quick Update"
+echo "  mailszo.com — Quick Update"
 echo "  Directory: ${SITE_DIR}"
 echo "============================================"
 

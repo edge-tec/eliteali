@@ -134,7 +134,7 @@ if ($uri === 'verify-email') {
         } catch (Exception $e) { $verifyMsg = 'invalid'; }
     }
     // Render simple verification result page
-    $siteName = setting('site_name', 'eliteali.com');
+    $siteName = setting('site_name', 'mailszo.com');
     $verifyDefaultTheme = in_array($_COOKIE['pref_theme'] ?? '', ['dark','light']) ? $_COOKIE['pref_theme'] : (in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark');
     $authLogo = setting('login_logo_path', '') ?: setting('logo_path', '') ?: setting('site_logo_path', '');
     $authFavicon = setting('favicon_path', '/assets/img/favicon.png?v=20261206');
@@ -208,7 +208,7 @@ if ($uri === 'login/2fa') {
             $twoFaError = $res['error'] ?? 'Invalid code. Please try again.';
         }
     }
-    $siteName = setting('site_name', 'eliteali.com');
+    $siteName = setting('site_name', 'mailszo.com');
     $twoFaTheme = in_array($_COOKIE['pref_theme'] ?? '', ['dark','light']) ? $_COOKIE['pref_theme'] : (in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark');
     $twoFaLogo = setting('login_logo_path', '') ?: setting('logo_path', '') ?: setting('site_logo_path', '');
     $twoFaFavicon = setting('favicon_path', '/assets/img/favicon.png?v=20261206');
@@ -268,7 +268,7 @@ if ($uri === 'forgot-password') {
             $forgotMsg = 'If an account exists with that email, a password reset link has been sent.';
         }
     }
-    $siteName = setting('site_name', 'eliteali.com');
+    $siteName = setting('site_name', 'mailszo.com');
     $theme = in_array($_COOKIE['pref_theme'] ?? '', ['dark','light']) ? $_COOKIE['pref_theme'] : (in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark');
     $authLogo = setting('login_logo_path', '') ?: setting('logo_path', '') ?: setting('site_logo_path', '');
     $authFavicon = setting('favicon_path', '/assets/img/favicon.png?v=20261206');
@@ -330,7 +330,7 @@ if ($uri === 'reset-password') {
         }
     }
 
-    $siteName = setting('site_name', 'eliteali.com');
+    $siteName = setting('site_name', 'mailszo.com');
     $theme = in_array($_COOKIE['pref_theme'] ?? '', ['dark','light']) ? $_COOKIE['pref_theme'] : (in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark');
     $authLogo = setting('login_logo_path', '') ?: setting('logo_path', '') ?: setting('site_logo_path', '');
     $authFavicon = setting('favicon_path', '/assets/img/favicon.png?v=20261206');
@@ -889,7 +889,7 @@ if ($section === 'prelander') {
             if ($tpl) {
                 $html = $tpl['html_content'];
                 $html = str_replace(['{{offer_name}}','{{payout}}','{{payout_type}}','{{cta_url}}','{{affiliate_id}}','{{site_name}}'],
-                    ['[Offer Name Preview]','$50.00','CPA','#','0', setting('site_name','eliteali.com')], $html);
+                    ['[Offer Name Preview]','$50.00','CPA','#','0', setting('site_name','mailszo.com')], $html);
                 echo $html;
                 exit;
             }
@@ -917,7 +917,7 @@ if ($section === 'prelander') {
     }
 
     // Replace tokens and serve
-    $siteName = setting('site_name', 'eliteali.com');
+    $siteName = setting('site_name', 'mailszo.com');
     $html = $offer['pl_html'];
     $html = str_replace('{{offer_name}}',  htmlspecialchars($offer['name'] ?? '', ENT_QUOTES), $html);
     $html = str_replace('{{payout}}',      '$' . number_format((float)($offer['payout'] ?? 0), 2), $html);
@@ -1147,7 +1147,7 @@ $defaultTheme = $cookieTheme ?? $globalDefaultTheme;
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= e(setting('site_name', 'eliteali.com')) ?> – <?= $showRegister ? 'Register' : 'Sign In' ?></title>
+<title><?= e(setting('site_name', 'mailszo.com')) ?> – <?= $showRegister ? 'Register' : 'Sign In' ?></title>
 <?php if ($favicon): ?><link rel="icon" href="<?= e($favicon) ?>"><?php else: ?><link rel="icon" type="image/png" href="/assets/img/favicon.png?v=20261206">
 <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=20261206"><?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1159,15 +1159,15 @@ $defaultTheme = $cookieTheme ?? $globalDefaultTheme;
   <div class="login-card" style="<?= $showRegister ? 'max-width:580px;' : '' ?>">
     <div class="login-logo">
       <?php if ($loginLogo && file_exists($_SERVER['DOCUMENT_ROOT'] . $loginLogo)): ?>
-      <img src="<?= e($loginLogo) ?>" alt="<?= e(setting('site_name','eliteali.com')) ?>" style="max-height:60px;margin-bottom:12px">
+      <img src="<?= e($loginLogo) ?>" alt="<?= e(setting('site_name','mailszo.com')) ?>" style="max-height:60px;margin-bottom:12px">
       <?php else: ?>
-      <h1><?= e(setting('site_name', 'eliteali.com')) ?></h1>
+      <h1><?= e(setting('site_name', 'mailszo.com')) ?></h1>
       <?php endif; ?>
       <p><?= $showRegister ? ($isAdvertiser ? 'Apply for an advertiser account' : 'Create your account') : 'Welcome back! Sign in to continue' ?></p>
     </div>
 
     <?php if (!empty($loginError) && $loginError === '__pending__'): ?>
-    <div class="alert alert-warning" style="white-space:pre-wrap"><?= nl2br(e(setting('pending_account_message', "Your account is currently inactive. Please contact support for activation.\nTelegram: @eliteali"))) ?></div>
+    <div class="alert alert-warning" style="white-space:pre-wrap"><?= nl2br(e(setting('pending_account_message', "Your account is currently inactive. Please contact support for activation.\nTelegram: @mailszo"))) ?></div>
     <?php elseif (!empty($loginError) && $loginError === '__unverified__'): ?>
     <div class="alert alert-warning">Please verify your email address before signing in. Check your inbox for the verification link.</div>
     <?php elseif (!empty($loginError)): ?>
@@ -1586,7 +1586,7 @@ $defaultTheme = $cookieTheme ?? $globalDefaultTheme;
     <?php endif; ?>
 
     <div style="text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--border)">
-      <p style="font-size:11px;color:var(--text-muted)">&copy; <?= date('Y') ?> <?= e(setting('site_name', 'eliteali.com')) ?>. EdgeSoft Ltd. All Rights Reserved. | <?= e(strtolower(setting('site_name', 'eliteali.com'))) ?> CPA Affiliate Network</p>
+      <p style="font-size:11px;color:var(--text-muted)">&copy; <?= date('Y') ?> <?= e(setting('site_name', 'mailszo.com')) ?>. EdgeSoft Ltd. All Rights Reserved. | <?= e(strtolower(setting('site_name', 'mailszo.com'))) ?> CPA Affiliate Network</p>
     </div>
   </div>
 </div>

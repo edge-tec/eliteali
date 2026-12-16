@@ -1,4 +1,4 @@
--- eliteali.com Feature Migration
+-- mailszo.com Feature Migration
 -- Run this after the initial schema.sql
 
 SET FOREIGN_KEY_CHECKS=0;

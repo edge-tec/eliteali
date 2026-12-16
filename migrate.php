@@ -343,7 +343,7 @@ $defaultSettings = [
     ['terms_required', '0'],
     ['terms_and_conditions', ''],
     ['registration_email', '1'],
-    ['pending_account_message', "Your account is currently inactive. Please contact support for activation.\nTelegram: @eliteali"],
+    ['pending_account_message', "Your account is currently inactive. Please contact support for activation.\nTelegram: @mailszo"],
     ['turnstile_enabled', '0'],
     ['turnstile_site_key', ''],
     ['turnstile_secret_key', ''],

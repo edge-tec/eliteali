@@ -13,7 +13,7 @@ function parseFooterLinks(string $raw): array {
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'Mailszo');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -24,7 +24,7 @@ if (file_exists(__DIR__ . '/config.php')) {
 
     // Footer settings
     $footerDesc        = setting('footer_desc', 'Global performance & affiliate network. Connecting top advertisers with the world\'s best affiliates since 2023.');
-    $footerCopyright   = setting('footer_copyright', 'EdgeSoft Ltd. All Rights Reserved. | ' . strtolower($siteName) . ' CPA Affiliate Network');
+    $footerCopyright   = setting('footer_copyright', 'All Rights Reserved. | ' . strtolower($siteName) . ' Performance Affiliate Network');
     $footerPoweredBy   = setting('footer_powered_by', '');
     $footerSocialTg    = setting('footer_social_telegram', '') ?: 'https://t.me/contotis';
     if ($footerSocialTg === '#') $footerSocialTg = 'https://t.me/contotis';
@@ -35,9 +35,8 @@ if (file_exists(__DIR__ . '/config.php')) {
     $footerEmail       = setting('footer_contact_email') ?: 'support@' . (strpos($siteSlug, '.') !== false ? $siteSlug : $siteSlug . '.com');
     $footerTelegram    = setting('footer_contact_telegram') ?: '@contotis';
     $footerLocation    = setting('footer_contact_location', 'London, England');
-    $footerPlatformLinks  = parseFooterLinks(setting('footer_platform_links', "Sign Up|/register\nLogin|/login\nFeatures|#features\nHow It Works|#how-it-works\nPayments|#payments"));
+    $footerPlatformLinks  = parseFooterLinks(setting('footer_platform_links', "Sign Up|/register\nLogin|/login\nPlatform|#platform\nSolutions|#solutions\nPayouts|#payouts"));
     $footerVerticalsLinks = parseFooterLinks(setting('footer_verticals_links', "Dating CPA|#\nCasino iGaming|#\nFinance Offers|#\nSOI / DOI Flows|#\nNutra & Health|#"));
-    // Calculate total paid to affiliates
     $paidSum = 0;
     try {
         $paidSum = db()->query("SELECT SUM(amount) FROM payment_requests WHERE status='paid'")->fetchColumn() ?: 0;
@@ -46,17 +45,17 @@ if (file_exists(__DIR__ . '/config.php')) {
     }
     $totalPaidAff = floor(35000 + (float)$paidSum);
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'Mailszo'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $totalPaidAff = 35000;
     $faviconPath = ''; $landingTerms = ''; $landingPrivacy = '';
     $landingTheme = 'light';
     $footerDesc = 'Global performance & affiliate network. Connecting top advertisers with the world\'s best affiliates since 2023.';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'All Rights Reserved. | mailszo.com Performance Affiliate Network';
     $footerPoweredBy = '';
     $footerSocialTg = 'https://t.me/contotis'; $footerSocialLi = '#'; $footerSocialTw = '#'; $footerSocialFb = '#';
-    $siteSlug = 'eliteali.com';
-    $footerEmail = 'support@eliteali.com'; $footerTelegram = '@contotis'; $footerLocation = 'London, England';
-    $footerPlatformLinks  = parseFooterLinks("Sign Up|/register\nLogin|/login\nFeatures|#features\nHow It Works|#how-it-works\nPayments|#payments");
+    $siteSlug = 'mailszo.com';
+    $footerEmail = 'support@mailszo.com'; $footerTelegram = '@contotis'; $footerLocation = 'London, England';
+    $footerPlatformLinks  = parseFooterLinks("Sign Up|/register\nLogin|/login\nPlatform|#platform\nSolutions|#solutions\nPayouts|#payouts");
     $footerVerticalsLinks = parseFooterLinks("Dating CPA|#\nCasino iGaming|#\nFinance Offers|#\nSOI / DOI Flows|#\nNutra & Health|#");
 }
 $navLogo = $loginLogoPath ?: $logoPath;
@@ -85,8 +84,8 @@ $topCampaigns = parseLandingCampaigns(
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<?php if (class_exists('SeoManager')) SeoManager::renderHead($siteName . ' – Global Performance & Affiliate Network', $footerDesc ?? '', '/'); else { ?>
-<title><?= htmlspecialchars($siteName) ?> – Global Performance & Affiliate Network</title>
+<?php if (class_exists('SeoManager')) SeoManager::renderHead($siteName . ' – Performance Affiliate & CPA Network', $footerDesc ?? '', '/'); else { ?>
+<title><?= htmlspecialchars($siteName) ?> – Performance Affiliate & CPA Network</title>
 <meta name="description" content="<?= htmlspecialchars($footerDesc) ?>">
 <?php } ?>
 <?php if ($faviconPath): ?>
@@ -97,1061 +96,936 @@ $topCampaigns = parseLandingCampaigns(
 <?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --primary:#4f46e5;
-  --primary-dark:#3730a3;
-  --primary-light:#6366f1;
-  --primary-soft:#eef2ff;
-  --cyan:#0ea5e9;
-  --cyan-soft:#e0f2fe;
-  --emerald:#10b981;
-  --emerald-soft:#d1fae5;
-  --amber:#f59e0b;
-  --amber-soft:#fef3c7;
-  --coral:#f97316;
-  --bg:#f8fafc;
-  --bg-alt:#f1f5f9;
-  --surface:#ffffff;
-  --surface-glass:rgba(255,255,255,0.82);
-  --border:rgba(15,23,42,0.08);
-  --border-strong:rgba(79,70,229,0.22);
-  --text:#0f172a;
-  --text-secondary:#334155;
+  --ink:#0f172a;
+  --ink-2:#334155;
   --muted:#64748b;
-  --shadow-sm:0 4px 12px rgba(15,23,42,0.05),0 1px 2px rgba(15,23,42,0.04);
-  --shadow-3d:0 22px 45px -12px rgba(15,23,42,0.12),0 8px 18px -6px rgba(79,70,229,0.08),inset 0 1px 0 rgba(255,255,255,0.95);
-  --shadow-3d-hover:0 32px 64px -14px rgba(79,70,229,0.22),0 14px 26px -8px rgba(15,23,42,0.10),inset 0 1px 0 rgba(255,255,255,1);
-  --radius:20px;
+  --paper:#fafaf9;
+  --surface:#ffffff;
+  --surface-2:#f4f4f2;
+  --line:rgba(15,23,42,0.09);
+  --line-strong:rgba(15,23,42,0.16);
+  --emerald:#059669;
+  --emerald-dark:#047857;
+  --emerald-soft:#ecfdf5;
+  --gold:#d97706;
+  --gold-soft:#fffbeb;
+  --teal:#0d9488;
+  --shadow-card:0 1px 2px rgba(15,23,42,0.04), 0 18px 40px -18px rgba(15,23,42,0.12);
+  --shadow-3d:0 36px 80px -20px rgba(15,23,42,0.18), 0 12px 26px -10px rgba(15,23,42,0.08), inset 0 1px 0 rgba(255,255,255,0.9);
+  --shadow-bento-hover:0 28px 56px -18px rgba(15,23,42,0.16), 0 6px 16px -6px rgba(5,150,105,0.10);
 }
 
 html{scroll-behavior:smooth;color-scheme:light}
 body{
   font-family:'Inter',system-ui,-apple-system,sans-serif;
-  background:var(--bg);
-  color:var(--text);
+  background:var(--paper);
+  color:var(--ink);
   line-height:1.6;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
 }
-h1,h2,h3,h4,.nav-logo,.footer-logo{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+h1,h2,h3,h4,.brand-name{font-family:'Plus Jakarta Sans','Inter',sans-serif}
+.serif-accent{
+  font-family:'Instrument Serif',Georgia,serif;
+  font-style:italic;font-weight:400;
+  color:var(--emerald);letter-spacing:0;
+}
 a{text-decoration:none;color:inherit}
 button{font-family:inherit}
 
-/* ── 3D AMBIENT LIGHT BACKGROUND ── */
-.bg-scene{
-  position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
-  background:
-    radial-gradient(ellipse 65% 50% at 10% 0%, rgba(99,102,241,0.12) 0%, transparent 65%),
-    radial-gradient(ellipse 55% 45% at 92% 12%, rgba(14,165,233,0.11) 0%, transparent 65%),
-    radial-gradient(ellipse 50% 45% at 50% 100%, rgba(16,185,129,0.07) 0%, transparent 70%),
-    var(--bg);
+/* ── TOP ANNOUNCEMENT BAR ── */
+.top-strip{
+  background:var(--ink);color:#e2e8f0;
+  font-size:12.5px;font-weight:500;
+  padding:9px 20px;text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;
 }
-.bg-grid{
-  position:absolute;inset:0;
-  background-image:
-    linear-gradient(rgba(15,23,42,0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15,23,42,0.03) 1px, transparent 1px);
-  background-size:48px 48px;
-  mask-image:radial-gradient(ellipse 80% 60% at 50% 25%, #000 35%, transparent 100%);
+.strip-pill{
+  background:rgba(16,185,129,0.18);color:#6ee7b7;
+  border:1px solid rgba(16,185,129,0.35);
+  border-radius:999px;padding:2px 9px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;
 }
-.sphere-3d{
-  position:absolute;border-radius:50%;
-  box-shadow:inset -14px -18px 34px rgba(15,23,42,0.08), inset 12px 12px 24px rgba(255,255,255,0.9), 0 24px 48px rgba(79,70,229,0.12);
-}
-.sphere-1{
-  width:150px;height:150px;top:110px;right:7%;
-  background:radial-gradient(circle at 32% 28%, #ffffff 0%, #e0e7ff 45%, #a5b4fc 100%);
-  opacity:.75;
-}
-.sphere-2{
-  width:92px;height:92px;top:520px;left:4%;
-  background:radial-gradient(circle at 30% 30%, #ffffff 0%, #bae6fd 50%, #38bdf8 100%);
-  opacity:.65;
-}
-.sphere-3{
-  width:68px;height:68px;top:240px;left:46%;
-  background:radial-gradient(circle at 30% 25%, #ffffff 0%, #a7f3d0 55%, #34d399 100%);
-  opacity:.55;
-}
-@media (prefers-reduced-motion: no-preference){
-  .sphere-1{animation:floatSlow 8s ease-in-out infinite}
-  .sphere-2{animation:floatSlow 10s ease-in-out -3s infinite}
-  .sphere-3{animation:floatSlow 7s ease-in-out -1.5s infinite}
-}
-@keyframes floatSlow{
-  0%,100%{transform:translate3d(0,0,0)}
-  50%{transform:translate3d(0,-16px,0)}
-}
+.top-strip a{color:#ffffff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 
-/* ── NAVIGATION ── */
-.site-nav{
-  position:fixed;top:14px;left:50%;transform:translateX(-50%);
-  width:min(1260px, calc(100% - 32px));
-  z-index:1000;height:68px;padding:0 22px;
-  display:flex;align-items:center;gap:24px;
-  background:rgba(255,255,255,0.82);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid rgba(255,255,255,0.9);
-  border-radius:18px;
-  box-shadow:0 12px 32px -10px rgba(15,23,42,0.10), 0 1px 2px rgba(15,23,42,0.05);
+/* ── ARCHITECTURAL HEADER ── */
+.site-header{
+  position:sticky;top:0;z-index:900;
+  background:rgba(250,250,249,0.88);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
   transition:box-shadow .25s ease, background-color .25s ease;
 }
-.site-nav.scrolled{
-  background:rgba(255,255,255,0.95);
-  box-shadow:0 18px 40px -12px rgba(15,23,42,0.16), 0 2px 6px rgba(79,70,229,0.06);
+.site-header.scrolled{
+  background:rgba(255,255,255,0.96);
+  box-shadow:0 10px 30px -14px rgba(15,23,42,0.10);
 }
-.nav-logo{
-  font-size:21px;font-weight:800;letter-spacing:-0.6px;
-  display:inline-flex;align-items:center;gap:10px;flex-shrink:0;
-  color:var(--text);
+.header-inner{
+  max-width:1240px;margin:0 auto;height:72px;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
 }
-.logo-cube{
+.brand-link{display:inline-flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-mark{
   width:34px;height:34px;border-radius:10px;
-  background:linear-gradient(135deg,var(--primary),var(--cyan));
-  display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:800;
-  box-shadow:0 8px 18px -4px rgba(79,70,229,0.45), inset 0 1px 1px rgba(255,255,255,0.5);
+  background:var(--ink);color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:16px;
+  box-shadow:0 6px 14px -4px rgba(15,23,42,0.35), inset 0 1px 0 rgba(255,255,255,0.22);
+  position:relative;
 }
-.nav-links{display:flex;align-items:center;gap:6px;list-style:none;margin:0 auto}
-.nav-links a{
-  color:var(--text-secondary);font-size:14px;font-weight:500;
-  padding:8px 14px;border-radius:10px;
-  transition:color .2s, background-color .2s;
+.brand-mark::after{
+  content:'';position:absolute;bottom:5px;right:5px;width:6px;height:6px;border-radius:50%;background:#10b981;
 }
-.nav-links a:hover{color:var(--primary);background:var(--primary-soft)}
-.nav-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.brand-name{font-size:20px;font-weight:800;letter-spacing:-0.03em;color:var(--ink)}
+.nav-menu{display:flex;align-items:center;gap:4px;list-style:none}
+.nav-menu a{
+  font-size:14px;font-weight:500;color:var(--ink-2);
+  padding:8px 14px;border-radius:10px;transition:color .2s, background-color .2s;
+}
+.nav-menu a:hover{color:var(--ink);background:rgba(15,23,42,0.05)}
+.header-cta{display:flex;align-items:center;gap:10px}
 
-/* ── 3D TACTILE BUTTONS ── */
+/* ── BUTTONS ── */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:10px 20px;border-radius:12px;font-size:14px;font-weight:600;
-  border:none;cursor:pointer;white-space:nowrap;
-  transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, background-color .2s ease, border-color .2s ease, color .2s ease;
+  padding:10px 20px;border-radius:11px;font-size:14px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;white-space:nowrap;
+  transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, background-color .2s ease, border-color .2s ease;
 }
-.btn-primary{
-  background:linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
-  color:#fff;
-  box-shadow:
-    0 10px 22px -6px rgba(79,70,229,0.50),
-    0 3px 0 #3730a3,
-    inset 0 1px 0 rgba(255,255,255,0.35);
+.btn-ink{
+  background:var(--ink);color:#ffffff;
+  box-shadow:0 10px 20px -8px rgba(15,23,42,0.45), 0 2px 0 #020617;
 }
-.btn-primary:hover{
-  transform:translateY(-2px);
-  box-shadow:
-    0 16px 30px -6px rgba(79,70,229,0.55),
-    0 5px 0 #3730a3,
-    inset 0 1px 0 rgba(255,255,255,0.45);
+.btn-ink:hover{transform:translateY(-2px);background:#1e293b;box-shadow:0 14px 28px -8px rgba(15,23,42,0.5), 0 4px 0 #020617}
+.btn-emerald{
+  background:linear-gradient(180deg,#10b981 0%,#059669 100%);color:#ffffff;
+  box-shadow:0 10px 22px -6px rgba(5,150,105,0.45), 0 2px 0 #047857, inset 0 1px 0 rgba(255,255,255,0.3);
 }
-.btn-primary:active{
-  transform:translateY(2px);
-  box-shadow:0 4px 12px -4px rgba(79,70,229,0.45), 0 1px 0 #3730a3;
+.btn-emerald:hover{transform:translateY(-2px);box-shadow:0 16px 30px -6px rgba(5,150,105,0.52), 0 4px 0 #047857}
+.btn-outline{
+  background:#ffffff;color:var(--ink);border-color:var(--line-strong);
+  box-shadow:0 2px 6px rgba(15,23,42,0.04);
 }
-.btn-surface{
-  background:#ffffff;color:var(--text);
-  border:1px solid rgba(15,23,42,0.12);
-  box-shadow:0 6px 14px -6px rgba(15,23,42,0.12), 0 2px 0 rgba(15,23,42,0.06);
-}
-.btn-surface:hover{
-  transform:translateY(-2px);border-color:rgba(79,70,229,0.35);color:var(--primary);
-  box-shadow:0 12px 24px -8px rgba(79,70,229,0.18), 0 4px 0 rgba(79,70,229,0.12);
-}
-.btn-ghost{background:transparent;color:var(--text-secondary);padding:10px 16px}
-.btn-ghost:hover{color:var(--primary);background:var(--primary-soft)}
-.btn-lg{padding:14px 28px;font-size:15px;border-radius:14px}
+.btn-outline:hover{transform:translateY(-2px);border-color:var(--ink);box-shadow:0 8px 18px -6px rgba(15,23,42,0.12)}
+.btn-ghost{background:transparent;color:var(--ink-2)}
+.btn-ghost:hover{color:var(--ink);background:rgba(15,23,42,0.05)}
+.btn-lg{padding:14px 28px;font-size:15px;border-radius:12px}
 
-.ham{
+.mobile-toggle{
   display:none;flex-direction:column;gap:5px;
-  background:var(--surface);border:1px solid var(--border);
-  border-radius:10px;padding:9px;cursor:pointer;margin-left:auto;
+  background:#fff;border:1px solid var(--line-strong);border-radius:10px;padding:9px;cursor:pointer;
 }
-.ham span{width:20px;height:2px;background:var(--text);border-radius:2px;transition:transform .25s, opacity .25s}
+.mobile-toggle span{width:20px;height:2px;background:var(--ink);border-radius:2px}
 
-/* ── HERO SECTION WITH 3D STAGE ── */
-main{position:relative;z-index:1}
-.hero{
-  max-width:1280px;margin:0 auto;
-  padding:136px 24px 88px;
-  display:grid;grid-template-columns:1.02fr 0.98fr;gap:56px;align-items:center;
+/* ── CENTERED EDITORIAL HERO + 3D COMMAND DECK ── */
+.hero-section{
+  position:relative;overflow:hidden;
+  padding:74px 24px 92px;
+  background:
+    radial-gradient(ellipse 75% 48% at 50% 0%, rgba(5,150,105,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 35% at 88% 22%, rgba(217,119,6,0.06) 0%, transparent 70%),
+    var(--paper);
+  border-bottom:1px solid var(--line);
 }
-.hero-badge{
-  display:inline-flex;align-items:center;gap:9px;
-  background:#ffffff;border:1px solid rgba(79,70,229,0.18);
-  border-radius:999px;padding:6px 16px 6px 10px;
-  font-size:13px;font-weight:600;color:var(--primary);
-  box-shadow:0 8px 20px -8px rgba(79,70,229,0.22);
-  margin-bottom:24px;
+.hero-dot-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(15,23,42,0.08) 1px, transparent 1px);
+  background-size:28px 28px;
+  mask-image:radial-gradient(ellipse 78% 60% at 50% 20%, #000 30%, transparent 100%);
 }
-.badge-dot{
-  width:9px;height:9px;border-radius:50%;background:var(--emerald);
-  box-shadow:0 0 0 4px rgba(16,185,129,0.2);
+.hero-inner{max-width:1180px;margin:0 auto;position:relative;z-index:1}
+.hero-copy{text-align:center;max-width:800px;margin:0 auto 52px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#ffffff;border:1px solid var(--line-strong);
+  border-radius:999px;padding:6px 15px;font-size:12.5px;font-weight:600;color:var(--ink-2);
+  box-shadow:0 4px 12px -4px rgba(15,23,42,0.08);margin-bottom:22px;
 }
-.hero h1{
-  font-size:clamp(38px,4.6vw,60px);
-  font-weight:800;line-height:1.08;letter-spacing:-0.03em;
-  color:var(--text);margin-bottom:20px;
+.eyebrow-dot{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 0 3px rgba(5,150,105,0.2)}
+.hero-copy h1{
+  font-size:clamp(40px,5.5vw,68px);font-weight:800;line-height:1.05;
+  letter-spacing:-0.035em;color:var(--ink);margin-bottom:20px;
 }
-.grad-text{
-  background:linear-gradient(135deg, #4f46e5 0%, #0ea5e9 60%, #10b981 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+.hero-copy .serif-accent{font-size:1.12em;padding:0 4px}
+.hero-copy p{
+  font-size:17.5px;color:var(--muted);line-height:1.7;
+  max-width:610px;margin:0 auto 30px;
 }
-.hero-sub{
-  font-size:17px;color:var(--muted);line-height:1.75;
-  max-width:520px;margin-bottom:32px;
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+.hero-proof{
+  display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;
+  font-size:13px;color:var(--muted);font-weight:500;
 }
-.hero-btns{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:38px}
-.hero-trust{display:flex;align-items:center;gap:14px;margin-bottom:36px}
-.trust-avatars{display:flex}
-.trust-avatar{
-  width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;margin-left:-10px;
-  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#fff;
-  box-shadow:0 6px 14px rgba(15,23,42,0.12);
-}
-.trust-avatar:first-child{margin-left:0}
-.trust-text{font-size:13.5px;color:var(--muted)}
-.trust-text strong{color:var(--text)}
+.hero-proof span{display:inline-flex;align-items:center;gap:6px}
+.hero-proof strong{color:var(--ink)}
 
-.hero-metrics{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:500px;
-}
-.hero-metric{
-  background:rgba(255,255,255,0.88);
-  border:1px solid rgba(255,255,255,0.95);
-  border-radius:16px;padding:14px 16px;
-  box-shadow:0 12px 26px -10px rgba(15,23,42,0.09), inset 0 1px 0 #fff;
-}
-.hero-metric-num{
-  display:block;font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:22px;font-weight:800;color:var(--text);line-height:1.15;
-}
-.hero-metric-lbl{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:3px}
-
-/* ── 3D HERO STAGE ── */
-.hero-stage{
-  perspective:1400px;
+/* ── 3D ARCHITECTURAL COMMAND DECK ── */
+.deck-perspective{
+  perspective:1800px;
   position:relative;
-  padding:28px 18px 34px;
+  max-width:1060px;margin:0 auto;
+  padding:14px 12px 26px;
 }
-.stage-card-3d{
-  --rx:6deg;--ry:-8deg;--gx:50%;--gy:20%;
-  position:relative;
+.deck-3d{
+  --rx:7deg;--ry:0deg;
   transform-style:preserve-3d;
   transform:rotateX(var(--rx)) rotateY(var(--ry));
-  transition:transform .28s cubic-bezier(.22,1,.36,1);
-  background:linear-gradient(155deg, #ffffff 0%, #f8faff 100%);
-  border:1px solid rgba(255,255,255,0.95);
-  border-radius:26px;
-  padding:24px;
-  box-shadow:
-    -18px 28px 56px -14px rgba(15,23,42,0.16),
-    12px 16px 36px -12px rgba(79,70,229,0.16),
-    0 1px 0 rgba(255,255,255,1) inset,
-    0 -3px 0 rgba(79,70,229,0.08) inset;
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+  background:#ffffff;
+  border:1px solid rgba(15,23,42,0.11);
+  border-radius:24px;
+  box-shadow:var(--shadow-3d);
+  overflow:visible;
+  position:relative;
 }
-.stage-card-3d::after{
-  content:'';position:absolute;inset:0;border-radius:26px;pointer-events:none;
-  background:radial-gradient(circle 320px at var(--gx) var(--gy), rgba(255,255,255,0.75), transparent 60%);
-  opacity:.7;
-}
-.stage-base-shadow{
-  position:absolute;left:10%;right:10%;bottom:4px;height:32px;
-  background:radial-gradient(ellipse at center, rgba(79,70,229,0.22) 0%, transparent 72%);
-  filter:blur(12px);z-index:-1;
-}
-.dm-topbar{
+.deck-bar{
   display:flex;align-items:center;justify-content:space-between;
-  padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--border);
+  padding:14px 20px;border-bottom:1px solid var(--line);
+  background:#fafaf9;border-radius:24px 24px 0 0;
 }
-.dm-dots{display:flex;align-items:center;gap:7px}
-.dm-dot{width:10px;height:10px;border-radius:50%}
-.dm-title{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:8px}
-.dm-live-pill{
-  display:inline-flex;align-items:center;gap:6px;
-  background:var(--emerald-soft);color:#047857;
-  font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;
+.deck-dots{display:flex;align-items:center;gap:7px}
+.deck-dots i{width:10px;height:10px;border-radius:50%;display:block}
+.deck-url{
+  background:#ffffff;border:1px solid var(--line);border-radius:8px;
+  padding:5px 16px;font-size:12px;color:var(--muted);font-weight:500;
 }
-.dm-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px;transform:translateZ(18px)}
-.dm-kpi{
-  background:#ffffff;border:1px solid var(--border);border-radius:14px;padding:12px;
-  box-shadow:0 8px 18px -8px rgba(15,23,42,0.08);
+.deck-live{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  color:var(--emerald-dark);background:var(--emerald-soft);padding:4px 11px;border-radius:999px;
 }
-.dm-kpi-lbl{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.dm-kpi-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;margin-top:4px;color:var(--text)}
-.dm-kpi-val.emerald{color:#059669}
-.dm-kpi-val.indigo{color:var(--primary)}
-.dm-kpi-val.cyan{color:#0284c7}
-.dm-kpi-delta{font-size:10.5px;color:#059669;font-weight:600;margin-top:2px}
+.deck-body{
+  display:grid;grid-template-columns:200px 1fr 270px;gap:0;
+}
+.deck-sidebar{
+  padding:20px 16px;border-right:1px solid var(--line);background:#fcfcfb;
+  border-radius:0 0 0 24px;display:flex;flex-direction:column;gap:6px;
+}
+.side-item{
+  padding:9px 12px;border-radius:10px;font-size:12.5px;font-weight:600;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.side-item.active{background:var(--ink);color:#fff}
+.side-badge{font-size:10.5px;background:rgba(16,185,129,0.2);color:#10b981;padding:1px 7px;border-radius:999px}
+.deck-main{padding:22px}
+.deck-kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.d-kpi{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;
+}
+.d-kpi-l{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.d-kpi-v{font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;color:var(--ink);margin-top:4px}
+.d-kpi-d{font-size:11px;font-weight:600;color:var(--emerald);margin-top:2px}
+.deck-chart{
+  background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px;
+}
+.deck-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;font-weight:600;color:var(--ink-2)}
+.deck-right{
+  padding:20px;border-left:1px solid var(--line);background:#fcfcfb;border-radius:0 0 24px 0;
+  display:flex;flex-direction:column;gap:12px;
+}
+.deck-right-title{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.camp-item{
+  background:#ffffff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;
+  display:flex;flex-direction:column;gap:5px;
+}
+.camp-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--ink)}
+.camp-bot{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--muted)}
+.tag-live{background:var(--emerald-soft);color:var(--emerald-dark);padding:2px 8px;border-radius:999px;font-weight:700;font-size:10px}
+.tag-pend{background:var(--gold-soft);color:#b45309;padding:2px 8px;border-radius:999px;font-weight:700;font-size:10px}
 
-.dm-chart-box{
-  background:#f8fafc;border:1px solid var(--border);border-radius:16px;
-  padding:14px 16px;margin-bottom:14px;transform:translateZ(12px);
-}
-.dm-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:12px;font-weight:600;color:var(--text-secondary)}
-.dm-chart-head strong{color:#059669}
-.dm-rows{display:flex;flex-direction:column;gap:8px;transform:translateZ(10px)}
-.dm-row{
-  display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:10px;
-  background:#ffffff;border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:12px;
-}
-.dm-row-name{font-weight:600;color:var(--text-secondary)}
-.dm-row-pay{font-weight:800;color:var(--text)}
-.pill{padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:700}
-.pill-active{background:var(--emerald-soft);color:#047857}
-.pill-pending{background:var(--amber-soft);color:#b45309}
-
-/* Floating 3D Satellite Widgets */
-.float-3d{
+/* Floating 3D Architectural Callouts */
+.callout-3d{
   position:absolute;
-  background:rgba(255,255,255,0.95);
-  backdrop-filter:blur(14px);
-  border:1px solid rgba(255,255,255,1);
-  border-radius:18px;padding:12px 16px;
-  box-shadow:0 22px 44px -10px rgba(15,23,42,0.18), 0 4px 12px rgba(79,70,229,0.10);
-  transform:translateZ(52px);
-  display:flex;align-items:center;gap:12px;
+  background:#ffffff;border:1px solid rgba(15,23,42,0.10);
+  border-radius:16px;padding:13px 16px;
+  box-shadow:0 24px 48px -12px rgba(15,23,42,0.22), 0 4px 12px rgba(15,23,42,0.06);
+  transform:translateZ(48px);
+  display:flex;align-items:center;gap:12px;z-index:4;
 }
-.float-top-right{top:-18px;right:-14px}
-.float-bottom-left{bottom:-18px;left:-18px}
-.float-icon{
-  width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;
-  font-size:18px;flex-shrink:0;
+.callout-left{left:-26px;bottom:28px}
+.callout-right{right:-26px;top:68px}
+.callout-ico{
+  width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:800;flex-shrink:0;
 }
-.float-icon.emerald{background:linear-gradient(135deg,#10b981,#34d399);color:#fff;box-shadow:0 8px 16px -4px rgba(16,185,129,0.45)}
-.float-icon.indigo{background:linear-gradient(135deg,#4f46e5,#0ea5e9);color:#fff;box-shadow:0 8px 16px -4px rgba(79,70,229,0.45)}
-.float-lbl{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
-.float-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:var(--text)}
-.float-sub{font-size:11px;color:#059669;font-weight:600}
+.callout-ico.em{background:var(--emerald);color:#fff}
+.callout-ico.dk{background:var(--ink);color:#fff}
+.callout-lbl{font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.callout-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:15.5px;font-weight:800;color:var(--ink)}
 
-/* ── TICKER WITH PAUSE CONTROL (WCAG 2.2.2) ── */
-.ticker-wrap{
-  position:relative;overflow:hidden;
-  background:#ffffff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
-  padding:16px 0;
+/* ── METRICS BAR ── */
+.metrics-strip{
+  background:#ffffff;border-bottom:1px solid var(--line);padding:34px 24px;
 }
-.ticker-controls{
-  position:absolute;right:16px;top:50%;transform:translateY(-50%);z-index:5;
-  background:linear-gradient(90deg, transparent, #ffffff 28%);padding-left:28px;
+.metrics-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(5,1fr);gap:20px;text-align:center;
 }
-.ticker-btn{
-  background:#f1f5f9;border:1px solid var(--border);color:var(--text-secondary);
-  border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;
-  transition:background-color .2s, color .2s;
-}
-.ticker-btn:hover{background:var(--primary-soft);color:var(--primary)}
-.ticker-track{display:flex;gap:36px;width:max-content}
-@media (prefers-reduced-motion: no-preference){
-  .ticker-track{animation:marquee 30s linear infinite}
-  .ticker-wrap.paused .ticker-track,
-  .ticker-track:hover{animation-play-state:paused}
-}
-@keyframes marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-.ticker-chip{
-  display:inline-flex;align-items:center;gap:10px;
-  background:var(--bg);border:1px solid var(--border);
-  border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600;color:var(--text-secondary);
-  box-shadow:0 4px 10px -4px rgba(15,23,42,0.06);white-space:nowrap;
-}
+.m-cell{padding:8px;border-right:1px solid var(--line)}
+.m-cell:last-child{border-right:none}
+.m-val{font-family:'Plus Jakarta Sans',sans-serif;font-size:32px;font-weight:800;color:var(--ink);line-height:1.1}
+.m-val span{color:var(--emerald)}
+.m-lbl{font-size:13px;color:var(--muted);font-weight:500;margin-top:4px}
 
-/* ── SECTIONS & SCROLL REVEAL ── */
-.section{padding:92px 24px}
-.section-alt{background:linear-gradient(180deg, #f1f5f9 0%, #f8fafc 100%);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
-.container{max-width:1240px;margin:0 auto}
-.sec-head{max-width:640px;margin-bottom:54px}
+/* ── SECTIONS ── */
+.sec{padding:92px 24px}
+.sec-white{background:#ffffff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.wrap{max-width:1200px;margin:0 auto}
+.sec-head{max-width:660px;margin-bottom:48px}
 .sec-head.center{text-align:center;margin-left:auto;margin-right:auto}
-.sec-pill{
-  display:inline-flex;align-items:center;gap:7px;
-  background:var(--primary-soft);color:var(--primary);
-  border:1px solid rgba(79,70,229,0.16);
-  border-radius:999px;padding:5px 14px;font-size:12px;font-weight:700;
-  text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;
+.kicker{
+  display:inline-block;font-size:12px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--emerald);margin-bottom:10px;
 }
 .sec-head h2{
-  font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.12;
-  letter-spacing:-0.025em;color:var(--text);margin-bottom:14px;
+  font-size:clamp(30px,3.8vw,46px);font-weight:800;line-height:1.1;
+  letter-spacing:-0.03em;color:var(--ink);margin-bottom:14px;
 }
 .sec-head p{font-size:16.5px;color:var(--muted);line-height:1.7}
 
-/* Compositor-safe scroll reveal with progressive enhancement */
+/* Scroll reveal (compositor-safe + progressive enhancement) */
 @media (prefers-reduced-motion: no-preference){
   @supports ((animation-timeline: view()) and (animation-range: entry)){
-    @keyframes reveal-up{
-      from{opacity:0;transform:translate3d(0,28px,0) scale(0.98)}
-      to{opacity:1;transform:translate3d(0,0,0) scale(1)}
+    @keyframes rise-in{
+      from{opacity:0;transform:translate3d(0,26px,0)}
+      to{opacity:1;transform:translate3d(0,0,0)}
     }
-    .reveal-item{
-      animation:reveal-up auto ease-out both;
+    .reveal{
+      animation:rise-in auto ease-out both;
       animation-timeline:view();
-      animation-range:entry 0% entry 32%;
+      animation-range:entry 0% entry 28%;
     }
   }
 }
-.reveal-fallback{opacity:0;transform:translate3d(0,24px,0);transition:opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1)}
-.reveal-fallback.is-visible{opacity:1;transform:translate3d(0,0,0)}
+.reveal-fb{opacity:0;transform:translate3d(0,22px,0);transition:opacity .5s ease, transform .5s cubic-bezier(.22,1,.36,1)}
+.reveal-fb.in{opacity:1;transform:translate3d(0,0,0)}
 
-/* ── 3D STATS BAND ── */
-.stats-grid{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
+/* ── 12-COLUMN ASYMMETRIC 3D BENTO GRID ── */
+.bento-grid{
+  display:grid;grid-template-columns:repeat(12,1fr);gap:20px;perspective:1400px;
 }
-.stat-card-3d{
-  background:#ffffff;border:1px solid rgba(255,255,255,0.95);
-  border-radius:22px;padding:28px 20px;text-align:center;
-  box-shadow:var(--shadow-3d);
-  transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease;
-}
-.stat-card-3d:hover{transform:translateY(-6px);box-shadow:var(--shadow-3d-hover)}
-.stat-num{
-  display:block;font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:34px;font-weight:800;line-height:1.1;margin-bottom:6px;
-  background:linear-gradient(135deg, var(--primary) 0%, var(--cyan) 100%);
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
-.stat-lbl{font-size:13px;font-weight:600;color:var(--muted)}
-
-/* ── 3D FEATURE CARDS ── */
-.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1200px}
-.card-3d{
+.bento{
   --rx:0deg;--ry:0deg;
-  background:#ffffff;
-  border:1px solid rgba(15,23,42,0.07);
-  border-radius:22px;padding:30px 26px;
-  box-shadow:var(--shadow-3d);
+  background:#ffffff;border:1px solid var(--line);border-radius:22px;padding:30px;
+  box-shadow:var(--shadow-card);
   transform-style:preserve-3d;
   transform:rotateX(var(--rx)) rotateY(var(--ry));
-  transition:transform .22s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, border-color .25s ease;
-  position:relative;
+  transition:transform .24s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, border-color .25s ease;
+  display:flex;flex-direction:column;justify-content:space-between;gap:22px;
 }
-.card-3d:hover{
-  border-color:rgba(79,70,229,0.28);
-  box-shadow:var(--shadow-3d-hover);
+.bento:hover{border-color:rgba(5,150,105,0.32);box-shadow:var(--shadow-bento-hover)}
+.span-7{grid-column:span 7}
+.span-5{grid-column:span 5}
+.span-6{grid-column:span 6}
+.bento-tag{
+  display:inline-flex;align-items:center;gap:6px;width:fit-content;
+  background:var(--surface-2);border:1px solid var(--line);
+  border-radius:999px;padding:4px 12px;font-size:11.5px;font-weight:700;color:var(--ink-2);
+  margin-bottom:14px;
 }
-.icon-3d{
-  width:56px;height:56px;border-radius:16px;
-  display:flex;align-items:center;justify-content:center;font-size:24px;
-  margin-bottom:20px;transform:translateZ(24px);
-  box-shadow:0 12px 22px -8px rgba(15,23,42,0.18), inset 0 1px 1px rgba(255,255,255,0.65);
-}
-.icon-indigo{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff}
-.icon-cyan{background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff}
-.icon-emerald{background:linear-gradient(135deg,#34d399,#059669);color:#fff}
-.icon-amber{background:linear-gradient(135deg,#fbbf24,#d97706);color:#fff}
-.icon-coral{background:linear-gradient(135deg,#fb923c,#ea580c);color:#fff}
-.icon-rose{background:linear-gradient(135deg,#f472b6,#db2777);color:#fff}
-.card-3d h3{font-size:18px;font-weight:700;color:var(--text);margin-bottom:10px;transform:translateZ(16px)}
-.card-3d p{font-size:14.5px;color:var(--muted);line-height:1.68;transform:translateZ(10px)}
+.bento h3{font-size:21px;font-weight:800;letter-spacing:-0.02em;color:var(--ink);margin-bottom:8px}
+.bento p{font-size:14.5px;color:var(--muted);line-height:1.68}
 
-/* ── 3D SHOWCASE PANEL ── */
-.showcase-card{
-  background:linear-gradient(135deg, #ffffff 0%, #eef2ff 55%, #e0f2fe 100%);
-  border:1px solid rgba(255,255,255,0.95);
-  border-radius:30px;padding:48px;
-  box-shadow:0 30px 65px -18px rgba(79,70,229,0.18), 0 8px 20px -8px rgba(15,23,42,0.08);
-  display:grid;grid-template-columns:1fr 1.05fr;gap:44px;align-items:center;
+.bento-ui{
+  background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px;
 }
-.check-list{display:flex;flex-direction:column;gap:14px;margin-top:26px}
-.check-item{display:flex;align-items:flex-start;gap:12px;font-size:14.5px;color:var(--text-secondary)}
-.check-badge{
-  width:24px;height:24px;border-radius:50%;flex-shrink:0;margin-top:1px;
-  background:linear-gradient(135deg,#10b981,#059669);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;
-  box-shadow:0 6px 14px -4px rgba(16,185,129,0.5);
-}
-.showcase-dash-wrap{perspective:1200px}
-.showcase-dash{
-  background:#ffffff;border:1px solid rgba(15,23,42,0.08);border-radius:22px;padding:24px;
-  box-shadow:0 26px 54px -14px rgba(15,23,42,0.16), 0 4px 12px rgba(79,70,229,0.08);
-  transform:rotateY(-5deg) rotateX(3deg);
-  transition:transform .35s cubic-bezier(.22,1,.36,1);
-}
-.showcase-dash:hover{transform:rotateY(0deg) rotateX(0deg)}
-.mini-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
-.mini-kpi{
-  background:var(--bg);border:1px solid var(--border);border-radius:12px;
-  padding:12px 8px;text-align:center;
-}
-.mini-kpi strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800}
-.mini-kpi span{font-size:11px;color:var(--muted);font-weight:600}
+.latency-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:12px;font-weight:600}
+.latency-row:last-child{margin-bottom:0}
+.latency-lbl{width:92px;color:var(--ink-2);flex-shrink:0}
+.latency-bar{flex:1;height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.latency-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--emerald),var(--teal))}
+.latency-val{width:46px;text-align:right;color:var(--emerald-dark)}
 
-/* ── 3D STEPS (HOW IT WORKS) ── */
-.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative}
-.step-card-3d{
-  background:#ffffff;border:1px solid var(--border);border-radius:22px;
-  padding:30px 24px;text-align:center;
-  box-shadow:var(--shadow-3d);
-  transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease;
+.geo-pills{display:flex;flex-wrap:wrap;gap:8px}
+.geo-pill{
+  background:#ffffff;border:1px solid var(--line);border-radius:10px;
+  padding:8px 12px;font-size:12px;font-weight:600;color:var(--ink-2);
+  display:inline-flex;align-items:center;gap:6px;
 }
-.step-card-3d:hover{transform:translateY(-8px);box-shadow:var(--shadow-3d-hover)}
-.step-orb{
-  width:64px;height:64px;border-radius:20px;margin:0 auto 20px;
-  background:linear-gradient(135deg, var(--primary) 0%, var(--cyan) 100%);
-  color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:800;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 14px 28px -8px rgba(79,70,229,0.5), inset 0 2px 2px rgba(255,255,255,0.45);
-}
-.step-card-3d h3{font-size:17px;font-weight:700;margin-bottom:8px;color:var(--text)}
-.step-card-3d p{font-size:14px;color:var(--muted);line-height:1.65}
+.geo-pill strong{color:var(--emerald-dark)}
 
-/* ── PAYMENTS GRID ── */
-.payments-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pay-card-3d{
-  background:#ffffff;border:1px solid var(--border);border-radius:20px;padding:24px;
-  display:flex;align-items:center;gap:16px;
-  box-shadow:var(--shadow-3d);
-  transition:transform .25s cubic-bezier(.22,1,.36,1), box-shadow .25s ease, border-color .25s ease;
+.pay-rails{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rail-chip{
+  background:#ffffff;border:1px solid var(--line);border-radius:12px;padding:12px;
+  text-align:center;font-size:13px;font-weight:700;color:var(--ink);
 }
-.pay-card-3d:hover{transform:translateY(-5px);border-color:rgba(79,70,229,0.28);box-shadow:var(--shadow-3d-hover)}
-.pay-icon{
-  width:52px;height:52px;border-radius:14px;
-  background:var(--primary-soft);color:var(--primary);
-  display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
-}
-.pay-title{font-size:16px;font-weight:700;color:var(--text)}
-.pay-sub{font-size:13px;color:var(--muted);margin-top:2px}
+.rail-chip span{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
 
-/* ── TESTIMONIALS ── */
-.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.testi-card{
-  background:#ffffff;border:1px solid var(--border);border-radius:22px;padding:28px;
-  box-shadow:var(--shadow-3d);display:flex;flex-direction:column;justify-content:space-between;gap:20px;
+/* ── INTERACTIVE ROLE SWITCHER (AFFILIATES / ADVERTISERS) ── */
+.role-tabs{
+  display:inline-flex;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:14px;padding:5px;gap:4px;margin:0 auto 38px;
 }
-.stars{color:#f59e0b;font-size:15px;letter-spacing:2px;margin-bottom:10px}
-.testi-quote{font-size:14.5px;color:var(--text-secondary);line-height:1.7}
-.testi-author{display:flex;align-items:center;gap:12px}
-.testi-av{
-  width:42px;height:42px;border-radius:50%;color:#fff;font-weight:700;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+.role-tab{
+  padding:10px 24px;border-radius:10px;border:none;background:transparent;
+  font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;
+  transition:background-color .2s, color .2s, box-shadow .2s;
 }
-.testi-name{font-size:14.5px;font-weight:700;color:var(--text)}
-.testi-role{font-size:12.5px;color:var(--muted)}
+.role-tab[aria-selected="true"]{
+  background:#ffffff;color:var(--ink);
+  box-shadow:0 4px 12px -4px rgba(15,23,42,0.15);
+}
+.role-panel{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.role-panel[hidden]{display:none}
+.role-card{
+  background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px;
+  transition:transform .2s ease, border-color .2s ease;
+}
+.role-card:hover{transform:translateY(-4px);border-color:rgba(5,150,105,0.3)}
+.role-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;background:var(--emerald-soft);color:var(--emerald-dark);
+  font-size:13px;font-weight:800;margin-bottom:14px;
+}
+.role-card h3{font-size:17px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.role-card p{font-size:14px;color:var(--muted);line-height:1.65}
 
-/* ── 3D CTA BANNER ── */
-.cta-section{padding:40px 24px 96px}
-.cta-card-3d{
-  max-width:1240px;margin:0 auto;
-  background:linear-gradient(135deg, #4f46e5 0%, #2563eb 52%, #0ea5e9 100%);
-  border-radius:30px;padding:64px 48px;text-align:center;color:#fff;
-  position:relative;overflow:hidden;
-  box-shadow:0 32px 68px -16px rgba(79,70,229,0.45), inset 0 1px 0 rgba(255,255,255,0.35);
+/* ── 4-STEP PROCESS TIMELINE ── */
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.proc-step{
+  background:#ffffff;border:1px solid var(--line);border-radius:20px;padding:28px 24px;
+  box-shadow:var(--shadow-card);position:relative;
+  transition:transform .25s ease, box-shadow .25s ease;
 }
-.cta-card-3d::before{
-  content:'';position:absolute;top:-120px;right:-80px;width:360px;height:360px;border-radius:50%;
-  background:radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+.proc-step:hover{transform:translateY(-5px);box-shadow:var(--shadow-bento-hover)}
+.proc-n{
+  font-family:'Instrument Serif',Georgia,serif;font-style:italic;
+  font-size:38px;line-height:1;color:var(--emerald);margin-bottom:14px;display:block;
 }
-.cta-card-3d h2{font-size:clamp(28px,3.8vw,44px);font-weight:800;letter-spacing:-0.025em;margin-bottom:14px;position:relative}
-.cta-card-3d p{font-size:17px;color:rgba(255,255,255,0.9);max-width:580px;margin:0 auto 30px;position:relative}
-.cta-btns{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative}
-.btn-white{
-  background:#ffffff;color:var(--primary-dark);
-  box-shadow:0 12px 26px -6px rgba(15,23,42,0.28), 0 3px 0 rgba(15,23,42,0.12);
+.proc-step h3{font-size:17px;font-weight:700;margin-bottom:8px;color:var(--ink)}
+.proc-step p{font-size:14px;color:var(--muted);line-height:1.65}
+
+/* ── REVIEWS ── */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev-card{
+  background:#ffffff;border:1px solid var(--line);border-radius:20px;padding:28px;
+  box-shadow:var(--shadow-card);display:flex;flex-direction:column;justify-content:space-between;gap:20px;
 }
-.btn-white:hover{transform:translateY(-2px);box-shadow:0 18px 34px -6px rgba(15,23,42,0.34), 0 5px 0 rgba(15,23,42,0.14)}
-.btn-outline-white{
-  background:rgba(255,255,255,0.14);color:#fff;border:1px solid rgba(255,255,255,0.38);
+.rev-stars{color:var(--gold);font-size:15px;letter-spacing:2px;margin-bottom:12px}
+.rev-text{font-size:14.5px;color:var(--ink-2);line-height:1.7}
+.rev-meta{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+.rev-av{
+  width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;
+  font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;
 }
-.btn-outline-white:hover{background:rgba(255,255,255,0.22);transform:translateY(-2px)}
-.cta-perks{
-  display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px;position:relative;
+.rev-name{font-size:14px;font-weight:700;color:var(--ink)}
+.rev-role{font-size:12.5px;color:var(--muted)}
+
+/* ── OBSIDIAN 3D CONTRAST CTA ── */
+.cta-wrap{padding:36px 24px 96px}
+.cta-box{
+  max-width:1200px;margin:0 auto;
+  background:radial-gradient(ellipse 65% 80% at 85% 0%, rgba(16,185,129,0.22) 0%, transparent 65%), var(--ink);
+  color:#ffffff;border-radius:28px;padding:64px 48px;
+  display:grid;grid-template-columns:1.25fr 0.75fr;gap:36px;align-items:center;
+  box-shadow:0 36px 72px -18px rgba(15,23,42,0.42), inset 0 1px 0 rgba(255,255,255,0.12);
 }
-.cta-perk{
-  background:rgba(255,255,255,0.14);border:1px solid rgba(255,255,255,0.24);
-  border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:600;
+.cta-box h2{font-size:clamp(28px,3.6vw,44px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:14px}
+.cta-box p{font-size:16px;color:#cbd5e1;line-height:1.7;max-width:540px}
+.cta-right{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.cta-right .btn{width:100%}
+.btn-dark-outline{
+  background:rgba(255,255,255,0.08);color:#fff;border:1px solid rgba(255,255,255,0.22);
 }
+.btn-dark-outline:hover{background:rgba(255,255,255,0.14);transform:translateY(-2px)}
 
 /* ── FOOTER ── */
-footer{
-  background:#ffffff;border-top:1px solid var(--border);
-  padding:72px 24px 36px;position:relative;z-index:1;
-}
+footer{background:#ffffff;border-top:1px solid var(--line);padding:68px 24px 36px}
 .footer-grid{
-  max-width:1240px;margin:0 auto 48px;
-  display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px;
+  max-width:1200px;margin:0 auto 44px;
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;
 }
-.footer-logo{font-size:22px;font-weight:800;color:var(--text);margin-bottom:12px}
-.footer-desc{font-size:14px;color:var(--muted);line-height:1.7;max-width:320px;margin-bottom:20px}
-.social-links{display:flex;gap:10px}
-.social-link{
-  width:38px;height:38px;border-radius:11px;background:var(--bg);border:1px solid var(--border);
-  display:inline-flex;align-items:center;justify-content:center;color:var(--text-secondary);
-  transition:transform .2s, background-color .2s, color .2s, border-color .2s;
+.footer-desc{font-size:14px;color:var(--muted);line-height:1.7;max-width:310px;margin:14px 0 20px}
+.social-row{display:flex;gap:10px}
+.soc-btn{
+  width:36px;height:36px;border-radius:10px;background:var(--paper);border:1px solid var(--line);
+  display:inline-flex;align-items:center;justify-content:center;color:var(--ink-2);
+  transition:background-color .2s, color .2s, border-color .2s, transform .2s;
 }
-.social-link:hover{background:var(--primary);color:#fff;border-color:var(--primary);transform:translateY(-2px)}
-footer h4{font-size:14px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.05em;margin-bottom:16px}
-.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
-.footer-links a{font-size:14px;color:var(--muted);transition:color .2s}
-.footer-links a:hover{color:var(--primary)}
+.soc-btn:hover{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-2px)}
+footer h4{font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink);margin-bottom:16px}
+.f-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.f-links a{font-size:14px;color:var(--muted);transition:color .2s}
+.f-links a:hover{color:var(--emerald)}
 .footer-bottom{
-  max-width:1240px;margin:0 auto;padding-top:28px;border-top:1px solid var(--border);
-  display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;
+  max-width:1200px;margin:0 auto;padding-top:24px;border-top:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;
 }
-.footer-legal{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
-.footer-legal a{font-size:13px;color:var(--muted);transition:color .2s}
-.footer-legal a:hover{color:var(--primary)}
-.footer-copy{font-size:13px;color:var(--muted)}
+.legal-row{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.legal-row a{font-size:13px;color:var(--muted)}
+.legal-row a:hover{color:var(--ink)}
+.copy-line{font-size:13px;color:var(--muted)}
 
 /* ── RESPONSIVE ── */
-@media (max-width:1080px){
-  .hero{grid-template-columns:1fr;padding-top:120px;gap:44px}
-  .hero-stage{max-width:620px;margin:0 auto;width:100%}
-  .stats-grid{grid-template-columns:repeat(3,1fr)}
-  .features-grid,.payments-grid,.testi-grid{grid-template-columns:repeat(2,1fr)}
-  .showcase-card{grid-template-columns:1fr;padding:34px}
-  .steps-grid{grid-template-columns:repeat(2,1fr)}
+@media (max-width:1024px){
+  .deck-body{grid-template-columns:1fr}
+  .deck-sidebar,.deck-right{border:none;border-top:1px solid var(--line);border-radius:0}
+  .deck-sidebar{display:none}
+  .callout-3d{display:none}
+  .metrics-grid{grid-template-columns:repeat(3,1fr)}
+  .m-cell{border-right:none}
+  .span-7,.span-5,.span-6{grid-column:span 12}
+  .role-panel,.reviews-grid{grid-template-columns:1fr}
+  .process-grid{grid-template-columns:repeat(2,1fr)}
+  .cta-box{grid-template-columns:1fr;padding:44px 30px}
   .footer-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:768px){
-  .nav-links,.nav-actions{display:none}
-  .ham{display:flex}
-  .site-nav.open .nav-links{
-    display:flex;flex-direction:column;align-items:stretch;
-    position:absolute;top:76px;left:0;right:0;
-    background:#ffffff;border:1px solid var(--border);border-radius:18px;
-    padding:14px;box-shadow:0 24px 48px rgba(15,23,42,0.16);
+  .nav-menu,.header-cta{display:none}
+  .mobile-toggle{display:flex}
+  .site-header.open .nav-menu{
+    display:flex;flex-direction:column;position:absolute;top:72px;left:0;right:0;
+    background:#ffffff;border-bottom:1px solid var(--line);padding:14px 24px;
+    box-shadow:0 20px 40px rgba(15,23,42,0.12);
   }
-  .site-nav.open .nav-actions{
-    display:flex;position:absolute;top:310px;left:0;right:0;
-    background:#ffffff;border:1px solid var(--border);border-radius:16px;
-    padding:12px;justify-content:center;box-shadow:0 20px 40px rgba(15,23,42,0.14);
+  .site-header.open .header-cta{
+    display:flex;position:absolute;top:276px;left:0;right:0;
+    background:#ffffff;border-bottom:1px solid var(--line);padding:14px 24px;justify-content:center;
   }
-  .stage-card-3d,.showcase-dash{transform:none!important}
-  .float-3d{position:static;transform:none;margin-top:12px}
-  .dm-kpis{grid-template-columns:1fr}
-  .mini-kpis{grid-template-columns:repeat(2,1fr)}
-  .stats-grid,.features-grid,.payments-grid,.testi-grid,.steps-grid,.footer-grid{grid-template-columns:1fr}
-  .hero-metrics{grid-template-columns:repeat(3,1fr);gap:8px}
-  .cta-card-3d{padding:44px 24px}
+  .deck-3d{transform:none!important}
+  .deck-kpi-row{grid-template-columns:1fr}
+  .metrics-grid{grid-template-columns:repeat(2,1fr)}
+  .pay-rails{grid-template-columns:repeat(2,1fr)}
+  .process-grid,.footer-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
 
-<!-- 3D Ambient Light Scene -->
-<div class="bg-scene" aria-hidden="true">
-  <div class="bg-grid"></div>
-  <div class="sphere-3d sphere-1"></div>
-  <div class="sphere-3d sphere-2"></div>
-  <div class="sphere-3d sphere-3"></div>
+<!-- Top Status Strip -->
+<div class="top-strip">
+  <span class="strip-pill">Live</span>
+  <span>Weekly USDT, Wire &amp; Wise payouts active across 190+ GEOs &mdash; <a href="/register">Apply in 60 seconds &rarr;</a></span>
 </div>
 
-<!-- Navigation -->
-<nav class="site-nav" id="mainNav" aria-label="Main navigation">
-  <a href="/" class="nav-logo">
-    <?php if ($navLogo): ?>
-      <img src="<?= htmlspecialchars($navLogo) ?>" alt="<?= htmlspecialchars($siteName) ?>" style="max-height:36px;width:auto;display:block">
-    <?php else: ?>
-      <span class="logo-cube" aria-hidden="true"><?= htmlspecialchars(strtoupper(substr($siteName, 0, 1))) ?></span>
-      <span><?= htmlspecialchars($siteName) ?></span>
-    <?php endif; ?>
-  </a>
+<!-- Architectural Header -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="/" class="brand-link">
+      <?php if ($navLogo): ?>
+        <img src="<?= htmlspecialchars($navLogo) ?>" alt="<?= htmlspecialchars($siteName) ?>" style="max-height:36px;width:auto;display:block">
+      <?php else: ?>
+        <span class="brand-mark" aria-hidden="true"><?= htmlspecialchars(strtoupper(substr($siteName, 0, 1))) ?></span>
+        <span class="brand-name"><?= htmlspecialchars($siteName) ?></span>
+      <?php endif; ?>
+    </a>
 
-  <ul class="nav-links" id="navLinks">
-    <li><a href="#features">Features</a></li>
-    <li><a href="#analytics">Analytics</a></li>
-    <li><a href="#how-it-works">How It Works</a></li>
-    <li><a href="#payments">Payments</a></li>
-    <li><a href="#testimonials">Reviews</a></li>
-  </ul>
+    <nav aria-label="Primary">
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="#platform">Platform</a></li>
+        <li><a href="#solutions">Solutions</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#payouts">Payouts</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+      </ul>
+    </nav>
 
-  <div class="nav-actions">
-    <a href="/login" class="btn btn-ghost">Sign In</a>
-    <a href="/register" class="btn btn-primary">Get Started</a>
+    <div class="header-cta">
+      <a href="/login" class="btn btn-ghost">Sign In</a>
+      <a href="/register" class="btn btn-ink">Join <?= htmlspecialchars($siteName) ?></a>
+    </div>
+
+    <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
-
-  <button type="button" class="ham" id="hamBtn" aria-label="Toggle menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-</nav>
+</header>
 
 <main>
-  <!-- 3D HERO SECTION -->
-  <section class="hero" id="hero-wrap">
-    <div class="hero-left">
-      <div class="hero-badge">
-        <span class="badge-dot" aria-hidden="true"></span>
-        <span>Trusted by 5,000+ Affiliates &amp; Media Buyers Worldwide</span>
-      </div>
-
-      <h1>
-        Scale Your <span class="grad-text">Affiliate Revenue</span> With Next-Gen 3D Speed
-      </h1>
-
-      <p class="hero-sub">
-        <?= htmlspecialchars($siteName) ?> connects elite affiliates and advertisers with exclusive high-converting CPA offers, real-time AI Smartlinks, cookieless tracking, and fast weekly payouts.
-      </p>
-
-      <div class="hero-btns">
-        <a href="/register" class="btn btn-primary btn-lg">Start Earning Free &rarr;</a>
-        <a href="/register?role=advertiser" class="btn btn-surface btn-lg">Become an Advertiser</a>
-      </div>
-
-      <div class="hero-trust">
-        <div class="trust-avatars" aria-hidden="true">
-          <?php foreach([['#4f46e5','M'],['#0ea5e9','S'],['#10b981','A'],['#f97316','R'],['#ec4899','K']] as [$c,$l]): ?>
-          <span class="trust-avatar" style="background:<?= $c ?>"><?= $l ?></span>
-          <?php endforeach; ?>
+  <!-- CENTERED EDITORIAL HERO + 3D COMMAND DECK -->
+  <section class="hero-section">
+    <div class="hero-dot-bg" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Enterprise CPA &amp; Performance Affiliate Infrastructure</span>
         </div>
-        <div class="trust-text">
-          <strong>$<?= number_format($totalPaidAff) ?>+</strong> paid to partners on time with <strong>4.9/5</strong> rating
+
+        <h1>
+          Performance marketing, <span class="serif-accent">engineered</span> for higher payouts.
+        </h1>
+
+        <p>
+          <?= htmlspecialchars($siteName) ?> gives media buyers and direct advertisers real-time S2S tracking, AI-powered Smartlinks, built-in fraud defense, and reliable weekly payouts on one crisp platform.
+        </p>
+
+        <div class="hero-actions">
+          <a href="/register" class="btn btn-emerald btn-lg">Start as an Affiliate &rarr;</a>
+          <a href="/register?role=advertiser" class="btn btn-outline btn-lg">Partner as Advertiser</a>
+        </div>
+
+        <div class="hero-proof">
+          <span>&#10003; <strong>$<?= number_format($totalPaidAff) ?>+</strong> paid to partners</span>
+          <span>&#10003; <strong>300+</strong> direct CPA &amp; CPL offers</span>
+          <span>&#10003; <strong>&lt;15ms</strong> global redirect speed</span>
         </div>
       </div>
 
-      <div class="hero-metrics">
-        <div class="hero-metric">
-          <span class="hero-metric-num">300+</span>
-          <span class="hero-metric-lbl">Direct Offers</span>
-        </div>
-        <div class="hero-metric">
-          <span class="hero-metric-num">190+</span>
-          <span class="hero-metric-lbl">Global GEOs</span>
-        </div>
-        <div class="hero-metric">
-          <span class="hero-metric-num">99.98%</span>
-          <span class="hero-metric-lbl">Track Uptime</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Interactive 3D Hero Dashboard Stage -->
-    <div class="hero-stage" id="heroStage">
-      <div class="stage-card-3d" id="heroCard3d">
-        <div class="dm-topbar">
-          <div class="dm-dots">
-            <span class="dm-dot" style="background:#ef4444"></span>
-            <span class="dm-dot" style="background:#f59e0b"></span>
-            <span class="dm-dot" style="background:#10b981"></span>
-            <span class="dm-title"><?= htmlspecialchars($siteName) ?> Live Console</span>
-          </div>
-          <span class="dm-live-pill">&#9679; Live Telemetry</span>
-        </div>
-
-        <div class="dm-kpis">
-          <div class="dm-kpi">
-            <div class="dm-kpi-lbl">Today Revenue</div>
-            <div class="dm-kpi-val emerald" id="hero-revenue">$18,247.50</div>
-            <div class="dm-kpi-delta">&#8593; +23.4%</div>
-          </div>
-          <div class="dm-kpi">
-            <div class="dm-kpi-lbl">Conversions</div>
-            <div class="dm-kpi-val indigo" id="hero-convs">5,142</div>
-            <div class="dm-kpi-delta">&#8593; +18 / hr</div>
-          </div>
-          <div class="dm-kpi">
-            <div class="dm-kpi-lbl">Clicks</div>
-            <div class="dm-kpi-val cyan" id="hero-clicks">30,291</div>
-            <div class="dm-kpi-delta">CR 4.31%</div>
-          </div>
-        </div>
-
-        <div class="dm-chart-box">
-          <div class="dm-chart-head">
-            <span>7-Day Performance Curve</span>
-            <strong id="hero-chart-total">$48,218</strong>
-          </div>
-          <svg viewBox="0 0 340 84" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:84px;display:block" aria-hidden="true">
-            <defs>
-              <linearGradient id="lightAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.01"/>
-              </linearGradient>
-              <linearGradient id="lightLineGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#4f46e5"/>
-                <stop offset="55%" stop-color="#0ea5e9"/>
-                <stop offset="100%" stop-color="#10b981"/>
-              </linearGradient>
-            </defs>
-            <path d="M0 68 L50 56 L100 48 L150 38 L200 28 L250 18 L300 12 L340 8 L340 84 L0 84 Z" fill="url(#lightAreaGrad)"/>
-            <path d="M0 68 L50 56 L100 48 L150 38 L200 28 L250 18 L300 12 L340 8" stroke="url(#lightLineGrad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="150" cy="38" r="4" fill="#4f46e5" stroke="#fff" stroke-width="2"/>
-            <circle cx="250" cy="18" r="4" fill="#0ea5e9" stroke="#fff" stroke-width="2"/>
-            <circle cx="340" cy="8" r="5" fill="#10b981" stroke="#fff" stroke-width="2"/>
-          </svg>
-        </div>
-
-        <div class="dm-rows">
-          <?php foreach (array_slice($topCampaigns, 0, 3) as $tc): ?>
-          <div class="dm-row">
-            <span class="dm-row-name"><?= htmlspecialchars($tc['name']) ?></span>
-            <span class="pill <?= $tc['status'] === 'active' ? 'pill-active' : 'pill-pending' ?>"><?= ucfirst($tc['status']) ?></span>
-            <span class="dm-row-pay"><?= htmlspecialchars($tc['payout']) ?></span>
-          </div>
-          <?php endforeach; ?>
-        </div>
-
-        <!-- Floating 3D Satellite Cards -->
-        <div class="float-3d float-top-right">
-          <div class="float-icon emerald" aria-hidden="true">&#10003;</div>
-          <div>
-            <div class="float-lbl">Instant Payout</div>
-            <div class="float-val">+$1,420.00</div>
-            <div class="float-sub">USDT TRC-20 Sent</div>
-          </div>
-        </div>
-
-        <div class="float-3d float-bottom-left">
-          <div class="float-icon indigo" aria-hidden="true">&#9889;</div>
-          <div>
-            <div class="float-lbl">AI Smartlink</div>
-            <div class="float-val">+34.8% EPC</div>
-            <div class="float-sub">Auto-Optimized</div>
-          </div>
-        </div>
-      </div>
-      <div class="stage-base-shadow" aria-hidden="true"></div>
-    </div>
-  </section>
-
-  <!-- VERTICALS TICKER WITH PAUSE BUTTON -->
-  <div class="ticker-wrap" id="tickerWrap" role="region" aria-label="Supported verticals">
-    <div class="ticker-controls">
-      <button type="button" class="ticker-btn" id="tickerToggle">Pause</button>
-    </div>
-    <div class="ticker-track">
-      <?php
-      $verticals = [
-        ['&#128149;','Dating SOI / DOI'],
-        ['&#127920;','iGaming & Casino'],
-        ['&#128179;','Finance & Crypto'],
-        ['&#128138;','Nutra & Health'],
-        ['&#128241;','Mobile Apps & CPI'],
-        ['&#127873;','Sweepstakes'],
-        ['&#128722;','E-Commerce CPA'],
-        ['&#127918;','Gaming & Esports'],
-      ];
-      for ($dup = 0; $dup < 2; $dup++):
-        foreach ($verticals as [$ic, $lbl]): ?>
-        <div class="ticker-chip"><span aria-hidden="true"><?= $ic ?></span><?= $lbl ?></div>
-      <?php endforeach; endfor; ?>
-    </div>
-  </div>
-
-  <!-- 3D STATS BAND -->
-  <section class="section">
-    <div class="container">
-      <div class="stats-grid reveal-item">
-        <div class="stat-card-3d">
-          <span class="stat-num">$<?= number_format($totalPaidAff) ?>+</span>
-          <span class="stat-lbl">Total Paid Out</span>
-        </div>
-        <div class="stat-card-3d">
-          <span class="stat-num">5,000+</span>
-          <span class="stat-lbl">Active Affiliates</span>
-        </div>
-        <div class="stat-card-3d">
-          <span class="stat-num">300+</span>
-          <span class="stat-lbl">Exclusive Offers</span>
-        </div>
-        <div class="stat-card-3d">
-          <span class="stat-num">190+</span>
-          <span class="stat-lbl">Countries Covered</span>
-        </div>
-        <div class="stat-card-3d">
-          <span class="stat-num">&lt;15ms</span>
-          <span class="stat-lbl">Redirect Speed</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3D FEATURES GRID -->
-  <section class="section section-alt" id="features">
-    <div class="container">
-      <div class="sec-head center reveal-item">
-        <span class="sec-pill">Why <?= htmlspecialchars($siteName) ?></span>
-        <h2>Built for High-Volume <span class="grad-text">Performance Marketing</span></h2>
-        <p>Every tool media buyers and advertisers need — engineered with clean UX, real-time accuracy, and zero friction.</p>
-      </div>
-
-      <div class="features-grid">
-        <?php
-        $features = [
-          ['icon-indigo', '&#9889;', 'Real-Time S2S Tracking', 'Sub-millisecond click attribution, cookieless direct linking, and instant postback delivery with automatic retry queues.'],
-          ['icon-cyan', '&#129302;', 'AI Smartlink Optimization', 'Automatically routes every visitor by GEO, device, OS, and live EPC to maximize revenue from 100% of your traffic.'],
-          ['icon-emerald', '&#128176;', 'Fast Weekly Payouts', 'Reliable weekly and bi-weekly withdrawals via USDT, Wire, PayPal, Wise, and Payoneer with low minimums.'],
-          ['icon-amber', '&#128737;', 'In-House Fraud Shield', 'Real-time VPN, proxy, bot, and CTIT anomaly detection protects advertisers and keeps offer payouts high.'],
-          ['icon-coral', '&#128202;', 'Pivot & SubID Analytics', 'Slice clicks, conversions, CR, and EPC across 5 SubIDs, GEOs, browsers, and landing pages in real time.'],
-          ['icon-rose', '&#129309;', 'Dedicated Account Managers', 'Direct Telegram and Skype access to experienced affiliate managers who help unlock private bumps and exclusive caps.'],
-        ];
-        foreach ($features as [$cls, $ico, $title, $desc]): ?>
-        <article class="card-3d tilt-card reveal-item">
-          <div class="icon-3d <?= $cls ?>" aria-hidden="true"><?= $ico ?></div>
-          <h3><?= $title ?></h3>
-          <p><?= $desc ?></p>
-        </article>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3D ANALYTICS SHOWCASE -->
-  <section class="section" id="analytics">
-    <div class="container">
-      <div class="showcase-card reveal-item">
-        <div>
-          <span class="sec-pill">Live Control Center</span>
-          <h2 style="font-size:clamp(26px,3.2vw,40px);font-weight:800;line-height:1.15;margin-bottom:14px">
-            Crystal-Clear Insights in <span class="grad-text">Real Time</span>
-          </h2>
-          <p style="color:var(--muted);font-size:15.5px;line-height:1.7">
-            Monitor clicks, EPC, conversion rates, and live payout balances from a clean light dashboard designed for fast decisions.
-          </p>
-          <div class="check-list">
-            <div class="check-item"><span class="check-badge">&#10003;</span><span><strong>Instant S2S Postbacks</strong> — Compatible with Voluum, RedTrack, Binom, Keitaro &amp; Bemob.</span></div>
-            <div class="check-item"><span class="check-badge">&#10003;</span><span><strong>Direct-Linking JS SDK</strong> — Track landing pages without redirect loss.</span></div>
-            <div class="check-item"><span class="check-badge">&#10003;</span><span><strong>Live Telegram Alerts</strong> — Get notified on conversions, cap alerts, and payouts.</span></div>
-          </div>
-          <div style="margin-top:28px">
-            <a href="/register" class="btn btn-primary btn-lg">Explore Live Dashboard &rarr;</a>
-          </div>
-        </div>
-
-        <div class="showcase-dash-wrap">
-          <div class="showcase-dash">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-              <strong style="font-size:15px">Partner Performance</strong>
-              <span class="pill pill-active">Last 30 Days</span>
+      <!-- Full-Width 3D Perspective Command Center -->
+      <div class="deck-perspective" id="deckStage">
+        <div class="deck-3d" id="deckCard">
+          <div class="deck-bar">
+            <div class="deck-dots" aria-hidden="true">
+              <i style="background:#ef4444"></i>
+              <i style="background:#f59e0b"></i>
+              <i style="background:#10b981"></i>
             </div>
-            <div class="mini-kpis">
-              <div class="mini-kpi"><strong style="color:#059669">$62K</strong><span>Revenue</span></div>
-              <div class="mini-kpi"><strong style="color:var(--primary)">35,420</strong><span>Leads</span></div>
-              <div class="mini-kpi"><strong style="color:#0284c7">4.3%</strong><span>Conv. Rate</span></div>
-              <div class="mini-kpi"><strong style="color:#d97706">820K</strong><span>Clicks</span></div>
+            <div class="deck-url">console.<?= htmlspecialchars(strtolower(str_replace(' ', '', $siteName))) ?>/dashboard</div>
+            <span class="deck-live">&#9679; Real-Time Sync</span>
+          </div>
+
+          <div class="deck-body">
+            <!-- Left Mini Sidebar -->
+            <aside class="deck-sidebar" aria-hidden="true">
+              <div class="side-item active"><span>Overview</span><span class="side-badge">Live</span></div>
+              <div class="side-item"><span>Offers</span><span>312</span></div>
+              <div class="side-item"><span>Smartlinks</span><span>AI</span></div>
+              <div class="side-item"><span>Conversions</span><span>5.1K</span></div>
+              <div class="side-item"><span>Postbacks</span><span>99.9%</span></div>
+              <div class="side-item"><span>Payouts</span><span>Weekly</span></div>
+            </aside>
+
+            <!-- Center Telemetry -->
+            <div class="deck-main">
+              <div class="deck-kpi-row">
+                <div class="d-kpi">
+                  <div class="d-kpi-l">Net Revenue</div>
+                  <div class="d-kpi-v">$48,218</div>
+                  <div class="d-kpi-d">&#8593; +24.6% this week</div>
+                </div>
+                <div class="d-kpi">
+                  <div class="d-kpi-l">Conversions</div>
+                  <div class="d-kpi-v">5,142</div>
+                  <div class="d-kpi-d">CR 4.38% avg</div>
+                </div>
+                <div class="d-kpi">
+                  <div class="d-kpi-l">Avg EPC</div>
+                  <div class="d-kpi-v">$1.62</div>
+                  <div class="d-kpi-d">&#8593; +31% Smartlink</div>
+                </div>
+              </div>
+
+              <div class="deck-chart">
+                <div class="deck-chart-head">
+                  <span>Live Conversion Revenue</span>
+                  <span style="color:var(--emerald)">+34.2% vs prior 7d</span>
+                </div>
+                <svg viewBox="0 0 420 110" fill="none" style="width:100%;height:110px;display:block" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="mzArea" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#059669" stop-opacity="0.24"/>
+                      <stop offset="100%" stop-color="#059669" stop-opacity="0.01"/>
+                    </linearGradient>
+                  </defs>
+                  <line x1="0" y1="30" x2="420" y2="30" stroke="rgba(15,23,42,0.06)" stroke-dasharray="4 4"/>
+                  <line x1="0" y1="65" x2="420" y2="65" stroke="rgba(15,23,42,0.06)" stroke-dasharray="4 4"/>
+                  <path d="M0 92 L60 78 L120 70 L180 54 L240 44 L300 32 L360 20 L420 12 L420 110 L0 110 Z" fill="url(#mzArea)"/>
+                  <path d="M0 92 L60 78 L120 70 L180 54 L240 44 L300 32 L360 20 L420 12" stroke="#059669" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="180" cy="54" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                  <circle cx="300" cy="32" r="4" fill="#059669" stroke="#fff" stroke-width="2"/>
+                  <circle cx="420" cy="12" r="5" fill="#0f172a" stroke="#fff" stroke-width="2"/>
+                </svg>
+              </div>
             </div>
-            <div class="dm-chart-box" style="margin-bottom:12px">
-              <div class="dm-chart-head"><span>Daily Earnings</span><strong>&#8593; +34% vs last month</strong></div>
-              <svg viewBox="0 0 280 62" fill="none" style="width:100%;height:62px;display:block" aria-hidden="true">
-                <defs>
-                  <linearGradient id="scGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
-                    <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
-                  </linearGradient>
-                </defs>
-                <path d="M0 52 L40 44 L80 39 L120 28 L160 22 L200 14 L240 9 L280 4 L280 62 L0 62 Z" fill="url(#scGrad)"/>
-                <path d="M0 52 L40 44 L80 39 L120 28 L160 22 L200 14 L240 9 L280 4" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="dm-rows">
+
+            <!-- Right Live Offers Feed -->
+            <div class="deck-right">
+              <div class="deck-right-title">Top Performing Offers</div>
               <?php foreach (array_slice($topCampaigns, 0, 3) as $tc): ?>
-              <div class="dm-row">
-                <span class="dm-row-name"><?= htmlspecialchars($tc['name']) ?></span>
-                <span class="pill <?= $tc['status'] === 'active' ? 'pill-active' : 'pill-pending' ?>"><?= ucfirst($tc['status']) ?></span>
-                <span class="dm-row-pay"><?= htmlspecialchars($tc['payout']) ?></span>
+              <div class="camp-item">
+                <div class="camp-top">
+                  <span><?= htmlspecialchars($tc['name']) ?></span>
+                  <span style="color:var(--emerald-dark)"><?= htmlspecialchars($tc['payout']) ?></span>
+                </div>
+                <div class="camp-bot">
+                  <span>Instant S2S</span>
+                  <span class="<?= $tc['status'] === 'active' ? 'tag-live' : 'tag-pend' ?>"><?= ucfirst($tc['status']) ?></span>
+                </div>
               </div>
               <?php endforeach; ?>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- HOW IT WORKS -->
-  <section class="section section-alt" id="how-it-works">
-    <div class="container">
-      <div class="sec-head center reveal-item">
-        <span class="sec-pill">Quick Start</span>
-        <h2>Launch Your First Campaign in <span class="grad-text">4 Simple Steps</span></h2>
-        <p>From registration to your first payout — fast approval and zero technical headaches.</p>
-      </div>
-
-      <div class="steps-grid">
-        <?php
-        $steps = [
-          ['01', 'Create Account', 'Sign up in 60 seconds and get fast approval from our onboarding team.'],
-          ['02', 'Pick Top Offers', 'Choose from 300+ direct CPA, CPL, SOI, and Smartlink campaigns across 190+ GEOs.'],
-          ['03', 'Drive Traffic', 'Launch via tracking links or our cookieless JS SDK with live S2S postbacks.'],
-          ['04', 'Get Paid Fast', 'Withdraw earnings weekly via USDT, Wire, PayPal, Wise, or Payoneer.'],
-        ];
-        foreach ($steps as [$num, $title, $desc]): ?>
-        <div class="step-card-3d reveal-item">
-          <div class="step-orb"><?= $num ?></div>
-          <h3><?= $title ?></h3>
-          <p><?= $desc ?></p>
-        </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAYMENTS -->
-  <section class="section" id="payments">
-    <div class="container">
-      <div class="sec-head center reveal-item">
-        <span class="sec-pill">Global Payouts</span>
-        <h2>Flexible, On-Time <span class="grad-text">Payment Methods</span></h2>
-        <p>Get paid the way you prefer with transparent reporting and automated invoicing.</p>
-      </div>
-
-      <div class="payments-grid">
-        <?php
-        $payments = [
-          ['&#8383;', 'USDT / Crypto', 'TRC-20 & ERC-20 instant settlements'],
-          ['&#127974;', 'Bank Wire', 'SWIFT & SEPA global transfers'],
-          ['&#128179;', 'PayPal', 'Fast digital wallet withdrawals'],
-          ['&#127760;', 'Wise', 'Multi-currency low-fee payouts'],
-          ['&#128181;', 'Payoneer', 'Direct affiliate card & bank payout'],
-          ['&#128274;', 'Paxum', 'Popular performance marketing wallet'],
-        ];
-        foreach ($payments as [$ico, $title, $sub]): ?>
-        <div class="pay-card-3d reveal-item">
-          <div class="pay-icon" aria-hidden="true"><?= $ico ?></div>
-          <div>
-            <div class="pay-title"><?= $title ?></div>
-            <div class="pay-sub"><?= $sub ?></div>
-          </div>
-        </div>
-        <?php endforeach; ?>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section class="section section-alt" id="testimonials">
-    <div class="container">
-      <div class="sec-head center reveal-item">
-        <span class="sec-pill">Partner Reviews</span>
-        <h2>Loved by <span class="grad-text">Top Media Buyers</span></h2>
-        <p>See why thousands of affiliates and advertisers trust <?= htmlspecialchars($siteName) ?> every day.</p>
-      </div>
-
-      <div class="testi-grid">
-        <?php
-        $reviews = [
-          ['"Switching our Tier-1 Dating and Finance traffic here boosted our EPC by 28% in the first two weeks. Payouts always land on schedule."', 'Marcus V.', 'Media Buyer · Berlin', '#4f46e5', 'MV'],
-          ['"The cookieless tracking and real-time S2S postbacks are rock solid. Our account manager helped us unlock private bumps within days."', 'Sarah K.', 'Affiliate Team Lead · London', '#0ea5e9', 'SK'],
-          ['"As an advertiser, the built-in fraud detection saved us thousands in junk clicks while scaling clean conversions across Europe."', 'Daniel R.', 'Performance Director · Amsterdam', '#10b981', 'DR'],
-        ];
-        foreach ($reviews as [$quote, $name, $role, $color, $init]): ?>
-        <blockquote class="testi-card reveal-item">
-          <div>
-            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="testi-quote"><?= $quote ?></p>
-          </div>
-          <div class="testi-author">
-            <span class="testi-av" style="background:<?= $color ?>"><?= $init ?></span>
+          <!-- Floating 3D Architectural Callouts -->
+          <div class="callout-3d callout-left">
+            <div class="callout-ico em" aria-hidden="true">&#10003;</div>
             <div>
-              <div class="testi-name"><?= $name ?></div>
-              <div class="testi-role"><?= $role ?></div>
+              <div class="callout-lbl">Weekly Settlement</div>
+              <div class="callout-val">$2,840.00 Sent (USDT)</div>
+            </div>
+          </div>
+
+          <div class="callout-3d callout-right">
+            <div class="callout-ico dk" aria-hidden="true">AI</div>
+            <div>
+              <div class="callout-lbl">Fraud Shield</div>
+              <div class="callout-val">99.4% Clean Traffic</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS STRIP -->
+  <section class="metrics-strip" aria-label="Network metrics">
+    <div class="metrics-grid reveal">
+      <div class="m-cell">
+        <div class="m-val">$<?= number_format($totalPaidAff) ?><span>+</span></div>
+        <div class="m-lbl">Paid to Affiliates</div>
+      </div>
+      <div class="m-cell">
+        <div class="m-val">5,000<span>+</span></div>
+        <div class="m-lbl">Active Partners</div>
+      </div>
+      <div class="m-cell">
+        <div class="m-val">300<span>+</span></div>
+        <div class="m-lbl">Direct Campaigns</div>
+      </div>
+      <div class="m-cell">
+        <div class="m-val">190<span>+</span></div>
+        <div class="m-lbl">Supported GEOs</div>
+      </div>
+      <div class="m-cell">
+        <div class="m-val">99.98<span>%</span></div>
+        <div class="m-lbl">Tracking Uptime</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12-COLUMN ASYMMETRIC 3D BENTO PLATFORM SECTION -->
+  <section class="sec" id="platform">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker">Platform Infrastructure</span>
+        <h2>Everything you need to <span class="serif-accent">scale cleanly</span>.</h2>
+        <p>Built from the ground up for serious affiliates and direct advertisers—fast, transparent, and engineered to protect every click.</p>
+      </div>
+
+      <div class="bento-grid">
+        <article class="bento span-7 tilt-bento reveal">
+          <div>
+            <span class="bento-tag">S2S &amp; Cookieless Attribution</span>
+            <h3>Sub-15ms Tracking &amp; Reliable Postbacks</h3>
+            <p>Never lose a conversion to browser cookie limits. Use direct-linking JS SDKs or server-to-server postbacks with automatic retry queues.</p>
+          </div>
+          <div class="bento-ui">
+            <div class="latency-row"><span class="latency-lbl">US East Edge</span><div class="latency-bar"><div class="latency-fill" style="width:94%"></div></div><span class="latency-val">11ms</span></div>
+            <div class="latency-row"><span class="latency-lbl">EU Frankfurt</span><div class="latency-bar"><div class="latency-fill" style="width:91%"></div></div><span class="latency-val">13ms</span></div>
+            <div class="latency-row"><span class="latency-lbl">APAC Edge</span><div class="latency-bar"><div class="latency-fill" style="width:86%"></div></div><span class="latency-val">16ms</span></div>
+          </div>
+        </article>
+
+        <article class="bento span-5 tilt-bento reveal">
+          <div>
+            <span class="bento-tag">AI Smartlinks</span>
+            <h3>Auto-EPC Traffic Routing</h3>
+            <p>One link monetizes 100% of your global traffic—dynamically matching each user by GEO, OS, carrier, and live conversion rate.</p>
+          </div>
+          <div class="bento-ui">
+            <div class="geo-pills">
+              <span class="geo-pill">US Dating <strong>$9.40</strong></span>
+              <span class="geo-pill">DE iGaming <strong>$44.00</strong></span>
+              <span class="geo-pill">UK Finance <strong>$19.50</strong></span>
+              <span class="geo-pill">CA Nutra <strong>$32.00</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento span-5 tilt-bento reveal">
+          <div>
+            <span class="bento-tag">In-House Protection</span>
+            <h3>Real-Time Fraud &amp; Proxy Shield</h3>
+            <p>Automatic VPN, Tor, datacenter, and CTIT anomaly filtering protects advertiser budgets and keeps your private payout bumps intact.</p>
+          </div>
+          <div class="bento-ui" style="display:flex;align-items:center;justify-content:space-between;gap:14px">
+            <div>
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted)">Traffic Quality Score</div>
+              <div style="font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:var(--emerald-dark)">99.4 / 100</div>
+            </div>
+            <span class="tag-live" style="font-size:12px;padding:6px 12px">Protected 24/7</span>
+          </div>
+        </article>
+
+        <article class="bento span-7 tilt-bento reveal" id="payouts">
+          <div>
+            <span class="bento-tag">Global Settlement Rails</span>
+            <h3>Fast, On-Time Weekly Payouts</h3>
+            <p>Withdraw on schedule with transparent invoices, multi-currency support, and zero hidden processing delays.</p>
+          </div>
+          <div class="bento-ui">
+            <div class="pay-rails">
+              <div class="rail-chip">USDT<span>TRC-20 / ERC-20</span></div>
+              <div class="rail-chip">Bank Wire<span>SWIFT / SEPA</span></div>
+              <div class="rail-chip">Wise<span>Low-fee FX</span></div>
+              <div class="rail-chip">PayPal<span>Fast Wallet</span></div>
+              <div class="rail-chip">Payoneer<span>Global Card</span></div>
+              <div class="rail-chip">Paxum<span>Direct Payout</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SOLUTIONS SWITCHER -->
+  <section class="sec sec-white" id="solutions">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">Tailored Solutions</span>
+        <h2>Built for both sides of <span class="serif-accent">growth</span>.</h2>
+        <p>Switch views to see how <?= htmlspecialchars($siteName) ?> powers high-volume affiliates and direct performance advertisers.</p>
+      </div>
+
+      <div style="text-align:center">
+        <div class="role-tabs" role="tablist" aria-label="Account role benefits">
+          <button type="button" class="role-tab" role="tab" id="tab-aff" aria-selected="true" aria-controls="panel-aff">For Affiliates</button>
+          <button type="button" class="role-tab" role="tab" id="tab-adv" aria-selected="false" aria-controls="panel-adv">For Advertisers</button>
+        </div>
+      </div>
+
+      <div class="role-panel" id="panel-aff" role="tabpanel" aria-labelledby="tab-aff">
+        <div class="role-card">
+          <span class="role-num">01</span>
+          <h3>Direct Exclusive Offers</h3>
+          <p>Access top-converting Dating, Finance, iGaming, and SOI/DOI offers with private payout bumps for consistent volume.</p>
+        </div>
+        <div class="role-card">
+          <span class="role-num">02</span>
+          <h3>5-Level SubID Pivot Reports</h3>
+          <p>Break down clicks, leads, CR, and EPC by creative, placement, GEO, and device in real time—exportable in one click.</p>
+        </div>
+        <div class="role-card">
+          <span class="role-num">03</span>
+          <h3>Dedicated Telegram Managers</h3>
+          <p>Work directly with experienced account managers who proactively optimize caps, landers, and custom payment terms.</p>
+        </div>
+      </div>
+
+      <div class="role-panel" id="panel-adv" role="tabpanel" aria-labelledby="tab-adv" hidden>
+        <div class="role-card">
+          <span class="role-num">01</span>
+          <h3>Vetted Traffic Sources</h3>
+          <p>Every publisher is manually vetted and monitored continuously with strict compliance and anti-fraud scoring.</p>
+        </div>
+        <div class="role-card">
+          <span class="role-num">02</span>
+          <h3>Automated Cap &amp; Geo Controls</h3>
+          <p>Set daily or monthly conversion caps, OS/carrier targeting, and instant overflow routing with zero wasted spend.</p>
+        </div>
+        <div class="role-card">
+          <span class="role-num">03</span>
+          <h3>Transparent Wallet &amp; Invoicing</h3>
+          <p>Track campaign spend, reconciled conversions, and automated billing statements from a dedicated advertiser portal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-STEP HOW IT WORKS -->
+  <section class="sec" id="how-it-works">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">Onboarding</span>
+        <h2>Go live in <span class="serif-accent">four simple steps</span>.</h2>
+        <p>Fast human approval, instant tracking links, and weekly settlements from day one.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="proc-step reveal">
+          <span class="proc-n">01</span>
+          <h3>Apply Online</h3>
+          <p>Complete our 60-second signup and get fast onboarding review within 24 hours.</p>
+        </div>
+        <div class="proc-step reveal">
+          <span class="proc-n">02</span>
+          <h3>Select Campaigns</h3>
+          <p>Pick direct CPA offers or activate an AI Smartlink tailored to your traffic vertical.</p>
+        </div>
+        <div class="proc-step reveal">
+          <span class="proc-n">03</span>
+          <h3>Connect Postbacks</h3>
+          <p>Integrate Voluum, RedTrack, Binom, or Keitaro in seconds with live S2S testing.</p>
+        </div>
+        <div class="proc-step reveal">
+          <span class="proc-n">04</span>
+          <h3>Withdraw Weekly</h3>
+          <p>Receive on-time payouts via USDT, Wire, Wise, PayPal, Payoneer, or Paxum.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="sec sec-white" id="reviews">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="kicker">Partner Feedback</span>
+        <h2>Trusted by <span class="serif-accent">media buying teams</span>.</h2>
+        <p>Real results from affiliates and advertisers scaling daily volume on <?= htmlspecialchars($siteName) ?>.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <blockquote class="rev-card reveal">
+          <div>
+            <div class="rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="rev-text">"Moving our Tier-1 traffic to <?= htmlspecialchars($siteName) ?> lifted our net EPC by 28% in two weeks. The dashboard is fast, clean, and payouts never miss a Friday."</p>
+          </div>
+          <div class="rev-meta">
+            <span class="rev-av">MV</span>
+            <div>
+              <div class="rev-name">Marcus V.</div>
+              <div class="rev-role">Senior Media Buyer &middot; Berlin</div>
             </div>
           </div>
         </blockquote>
-        <?php endforeach; ?>
+
+        <blockquote class="rev-card reveal">
+          <div>
+            <div class="rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="rev-text">"Their cookieless JS SDK and S2S postback reliability solved our attribution drop-offs immediately. Support on Telegram replies in minutes."</p>
+          </div>
+          <div class="rev-meta">
+            <span class="rev-av" style="background:var(--emerald)">SK</span>
+            <div>
+              <div class="rev-name">Sarah K.</div>
+              <div class="rev-role">Affiliate Director &middot; London</div>
+            </div>
+          </div>
+        </blockquote>
+
+        <blockquote class="rev-card reveal">
+          <div>
+            <div class="rev-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="rev-text">"As a direct advertiser, the real-time proxy and bot filtering saved our team hours of manual scrubbing while scaling clean EU conversions."</p>
+          </div>
+          <div class="rev-meta">
+            <span class="rev-av" style="background:#0d9488">DR</span>
+            <div>
+              <div class="rev-name">Daniel R.</div>
+              <div class="rev-role">Head of Acquisition &middot; Amsterdam</div>
+            </div>
+          </div>
+        </blockquote>
       </div>
     </div>
   </section>
 
-  <!-- 3D CTA BANNER -->
-  <section class="cta-section">
-    <div class="cta-card-3d reveal-item">
-      <h2>Ready to Multiply Your Performance Revenue?</h2>
-      <p>Join <?= htmlspecialchars($siteName) ?> today and get instant access to exclusive offers, AI Smartlinks, and weekly payouts.</p>
-      <div class="cta-btns">
-        <a href="/register" class="btn btn-white btn-lg">Create Affiliate Account</a>
-        <a href="/register?role=advertiser" class="btn btn-outline-white btn-lg">Launch Advertiser Campaign</a>
+  <!-- HIGH-CONTRAST OBSIDIAN CTA -->
+  <section class="cta-wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2>Ready to scale with <?= htmlspecialchars($siteName) ?>?</h2>
+        <p>Join thousands of performance marketers earning higher payouts with direct offers, AI Smartlinks, and reliable weekly settlements.</p>
       </div>
-      <div class="cta-perks">
-        <?php foreach(['No setup fees','Fast 24h approval','Weekly payouts','Dedicated AM','300+ direct offers'] as $perk): ?>
-        <span class="cta-perk">&#10003; <?= $perk ?></span>
-        <?php endforeach; ?>
+      <div class="cta-right">
+        <a href="/register" class="btn btn-emerald btn-lg">Create Affiliate Account &rarr;</a>
+        <a href="/register?role=advertiser" class="btn btn-dark-outline btn-lg">Apply as Advertiser</a>
       </div>
     </div>
   </section>
@@ -1162,22 +1036,25 @@ footer h4{font-size:14px;font-weight:700;color:var(--text);text-transform:upperc
   <div class="footer-grid">
     <div>
       <?php if ($navLogo): ?>
-        <img src="<?= htmlspecialchars($navLogo) ?>" alt="<?= htmlspecialchars($siteName) ?>" style="max-height:42px;width:auto;display:block;margin-bottom:14px">
+        <img src="<?= htmlspecialchars($navLogo) ?>" alt="<?= htmlspecialchars($siteName) ?>" style="max-height:40px;width:auto;display:block">
       <?php else: ?>
-        <div class="footer-logo"><?= htmlspecialchars($siteName) ?></div>
+        <div class="brand-link">
+          <span class="brand-mark" aria-hidden="true"><?= htmlspecialchars(strtoupper(substr($siteName, 0, 1))) ?></span>
+          <span class="brand-name"><?= htmlspecialchars($siteName) ?></span>
+        </div>
       <?php endif; ?>
       <p class="footer-desc"><?= htmlspecialchars($footerDesc) ?></p>
-      <div class="social-links">
-        <a href="<?= htmlspecialchars($footerSocialTg) ?>" target="_blank" rel="noopener noreferrer" class="social-link" title="Telegram" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></a>
-        <a href="<?= htmlspecialchars($footerSocialLi) ?>" class="social-link" title="LinkedIn" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-        <a href="<?= htmlspecialchars($footerSocialTw) ?>" class="social-link" title="X / Twitter" aria-label="Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
-        <a href="<?= htmlspecialchars($footerSocialFb) ?>" class="social-link" title="Facebook" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+      <div class="social-row">
+        <a href="<?= htmlspecialchars($footerSocialTg) ?>" target="_blank" rel="noopener noreferrer" class="soc-btn" title="Telegram" aria-label="Telegram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></a>
+        <a href="<?= htmlspecialchars($footerSocialLi) ?>" class="soc-btn" title="LinkedIn" aria-label="LinkedIn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="<?= htmlspecialchars($footerSocialTw) ?>" class="soc-btn" title="X / Twitter" aria-label="Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+        <a href="<?= htmlspecialchars($footerSocialFb) ?>" class="soc-btn" title="Facebook" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
       </div>
     </div>
 
     <div>
       <h4>Platform</h4>
-      <ul class="footer-links">
+      <ul class="f-links">
         <?php foreach ($footerPlatformLinks as $link): ?>
         <li><a href="<?= htmlspecialchars($link['url']) ?>"><?= htmlspecialchars($link['label']) ?></a></li>
         <?php endforeach; ?>
@@ -1186,7 +1063,7 @@ footer h4{font-size:14px;font-weight:700;color:var(--text);text-transform:upperc
 
     <div>
       <h4>Verticals</h4>
-      <ul class="footer-links">
+      <ul class="f-links">
         <?php foreach ($footerVerticalsLinks as $link): ?>
         <li><a href="<?= htmlspecialchars($link['url']) ?>"><?= htmlspecialchars($link['label']) ?></a></li>
         <?php endforeach; ?>
@@ -1195,10 +1072,10 @@ footer h4{font-size:14px;font-weight:700;color:var(--text);text-transform:upperc
 
     <div>
       <h4>Contact</h4>
-      <ul class="footer-links">
+      <ul class="f-links">
         <li><a href="mailto:<?= htmlspecialchars($footerEmail) ?>"><?= htmlspecialchars($footerEmail) ?></a></li>
         <li><a href="https://t.me/<?= htmlspecialchars(ltrim($footerTelegram, '@')) ?>" target="_blank" rel="noopener noreferrer">Telegram: <?= htmlspecialchars($footerTelegram) ?></a></li>
-        <?php if ($footerLocation): ?><li><span><?= htmlspecialchars($footerLocation) ?></span></li><?php endif; ?>
+        <?php if ($footerLocation): ?><li><span style="font-size:14px;color:var(--muted)"><?= htmlspecialchars($footerLocation) ?></span></li><?php endif; ?>
         <?php if ($landingPrivacy): ?><li><a href="/privacy-policy">Privacy Policy</a></li><?php endif; ?>
         <li><a href="/terms-of-service">Terms of Service</a></li>
         <li><a href="/affiliate-agreement">Affiliate Agreement</a></li>
@@ -1208,8 +1085,8 @@ footer h4{font-size:14px;font-weight:700;color:var(--text);text-transform:upperc
   </div>
 
   <div class="footer-bottom">
-    <div class="footer-legal">
-      <?php if ($footerPoweredBy): ?><span><?= htmlspecialchars($footerPoweredBy) ?></span><?php endif; ?>
+    <div class="legal-row">
+      <?php if ($footerPoweredBy): ?><span class="copy-line"><?= htmlspecialchars($footerPoweredBy) ?></span><?php endif; ?>
       <a href="/terms-of-service">Terms of Service</a>
       <?php if ($landingPrivacy): ?><a href="/privacy-policy">Privacy Policy</a><?php endif; ?>
       <a href="/affiliate-agreement">Affiliate Agreement</a>
@@ -1219,78 +1096,75 @@ footer h4{font-size:14px;font-weight:700;color:var(--text);text-transform:upperc
       <a href="/cookie-policy">Cookie Policy</a>
       <a href="/dashboard-disclaimers">Dashboard Disclaimers</a>
     </div>
-    <p class="footer-copy">&copy; <?= date('Y') ?> <?= htmlspecialchars($siteName) ?>. <?= htmlspecialchars($footerCopyright) ?></p>
+    <p class="copy-line">&copy; <?= date('Y') ?> <?= htmlspecialchars($siteName) ?>. <?= htmlspecialchars($footerCopyright) ?></p>
   </div>
 </footer>
 
 <script>
 (function () {
-  var nav = document.getElementById('mainNav');
-  var ham = document.getElementById('hamBtn');
+  var header = document.getElementById('siteHeader');
+  var toggle = document.getElementById('mobileToggle');
 
   window.addEventListener('scroll', function () {
-    if (window.scrollY > 20) nav.classList.add('scrolled');
-    else nav.classList.remove('scrolled');
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
   }, { passive: true });
 
-  if (ham) {
-    ham.addEventListener('click', function () {
-      var open = nav.classList.toggle('open');
-      ham.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      var open = header.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
-    document.querySelectorAll('#navLinks a').forEach(function (a) {
+    document.querySelectorAll('#navMenu a').forEach(function (a) {
       a.addEventListener('click', function () {
-        nav.classList.remove('open');
-        ham.setAttribute('aria-expanded', 'false');
+        header.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  // Accessible ticker pause/play control
-  var tickerWrap = document.getElementById('tickerWrap');
-  var tickerToggle = document.getElementById('tickerToggle');
-  if (tickerWrap && tickerToggle) {
-    tickerToggle.addEventListener('click', function () {
-      var paused = tickerWrap.classList.toggle('paused');
-      tickerToggle.textContent = paused ? 'Play' : 'Pause';
+  // Interactive Role Tabs (Affiliates / Advertisers)
+  var tabs = document.querySelectorAll('.role-tab');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      tabs.forEach(function (t) {
+        var selected = t === tab;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !selected;
+      });
     });
-  }
+  });
 
   var allowMotion = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
 
-  // Interactive 3D Hero Stage Tilt
-  var heroStage = document.getElementById('heroStage');
-  var heroCard = document.getElementById('heroCard3d');
-  if (allowMotion && finePointer && heroStage && heroCard) {
-    heroStage.addEventListener('mousemove', function (e) {
-      var r = heroStage.getBoundingClientRect();
+  // Subtle 3D Command Deck Tilt
+  var deckStage = document.getElementById('deckStage');
+  var deckCard = document.getElementById('deckCard');
+  if (allowMotion && finePointer && deckStage && deckCard) {
+    deckStage.addEventListener('mousemove', function (e) {
+      var r = deckStage.getBoundingClientRect();
       var x = (e.clientX - r.left) / r.width;
       var y = (e.clientY - r.top) / r.height;
-      var ry = ((x - 0.5) * 16).toFixed(2);
-      var rx = ((0.5 - y) * 14).toFixed(2);
-      heroCard.style.setProperty('--rx', rx + 'deg');
-      heroCard.style.setProperty('--ry', ry + 'deg');
-      heroCard.style.setProperty('--gx', Math.round(x * 100) + '%');
-      heroCard.style.setProperty('--gy', Math.round(y * 100) + '%');
+      deckCard.style.setProperty('--rx', ((0.5 - y) * 8 + 4).toFixed(2) + 'deg');
+      deckCard.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
     });
-    heroStage.addEventListener('mouseleave', function () {
-      heroCard.style.setProperty('--rx', '6deg');
-      heroCard.style.setProperty('--ry', '-8deg');
-      heroCard.style.setProperty('--gx', '50%');
-      heroCard.style.setProperty('--gy', '20%');
+    deckStage.addEventListener('mouseleave', function () {
+      deckCard.style.setProperty('--rx', '7deg');
+      deckCard.style.setProperty('--ry', '0deg');
     });
   }
 
-  // Interactive 3D Tilt for Feature Cards
+  // Subtle 3D Tilt for Bento Cards
   if (allowMotion && finePointer) {
-    document.querySelectorAll('.tilt-card').forEach(function (card) {
+    document.querySelectorAll('.tilt-bento').forEach(function (card) {
       card.addEventListener('mousemove', function (e) {
         var r = card.getBoundingClientRect();
         var x = (e.clientX - r.left) / r.width;
         var y = (e.clientY - r.top) / r.height;
-        card.style.setProperty('--rx', ((0.5 - y) * 10).toFixed(2) + 'deg');
-        card.style.setProperty('--ry', ((x - 0.5) * 10).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', ((0.5 - y) * 6).toFixed(2) + 'deg');
+        card.style.setProperty('--ry', ((x - 0.5) * 6).toFixed(2) + 'deg');
       });
       card.addEventListener('mouseleave', function () {
         card.style.setProperty('--rx', '0deg');
@@ -1299,21 +1173,21 @@ footer h4{font-size:14px;font-weight:700;color:var(--text);text-transform:upperc
     });
   }
 
-  // Scroll-reveal fallback when native CSS scroll-driven animations are not supported
+  // Progressive Scroll Reveal Fallback
   if (allowMotion && !(window.CSS && CSS.supports('(animation-timeline: view()) and (animation-range: entry)'))) {
-    var items = document.querySelectorAll('.reveal-item');
+    var nodes = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            io.unobserve(entry.target);
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            en.target.classList.add('in');
+            io.unobserve(en.target);
           }
         });
       }, { threshold: 0.12 });
-      items.forEach(function (el) {
-        el.classList.add('reveal-fallback');
-        io.observe(el);
+      nodes.forEach(function (n) {
+        n.classList.add('reveal-fb');
+        io.observe(n);
       });
     }
   }

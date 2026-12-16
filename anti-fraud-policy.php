@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -29,7 +29,7 @@ if (!$navLogo) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Anti-Fraud Policy — eliteali.com</title>
+<title>Anti-Fraud Policy — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -276,7 +276,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -291,8 +291,8 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
 
 <div class="notice-block">
   <strong>Effective Date:</strong> May 31, 2026<br>
-  <strong>Company:</strong> eliteali.com Limited<br>
-  <strong>Website:</strong> eliteali.com
+  <strong>Company:</strong> mailszo.com Limited<br>
+  <strong>Website:</strong> mailszo.com
 </div>
 
 <section class="tos-section is-open" id="section-1">
@@ -302,9 +302,9 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com Limited ("eliteali.com," "Company," "we," "our," or "us") is committed to maintaining a transparent, secure, and high-quality affiliate marketing ecosystem.
+    <p>mailszo.com Limited ("mailszo.com," "Company," "we," "our," or "us") is committed to maintaining a transparent, secure, and high-quality affiliate marketing ecosystem.
 
-This Anti-Fraud Policy establishes the standards, monitoring procedures, and enforcement actions applicable to all affiliates, advertisers, publishers, partners, and users participating in the eliteali.com Network.
+This Anti-Fraud Policy establishes the standards, monitoring procedures, and enforcement actions applicable to all affiliates, advertisers, publishers, partners, and users participating in the mailszo.com Network.
 
 Any attempt to generate fraudulent, deceptive, manipulated, or low-quality traffic is strictly prohibited and may result in immediate account suspension, commission forfeiture, and permanent termination.</p>
   </div>
@@ -317,7 +317,7 @@ Any attempt to generate fraudulent, deceptive, manipulated, or low-quality traff
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com maintains a zero-tolerance approach toward fraud.
+    <p>mailszo.com maintains a zero-tolerance approach toward fraud.
 
 Any user found engaging in fraudulent activity may be subject to:
 
@@ -332,7 +332,7 @@ Any user found engaging in fraudulent activity may be subject to:
 <li>Legal action where applicable</li>
 </ul>
 
-eliteali.com reserves the sole right to determine whether traffic, conversions, or user activity violates this Policy.</p>
+mailszo.com reserves the sole right to determine whether traffic, conversions, or user activity violates this Policy.</p>
   </div>
 </section>
 
@@ -534,7 +534,7 @@ Trademark violations may result in immediate termination.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com utilizes automated and manual monitoring systems to identify suspicious activity.
+    <p>mailszo.com utilizes automated and manual monitoring systems to identify suspicious activity.
 
 Monitoring may include:
 
@@ -562,9 +562,9 @@ Affiliates acknowledge and consent to such monitoring.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com may investigate any account, campaign, traffic source, conversion, or payment at any time.
+    <p>mailszo.com may investigate any account, campaign, traffic source, conversion, or payment at any time.
 
-During an investigation, eliteali.com may:
+During an investigation, mailszo.com may:
 
 <ul class="tos-list">
 <li>Suspend campaigns</li>
@@ -613,7 +613,7 @@ Failure to disclose traffic sources may result in account suspension.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com reserves the right to reverse commissions arising from:
+    <p>mailszo.com reserves the right to reverse commissions arising from:
 
 <ul class="tos-list">
 <li>Fraudulent activity</li>
@@ -657,7 +657,7 @@ Payment holds may remain in effect until investigations are completed.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com may suspend or terminate any account without prior notice for:
+    <p>mailszo.com may suspend or terminate any account without prior notice for:
 
 <ul class="tos-list">
 <li>Fraudulent activity</li>
@@ -694,7 +694,7 @@ Reports may include:
 
 Reports should be submitted to:
 
-<strong>Email:</strong> <a href="mailto:fraud@eliteali.com" style="color:var(--p)">fraud@eliteali.com</a>
+<strong>Email:</strong> <a href="mailto:fraud@mailszo.com" style="color:var(--p)">fraud@mailszo.com</a>
 
 All reports will be reviewed confidentially.</p>
   </div>
@@ -707,7 +707,7 @@ All reports will be reviewed confidentially.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com shall not be liable for:
+    <p>mailszo.com shall not be liable for:
 
 <ul class="tos-list">
 <li>Revenue loss</li>
@@ -718,7 +718,7 @@ All reports will be reviewed confidentially.</p>
 <li>Traffic quality determinations</li>
 </ul>
 
-Fraud determinations made by eliteali.com shall be final and binding.</p>
+Fraud determinations made by mailszo.com shall be final and binding.</p>
   </div>
 </section>
 
@@ -733,7 +733,7 @@ Fraud determinations made by eliteali.com shall be final and binding.</p>
 
 For users located in the United States, this Policy shall be governed by the laws of the <strong>State of Delaware</strong>, without regard to conflict of law principles.
 
-Any dispute arising under this Policy shall be subject to the jurisdiction of the applicable courts or arbitration forums selected by eliteali.com.</p>
+Any dispute arising under this Policy shall be subject to the jurisdiction of the applicable courts or arbitration forums selected by mailszo.com.</p>
   </div>
 </section>
 
@@ -744,11 +744,11 @@ Any dispute arising under this Policy shall be subject to the jurisdiction of th
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p>eliteali.com reserves the right to modify this Anti-Fraud Policy at any time.
+    <p>mailszo.com reserves the right to modify this Anti-Fraud Policy at any time.
 
-Updated versions will be published on the eliteali.com website and become effective immediately upon publication.
+Updated versions will be published on the mailszo.com website and become effective immediately upon publication.
 
-Continued use of the eliteali.com Network constitutes acceptance of any updated Policy.</p>
+Continued use of the mailszo.com Network constitutes acceptance of any updated Policy.</p>
   </div>
 </section>
 
@@ -759,12 +759,12 @@ Continued use of the eliteali.com Network constitutes acceptance of any updated 
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">
-    <p><strong>eliteali.com Limited</strong>
-Support Email: <a href="mailto:support@eliteali.com" style="color:var(--p)">support@eliteali.com</a>
-Fraud Department: <a href="mailto:fraud@eliteali.com" style="color:var(--p)">fraud@eliteali.com</a>
-Website: eliteali.com
+    <p><strong>mailszo.com Limited</strong>
+Support Email: <a href="mailto:support@mailszo.com" style="color:var(--p)">support@mailszo.com</a>
+Fraud Department: <a href="mailto:fraud@mailszo.com" style="color:var(--p)">fraud@mailszo.com</a>
+Website: mailszo.com
 
-By registering for, accessing, or participating in the eliteali.com Network, you acknowledge that you have read, understood, and agreed to comply with this Anti-Fraud Policy.</p>
+By registering for, accessing, or participating in the mailszo.com Network, you acknowledge that you have read, understood, and agreed to comply with this Anti-Fraud Policy.</p>
   </div>
 </section>
 

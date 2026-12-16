@@ -1,6 +1,6 @@
 <?php
 /**
- * eliteali.com — Server Diagnostics Script
+ * mailszo.com — Server Diagnostics Script
  * Upload this file to your web root, open it in browser, then DELETE it after fixing.
  */
 if (file_exists(__DIR__ . '/config.php')) {
@@ -40,7 +40,7 @@ th{color:#666;font-weight:normal;width:200px}
 </style>
 </head>
 <body>
-<h1>🔧 eliteali.com Server Diagnostics</h1>
+<h1>🔧 mailszo.com Server Diagnostics</h1>
 <p style="color:#888;font-size:12px">Run this, fix any ❌ items, then <strong>delete this file immediately</strong>.</p>
 
 <h2>PHP Environment</h2>
@@ -135,8 +135,8 @@ $paths = [
 <h2>Fix: Apache VirtualHost Config</h2>
 <p style="color:#888;font-size:12px">Add or update your vhost at <code>/etc/apache2/sites-available/edgecash.conf</code>:</p>
 <div class="cmd">&lt;VirtualHost *:80&gt;
-    ServerName eliteali.com
-    ServerAlias www.eliteali.com
+    ServerName mailszo.com
+    ServerAlias www.mailszo.com
     DocumentRoot /path/to/edgecash
 
     &lt;Directory /path/to/edgecash&gt;
@@ -150,8 +150,8 @@ $paths = [
 &lt;/VirtualHost&gt;
 
 &lt;VirtualHost *:443&gt;
-    ServerName eliteali.com
-    ServerAlias www.eliteali.com
+    ServerName mailszo.com
+    ServerAlias www.mailszo.com
     DocumentRoot /path/to/edgecash
 
     &lt;Directory /path/to/edgecash&gt;
@@ -161,8 +161,8 @@ $paths = [
     &lt;/Directory&gt;
 
     SSLEngine on
-    SSLCertificateFile    /path/to/ssl/eliteali.com.crt
-    SSLCertificateKeyFile /path/to/ssl/eliteali.com.key
+    SSLCertificateFile    /path/to/ssl/mailszo.com.crt
+    SSLCertificateKeyFile /path/to/ssl/mailszo.com.key
 &lt;/VirtualHost&gt;</div>
 
 <p style="color:#888;font-size:12px">Then run:</p>
@@ -174,12 +174,12 @@ sudo systemctl reload apache2</div>
 <p style="color:#888;font-size:12px">Nginx ignores .htaccess. Use this server block instead:</p>
 <div class="cmd">server {
     listen 443 ssl;
-    server_name eliteali.com www.eliteali.com;
+    server_name mailszo.com www.mailszo.com;
     root /path/to/edgecash;
     index index.php;
 
-    ssl_certificate     /path/to/ssl/eliteali.com.crt;
-    ssl_certificate_key /path/to/ssl/eliteali.com.key;
+    ssl_certificate     /path/to/ssl/mailszo.com.crt;
+    ssl_certificate_key /path/to/ssl/mailszo.com.key;
 
     # Block sensitive paths
     location ~ ^/(core|config\.php|migrate\.php) { return 403; }

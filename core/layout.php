@@ -2,7 +2,7 @@
 // Layout helper functions
 
 function renderLayout(string $role, string $pageTitle, string $content, array $user, array $navItems = []): void {
-    $siteName = setting('site_name', 'eliteali.com');
+    $siteName = setting('site_name', 'mailszo.com');
     $siteUrl = SITE_URL;
     $unreadNotifs = unreadNotifications($user['id']);
     $unreadMsgs = unreadMessages($user['id']);

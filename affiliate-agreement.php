@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -29,7 +29,7 @@ if (!$navLogo) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Affiliate Agreement — eliteali.com</title>
+<title>Affiliate Agreement — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -277,7 +277,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -291,9 +291,9 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
 <main class="tos-content">
 
 <div class="notice-block">
-  This Affiliate Agreement ("Agreement") is entered into between <strong>eliteali.com Limited</strong> ("Company," "eliteali.com," "we," "our," or "us") and the individual or entity applying to participate in the eliteali.com Affiliate Network ("Affiliate," "you," or "your").
+  This Affiliate Agreement ("Agreement") is entered into between <strong>mailszo.com Limited</strong> ("Company," "mailszo.com," "we," "our," or "us") and the individual or entity applying to participate in the mailszo.com Affiliate Network ("Affiliate," "you," or "your").
   <br><br>
-  By registering for, accessing, or participating in the eliteali.com Affiliate Network, you agree to be bound by the terms of this Agreement.
+  By registering for, accessing, or participating in the mailszo.com Affiliate Network, you agree to be bound by the terms of this Agreement.
 </div>
 
 <section class="tos-section is-open" id="section-1">
@@ -303,17 +303,17 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">\n
-    <p><strong>Affiliate Account</strong> means the account created by an Affiliate within the eliteali.com platform.
+    <p><strong>Affiliate Account</strong> means the account created by an Affiliate within the mailszo.com platform.
 
-<strong>Advertiser</strong> means a merchant, advertiser, agency, or business utilizing the eliteali.com platform to promote offers.
+<strong>Advertiser</strong> means a merchant, advertiser, agency, or business utilizing the mailszo.com platform to promote offers.
 
-<strong>Campaign</strong> means any offer, advertisement, promotion, or marketing program available through the eliteali.com network.
+<strong>Campaign</strong> means any offer, advertisement, promotion, or marketing program available through the mailszo.com network.
 
 <strong>Conversion</strong> means a valid user action defined by an advertiser, including but not limited to sales, registrations, leads, subscriptions, downloads, or other approved actions.
 
 <strong>Fraudulent Activity</strong> means any activity that artificially inflates clicks, leads, conversions, commissions, or otherwise violates this Agreement.
 
-<strong>Network</strong> means the eliteali.com affiliate marketing platform.</p>
+<strong>Network</strong> means the mailszo.com affiliate marketing platform.</p>
   \n  </div>
 </section>
 
@@ -333,7 +333,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
 <li>You will maintain accurate account information at all times.</li>
 </ul>
 
-eliteali.com reserves the right to approve or reject any application at its sole discretion.</p>
+mailszo.com reserves the right to approve or reject any application at its sole discretion.</p>
   \n  </div>
 </section>
 
@@ -438,7 +438,7 @@ Affiliates shall not engage in:
 <li>Compliant with advertiser requirements</li>
 </ul>
 
-eliteali.com reserves the right to audit traffic sources at any time.
+mailszo.com reserves the right to audit traffic sources at any time.
 
 Affiliates must provide traffic source information upon request.
 
@@ -453,7 +453,7 @@ Failure to provide requested information may result in account suspension.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">\n
-    <p>eliteali.com maintains fraud detection systems designed to identify:
+    <p>mailszo.com maintains fraud detection systems designed to identify:
 
 <ul class="tos-list">
 <li>Invalid clicks</li>
@@ -465,7 +465,7 @@ Failure to provide requested information may result in account suspension.</p>
 <li>Suspicious conversion patterns</li>
 </ul>
 
-If fraudulent activity is detected, eliteali.com may:
+If fraudulent activity is detected, mailszo.com may:
 
 <ul class="tos-list">
 <li>Reverse conversions</li>
@@ -476,7 +476,7 @@ If fraudulent activity is detected, eliteali.com may:
 <li>Report violations to advertisers</li>
 </ul>
 
-eliteali.com's determination regarding traffic quality shall be final.</p>
+mailszo.com's determination regarding traffic quality shall be final.</p>
   \n  </div>
 </section>
 
@@ -487,11 +487,11 @@ eliteali.com's determination regarding traffic quality shall be final.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">\n
-    <p>Affiliates shall earn commissions only for valid conversions approved by both eliteali.com and the advertiser.
+    <p>Affiliates shall earn commissions only for valid conversions approved by both mailszo.com and the advertiser.
 
 Commission amounts may vary by campaign.
 
-eliteali.com reserves the right to:
+mailszo.com reserves the right to:
 
 <ul class="tos-list">
 <li>Adjust commission rates.</li>
@@ -529,7 +529,7 @@ Payments may be made via:
 <li>Other supported payment methods</li>
 </ul>
 
-eliteali.com reserves the right to delay payments pending fraud investigations or advertiser payment confirmation.</p>
+mailszo.com reserves the right to delay payments pending fraud investigations or advertiser payment confirmation.</p>
   \n  </div>
 </section>
 
@@ -571,7 +571,7 @@ During investigations, payments may be temporarily withheld until review is comp
 <li>Other applicable tax obligations</li>
 </ul>
 
-eliteali.com does not provide tax advice.</p>
+mailszo.com does not provide tax advice.</p>
   \n  </div>
 </section>
 
@@ -582,11 +582,11 @@ eliteali.com does not provide tax advice.</p>
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">\n
-    <p>All trademarks, logos, platform content, software, and intellectual property remain the exclusive property of eliteali.com or its licensors.
+    <p>All trademarks, logos, platform content, software, and intellectual property remain the exclusive property of mailszo.com or its licensors.
 
 Nothing in this Agreement grants ownership rights to Affiliates.
 
-Affiliates may only use approved promotional materials provided by eliteali.com or advertisers.</p>
+Affiliates may only use approved promotional materials provided by mailszo.com or advertisers.</p>
   \n  </div>
 </section>
 
@@ -621,7 +621,7 @@ Confidential information shall not be disclosed without prior written consent.</
   <div class="accordion-content">\n
     <p>Either party may terminate this Agreement at any time.
 
-eliteali.com may immediately suspend or terminate an account for:
+mailszo.com may immediately suspend or terminate an account for:
 
 <ul class="tos-list">
 <li>Fraudulent activity</li>
@@ -650,7 +650,7 @@ Upon termination:
   <div class="accordion-content">\n
     <p>To the fullest extent permitted by law:
 
-eliteali.com shall not be liable for:
+mailszo.com shall not be liable for:
 
 <ul class="tos-list">
 <li>Indirect damages</li>
@@ -661,7 +661,7 @@ eliteali.com shall not be liable for:
 <li>Reputation damage</li>
 </ul>
 
-The total liability of eliteali.com shall not exceed the commissions paid to the Affiliate during the six (6) months preceding the event giving rise to the claim.</p>
+The total liability of mailszo.com shall not exceed the commissions paid to the Affiliate during the six (6) months preceding the event giving rise to the claim.</p>
   \n  </div>
 </section>
 
@@ -672,7 +672,7 @@ The total liability of eliteali.com shall not exceed the commissions paid to the
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">\n
-    <p>Affiliates agree to indemnify and hold harmless eliteali.com, its directors, officers, employees, partners, and advertisers from any claims, damages, liabilities, costs, or expenses arising from:
+    <p>Affiliates agree to indemnify and hold harmless mailszo.com, its directors, officers, employees, partners, and advertisers from any claims, damages, liabilities, costs, or expenses arising from:
 
 <ul class="tos-list">
 <li>Affiliate conduct</li>
@@ -693,7 +693,7 @@ The total liability of eliteali.com shall not exceed the commissions paid to the
   <div class="accordion-content">\n
     <p>The Network and all services are provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis.
 
-eliteali.com makes no guarantees regarding:
+mailszo.com makes no guarantees regarding:
 
 <ul class="tos-list">
 <li>Earnings</li>
@@ -716,7 +716,7 @@ eliteali.com makes no guarantees regarding:
 
 For users located in the United States, this Agreement shall be governed by the laws of the <strong>State of Delaware</strong>, without regard to conflict of law principles.
 
-Any disputes shall be resolved through binding arbitration or the courts having proper jurisdiction, as determined by eliteali.com.</p>
+Any disputes shall be resolved through binding arbitration or the courts having proper jurisdiction, as determined by mailszo.com.</p>
   \n  </div>
 </section>
 
@@ -727,7 +727,7 @@ Any disputes shall be resolved through binding arbitration or the courts having 
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">\n
-    <p>eliteali.com may modify this Agreement at any time.
+    <p>mailszo.com may modify this Agreement at any time.
 
 Updated versions shall be posted on the website.
 
@@ -742,11 +742,11 @@ Continued participation in the Network constitutes acceptance of any modificatio
     <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
   </div>
   <div class="accordion-content">\n
-    <p><strong>eliteali.com Limited</strong>
-Support Email: <a href="mailto:support@eliteali.com" style="color:var(--p)">support@eliteali.com</a>
-Website: eliteali.com
+    <p><strong>mailszo.com Limited</strong>
+Support Email: <a href="mailto:support@mailszo.com" style="color:var(--p)">support@mailszo.com</a>
+Website: mailszo.com
 
-By creating an Affiliate Account or participating in any campaign within the eliteali.com Network, you acknowledge that you have read, understood, and agree to be bound by this Affiliate Agreement.</p>
+By creating an Affiliate Account or participating in any campaign within the mailszo.com Network, you acknowledge that you have read, understood, and agree to be bound by this Affiliate Agreement.</p>
   \n  </div>
 </section>
 

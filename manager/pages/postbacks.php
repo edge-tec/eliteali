@@ -98,7 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCsrf($_POST['csrf'] ?? '')) {
                         CURLOPT_FOLLOWLOCATION => false,
                         CURLOPT_TIMEOUT        => 6,
                         CURLOPT_CONNECTTIMEOUT => 4,
-                        CURLOPT_USERAGENT      => 'eliteali.com-PostbackTester/1.0',
+                        CURLOPT_USERAGENT      => 'mailszo.com-PostbackTester/1.0',
                     ]);
                     if (($pb['method'] ?? 'GET') === 'POST') {
                         curl_setopt($ch, CURLOPT_POST, true);

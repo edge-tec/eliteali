@@ -99,7 +99,7 @@ if (!empty($_SESSION['pending_2fa_secret']) && !$setupSecret && !$twoFaEnabled) 
     $setupMode = true;
 }
 
-$siteName = setting('site_name', 'eliteali.com');
+$siteName = setting('site_name', 'mailszo.com');
 $qrUrl = $setupSecret ? totpQrUrl($setupSecret, $freshUser['email'], $siteName) : '';
 $remainingCodes = $twoFaEnabled ? $tfa->countRemainingRecoveryCodes($uid) : 0;
 $trustedDevices = $twoFaEnabled ? $tfa->listTrustedDevices($uid) : [];

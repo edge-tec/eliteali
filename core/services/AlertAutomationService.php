@@ -37,7 +37,7 @@ class AlertAutomationService {
         $channels = $this->db->query("SELECT * FROM alert_channels WHERE status='active'")->fetchAll();
         $sent = 0;
         $failed = 0;
-        $text = "[eliteali.com: {$title}]\n{$message}";
+        $text = "[mailszo.com: {$title}]\n{$message}";
 
         foreach ($channels as $ch) {
             $subEvents = array_map('trim', explode(',', (string)$ch['events']));

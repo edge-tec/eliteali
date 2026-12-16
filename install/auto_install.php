@@ -1,6 +1,6 @@
 <?php
 /**
- * eliteali.com — JSON Auto-Installer
+ * mailszo.com — JSON Auto-Installer
  * ================================
  * CLI:  php install/auto_install.php [--config=path/to/install.json]
  * Web:  Visit /install/auto_install.php in your browser
@@ -40,7 +40,7 @@ if (IS_CLI) {
 
 function runCLI(string $jsonPath, bool $dryRun, bool $force, bool $checkOnly): void {
     $log = new Logger(true);
-    $log->header("eliteali.com Auto-Installer v" . INSTALLER_VERSION);
+    $log->header("mailszo.com Auto-Installer v" . INSTALLER_VERSION);
 
     // Load & validate JSON
     $cfg = loadAndValidateJson($jsonPath, $log);
@@ -91,7 +91,7 @@ function printChecks(array $checks, Logger $log): void {
 
 function showCliHelp(): void {
     echo <<<HELP
-eliteali.com Auto-Installer v2.0
+mailszo.com Auto-Installer v2.0
 
 USAGE:
   php install/auto_install.php [OPTIONS]
@@ -127,7 +127,7 @@ function runWeb(string $defaultJsonPath): void {
     if ($installed) {
         http_response_code(403);
         header('Content-Type: text/plain; charset=utf-8');
-        exit('eliteali.com is already installed. Web auto-installer is permanently locked.');
+        exit('mailszo.com is already installed. Web auto-installer is permanently locked.');
     }
 
     $action    = $_POST['action'] ?? $_GET['action'] ?? '';
@@ -193,7 +193,7 @@ function renderWebUI(string $jsonRaw, bool $installed, string $jsonPath): void {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>eliteali.com — Auto-Installer</title>
+<title>mailszo.com — Auto-Installer</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   :root{
@@ -355,7 +355,7 @@ function renderWebUI(string $jsonRaw, bool $installed, string $jsonPath): void {
 <!-- ── LEFT PANEL ── -->
 <aside class="left-panel">
   <div class="left-header">
-    <div class="logo">eliteali.com</div>
+    <div class="logo">mailszo.com</div>
     <div class="logo-sub">JSON Auto-Installer v<?= INSTALLER_VERSION ?></div>
   </div>
 
@@ -431,7 +431,7 @@ function renderWebUI(string $jsonRaw, bool $installed, string $jsonPath): void {
     <div class="installed-banner">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--yellow);flex-shrink:0"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       <div>
-        <strong>Already Installed</strong> — eliteali.com is already set up on this server.
+        <strong>Already Installed</strong> — mailszo.com is already set up on this server.
         Enable <em>Force Reinstall</em> below to overwrite (warning: this resets the database!).
       </div>
     </div>
@@ -451,7 +451,7 @@ function renderWebUI(string $jsonRaw, bool $installed, string $jsonPath): void {
         <div class="card-head"><span class="card-title">🌐 Site Information</span></div>
         <div class="card-body">
           <div class="row-2">
-            <div class="field"><label>Site Name <span>*</span></label><input class="input" id="f_site_name" placeholder="eliteali.com" oninput="syncToJson()"></div>
+            <div class="field"><label>Site Name <span>*</span></label><input class="input" id="f_site_name" placeholder="mailszo.com" oninput="syncToJson()"></div>
             <div class="field"><label>Site URL <span>*</span></label><input class="input" id="f_site_url" placeholder="https://yourdomain.com" oninput="syncToJson()"></div>
           </div>
           <div class="row-2">
@@ -559,7 +559,7 @@ function renderWebUI(string $jsonRaw, bool $installed, string $jsonPath): void {
           </div>
           <div class="row-2">
             <div class="field"><label>From Email</label><input class="input" id="f_smtp_from" type="email" placeholder="noreply@yourdomain.com" oninput="syncToJson()"></div>
-            <div class="field"><label>From Name</label><input class="input" id="f_smtp_name" placeholder="eliteali.com" oninput="syncToJson()"></div>
+            <div class="field"><label>From Name</label><input class="input" id="f_smtp_name" placeholder="mailszo.com" oninput="syncToJson()"></div>
           </div>
         </div>
       </div>
@@ -734,7 +734,7 @@ function switchTab(name, btn) {
 function getFormData() {
   return {
     site: {
-      name: v('f_site_name') || 'eliteali.com',
+      name: v('f_site_name') || 'mailszo.com',
       url: v('f_site_url') || '',
       timezone: v('f_timezone') || 'UTC',
       currency: v('f_currency') || 'USD',
@@ -1023,7 +1023,7 @@ function showSuccess(data) {
   const cfg = state.json;
   document.getElementById('resultIcon').innerHTML = `<svg viewBox="0 0 72 72" fill="none" style="width:100%"><circle cx="36" cy="36" r="36" fill="rgba(16,185,129,0.15)"/><circle cx="36" cy="36" r="28" fill="rgba(16,185,129,0.25)"/><path d="M22 36l10 10 18-18" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   document.getElementById('resultTitle').textContent = 'Installation Complete!';
-  document.getElementById('resultSub').textContent = 'eliteali.com is ready. Log in to get started.';
+  document.getElementById('resultSub').textContent = 'mailszo.com is ready. Log in to get started.';
   document.getElementById('resultDetails').style.display = 'block';
   document.getElementById('resultDetails').innerHTML = `
     <div class="result-detail-row"><span class="result-detail-label">Site URL</span><span class="result-detail-val">${cfg.site?.url || '/'}</span></div>
@@ -1331,7 +1331,7 @@ class Installer {
         $smtp = $this->cfg['smtp'] ?? [];
 
         $defaults = [
-            'site_name'                   => $site['name'] ?? 'eliteali.com',
+            'site_name'                   => $site['name'] ?? 'mailszo.com',
             'site_url'                    => rtrim($site['url'] ?? '', '/'),
             'currency'                    => $site['currency'] ?? 'USD',
             'timezone'                    => $site['timezone'] ?? 'UTC',
@@ -1350,7 +1350,7 @@ class Installer {
             'smtp_user'                   => $smtp['username'] ?? '',
             'smtp_pass'                   => $smtp['password'] ?? '',
             'smtp_from'                   => $smtp['from_email'] ?? '',
-            'smtp_name'                   => $smtp['from_name'] ?? ($site['name'] ?? 'eliteali.com'),
+            'smtp_name'                   => $smtp['from_name'] ?? ($site['name'] ?? 'mailszo.com'),
             'smtp_encryption'             => $smtp['encryption'] ?? 'tls',
             'installed'                   => '1',
             'install_date'                => date('Y-m-d H:i:s'),
@@ -1417,7 +1417,7 @@ class Installer {
 
         // PHP
         $content  = "<?php\n";
-        $content .= "// eliteali.com Configuration — Generated " . date('Y-m-d H:i:s') . "\n";
+        $content .= "// mailszo.com Configuration — Generated " . date('Y-m-d H:i:s') . "\n";
         $content .= "// Do NOT commit this file to version control.\n\n";
         $content .= "define('DB_HOST',   " . var_export($db['host'], true) . ");\n";
         $content .= "define('DB_PORT',   " . var_export((int)($db['port'] ?? 3306), true) . ");\n";
@@ -1425,7 +1425,7 @@ class Installer {
         $content .= "define('DB_USER',   " . var_export($db['username'], true) . ");\n";
         $content .= "define('DB_PASS',   " . var_export($db['password'] ?? '', true) . ");\n";
         $content .= "define('SITE_URL',  " . var_export(rtrim($site['url'] ?? '', '/'), true) . ");\n";
-        $content .= "define('SITE_NAME', " . var_export($site['name'] ?? 'eliteali.com', true) . ");\n";
+        $content .= "define('SITE_NAME', " . var_export($site['name'] ?? 'mailszo.com', true) . ");\n";
         $content .= "define('APP_KEY',   " . var_export($appKey, true) . ");\n";
         $content .= "define('INSTALLED', true);\n";
 

@@ -86,7 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['test_global_postback']
     ];
     $firedUrl = strtr($gpUrl, $testReplacements);
     $ch = curl_init($firedUrl);
-    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER=>true, CURLOPT_TIMEOUT=>5, CURLOPT_FOLLOWLOCATION=>true, CURLOPT_SSL_VERIFYPEER=>false, CURLOPT_USERAGENT=>'eliteali.com-Tracker/1.0']);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER=>true, CURLOPT_TIMEOUT=>5, CURLOPT_FOLLOWLOCATION=>true, CURLOPT_SSL_VERIFYPEER=>false, CURLOPT_USERAGENT=>'mailszo.com-Tracker/1.0']);
     $resp = curl_exec($ch);
     $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
     $err  = $resp === false ? curl_error($ch) : '';
@@ -136,7 +136,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_GET['ajax'] ?? '') === 'test_sho
         echo json_encode(['ok' => false, 'error' => 'Invalid CSRF']);
         exit;
     }
-    $testUrl = 'https://example.com/eliteali-test-' . time();
+    $testUrl = 'https://example.com/mailszo-test-' . time();
     $short = shortenUrl($testUrl, $user['id'] ?? 0);
     if ($short) {
         echo json_encode(['ok' => true, 'short' => $short]);
@@ -451,7 +451,7 @@ function sChecked(string $key): string {
       <div class="form-row">
         <div class="form-group">
           <label>Site Name</label>
-          <input type="text" name="site_name" class="form-control" value="<?= e(s('site_name', 'eliteali.com')) ?>">
+          <input type="text" name="site_name" class="form-control" value="<?= e(s('site_name', 'mailszo.com')) ?>">
         </div>
         <div class="form-group">
           <label>Site URL</label>
@@ -870,14 +870,14 @@ $emailTemplates = [
         'label' => 'Registration Received',
         'desc'  => 'Sent to affiliate/advertiser immediately after signing up.',
         'vars'  => '{{username}}, {{email}}, {{role}}, {{site_name}}',
-        'def_subject' => 'Welcome to ' . s('site_name','eliteali.com') . ' – Registration Received',
+        'def_subject' => 'Welcome to ' . s('site_name','mailszo.com') . ' – Registration Received',
         'def_body'    => "<h2>Registration Received</h2>\n<p>Hi {{username}},</p>\n<p>Thank you for registering on {{site_name}}. Your account is currently under review.</p>\n<p>We'll notify you once your account has been approved.</p>",
     ],
     'account_approved' => [
         'label' => 'Account Approved',
         'desc'  => 'Sent when an affiliate or advertiser account is approved by admin.',
         'vars'  => '{{username}}, {{email}}, {{role}}, {{site_name}}, {{login_url}}',
-        'def_subject' => 'Your ' . s('site_name','eliteali.com') . ' Account Has Been Approved!',
+        'def_subject' => 'Your ' . s('site_name','mailszo.com') . ' Account Has Been Approved!',
         'def_body'    => "<h2>Account Approved! 🎉</h2>\n<p>Hi {{username}},</p>\n<p>Your <strong>{{role}}</strong> account on {{site_name}} has been approved. You can now log in and get started.</p>\n<a href=\"{{login_url}}\" class=\"btn\">Log In Now</a>",
     ],
     'offer_approval_request' => [
@@ -1279,7 +1279,7 @@ function testGlobalPostback() {
     <div class="card-body">
       <div class="form-group">
         <label>Message shown when a pending/suspended/banned user tries to login</label>
-        <textarea name="pending_account_message" class="form-control" rows="4" placeholder="Your account is currently inactive..."><?= e(s('pending_account_message', "Your account is currently inactive. Please contact support for activation.\nTelegram: @eliteali")) ?></textarea>
+        <textarea name="pending_account_message" class="form-control" rows="4" placeholder="Your account is currently inactive..."><?= e(s('pending_account_message', "Your account is currently inactive. Please contact support for activation.\nTelegram: @mailszo")) ?></textarea>
         <small style="color:var(--text-muted);font-size:11px">Supports line breaks. Shown as an alert on the login page.</small>
       </div>
       <p style="font-size:12px;color:var(--text-muted)">
@@ -1396,17 +1396,17 @@ function testGlobalPostback() {
         </div>
         <div class="form-group">
           <label>LinkedIn Social URL</label>
-          <input type="url" name="footer_social_linkedin" class="form-control" value="<?= e(s('footer_social_linkedin', '#')) ?>" placeholder="https://linkedin.com/company/eliteali">
+          <input type="url" name="footer_social_linkedin" class="form-control" value="<?= e(s('footer_social_linkedin', '#')) ?>" placeholder="https://linkedin.com/company/mailszo">
         </div>
       </div>
       <div class="form-row">
         <div class="form-group">
           <label>Twitter / X Social URL</label>
-          <input type="url" name="footer_social_twitter" class="form-control" value="<?= e(s('footer_social_twitter', '#')) ?>" placeholder="https://x.com/eliteali">
+          <input type="url" name="footer_social_twitter" class="form-control" value="<?= e(s('footer_social_twitter', '#')) ?>" placeholder="https://x.com/mailszo">
         </div>
         <div class="form-group">
           <label>Facebook Social URL</label>
-          <input type="url" name="footer_social_facebook" class="form-control" value="<?= e(s('footer_social_facebook', '#')) ?>" placeholder="https://facebook.com/eliteali">
+          <input type="url" name="footer_social_facebook" class="form-control" value="<?= e(s('footer_social_facebook', '#')) ?>" placeholder="https://facebook.com/mailszo">
         </div>
       </div>
     </div>
@@ -1417,7 +1417,7 @@ function testGlobalPostback() {
       <div class="form-row">
         <div class="form-group">
           <label>Contact Email</label>
-          <input type="email" name="footer_contact_email" class="form-control" value="<?= e(s('footer_contact_email')) ?>" placeholder="support@eliteali.com">
+          <input type="email" name="footer_contact_email" class="form-control" value="<?= e(s('footer_contact_email')) ?>" placeholder="support@mailszo.com">
           <small style="color:var(--text-muted);font-size:11px">Leave empty to auto-generate from site name.</small>
         </div>
         <div class="form-group">
@@ -1455,7 +1455,7 @@ function testGlobalPostback() {
       <div class="form-row">
         <div class="form-group">
           <label>Copyright Text</label>
-          <input type="text" name="footer_copyright" class="form-control" value="<?= e(s('footer_copyright')) ?>" placeholder="EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network">
+          <input type="text" name="footer_copyright" class="form-control" value="<?= e(s('footer_copyright')) ?>" placeholder="EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network">
           <small style="color:var(--text-muted);font-size:11px">Leave empty for default. Year and site name are prepended automatically.</small>
         </div>
         <div class="form-group">

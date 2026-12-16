@@ -15,12 +15,12 @@ class SeoAiEngine {
 
         $paaQuestions = [
             "What is {$title}?",
-            "How does {$title} work on eliteali.com?",
+            "How does {$title} work on mailszo.com?",
             "What are the benefits of choosing {$title}?",
             "How can affiliates start with {$title}?"
         ];
 
-        $aiAnswerBlock = "{$title} on eliteali.com provides high-converting CPA affiliate opportunities, real-time analytics, and guaranteed payouts.";
+        $aiAnswerBlock = "{$title} on mailszo.com provides high-converting CPA affiliate opportunities, real-time analytics, and guaranteed payouts.";
 
         return [
             'summary' => $summary,
@@ -45,8 +45,8 @@ class SeoAiEngine {
      * Generate llms.txt markdown content
      */
     public static function generateLlmsTxt(bool $full = false): string {
-        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://eliteali.com'), '/');
-        $brand = setting('brand_name', 'eliteali.com');
+        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://mailszo.com'), '/');
+        $brand = setting('brand_name', 'mailszo.com');
 
         $out = "# {$brand} – Enterprise CPA Affiliate Platform\n\n";
         $out .= "> {$brand} is a premier performance marketing affiliate network offering high payout CPA, CPL, CPS, and CPI campaigns for global publishers and advertisers.\n\n";
@@ -70,7 +70,7 @@ class SeoAiEngine {
             $out .= "- E-commerce, Finance, Sweepstakes, Gaming, Nutra, Software, Utilities, Mobile Subscriptions.\n\n";
             $out .= "## Contact & Support\n";
             $out .= "- Website: {$siteUrl}\n";
-            $out .= "- Telegram: " . setting('telegram', 'https://t.me/eliteali') . "\n";
+            $out .= "- Telegram: " . setting('telegram', 'https://t.me/mailszo') . "\n";
         }
 
         return $out;

@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -29,7 +29,7 @@ if (!$navLogo) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Disclaimers — eliteali.com</title>
+<title>Dashboard Disclaimers — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -270,7 +270,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -284,7 +284,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
 <main class="tos-content">
 
 <div class="notice-block">
-      <strong>Last Updated: June 1, 2026</strong><br>Applies To: All users of the eliteali.com Affiliate Dashboard.
+      <strong>Last Updated: June 1, 2026</strong><br>Applies To: All users of the mailszo.com Affiliate Dashboard.
     </div>
 
     <!-- Section 1 -->
@@ -295,7 +295,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>All information displayed in the eliteali.com dashboard is provided for informational and tracking purposes only.</p>
+        <p>All information displayed in the mailszo.com dashboard is provided for informational and tracking purposes only.</p>
 <p>The dashboard may include:</p>
 <ul class="tos-list">
   <li>Estimated earnings</li>
@@ -323,7 +323,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
   <li>Chargebacks or reversals</li>
   <li>Tracking adjustments or corrections</li>
 </ul>
-<p>eliteali.com is not responsible for differences between estimated and final earnings.</p>
+<p>mailszo.com is not responsible for differences between estimated and final earnings.</p>
       </div>
     </section>
 
@@ -408,7 +408,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
   <li>Advertiser settlement cycles</li>
   <li>Compliance verification</li>
 </ul>
-<p>eliteali.com reserves the right to delay or withhold payments when necessary.</p>
+<p>mailszo.com reserves the right to delay or withhold payments when necessary.</p>
       </div>
     </section>
 
@@ -443,7 +443,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
   <li>No system is fully secure</li>
   <li>Users are responsible for protecting their login credentials</li>
 </ul>
-<p>eliteali.com is not liable for unauthorized access due to user negligence.</p>
+<p>mailszo.com is not liable for unauthorized access due to user negligence.</p>
       </div>
     </section>
 
@@ -455,7 +455,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>eliteali.com does not guarantee:</p>
+        <p>mailszo.com does not guarantee:</p>
 <ul class="tos-list">
   <li>Earnings</li>
   <li>Conversion rates</li>
@@ -474,7 +474,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>eliteali.com reserves the right to:</p>
+        <p>mailszo.com reserves the right to:</p>
 <ul class="tos-list">
   <li>Modify dashboard data</li>
   <li>Adjust or reverse earnings</li>
@@ -511,7 +511,7 @@ footer{padding:40px 6% 28px;border-top:1px solid var(--border2);background:#fff}
         <svg class="accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
       </div>
       <div class="accordion-content">
-        <p>By using the eliteali.com Dashboard, you agree that:</p>
+        <p>By using the mailszo.com Dashboard, you agree that:</p>
 <ul class="tos-list">
   <li>You understand these disclaimers</li>
   <li>You accept all risks related to affiliate marketing</li>

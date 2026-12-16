@@ -57,7 +57,7 @@ class SeoIndexingService {
      * Ping Google & Bing Sitemaps
      */
     public static function pingSitemaps(): array {
-        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://eliteali.com'), '/');
+        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://mailszo.com'), '/');
         $sitemapUrl = urlencode($siteUrl . '/sitemap.xml');
 
         $pingUrls = [
@@ -71,7 +71,7 @@ class SeoIndexingService {
             curl_setopt_array($ch, [
                 CURLOPT_RETURNTRANSFER => true,
                 CURLOPT_TIMEOUT => 5,
-                CURLOPT_USERAGENT => 'eliteali.com-SEO-Engine/1.0'
+                CURLOPT_USERAGENT => 'mailszo.com-SEO-Engine/1.0'
             ]);
             curl_exec($ch);
             $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);

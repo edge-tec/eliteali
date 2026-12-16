@@ -404,7 +404,7 @@ class VpnDetector
                     CURLOPT_TIMEOUT        => 2,
                     CURLOPT_CONNECTTIMEOUT => 2,
                     CURLOPT_FOLLOWLOCATION => false,
-                    CURLOPT_USERAGENT      => 'eliteali.com/2 VpnDetector',
+                    CURLOPT_USERAGENT      => 'mailszo.com/2 VpnDetector',
                 ]);
                 $body = curl_exec($ch);
                 $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);

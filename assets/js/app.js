@@ -1,4 +1,4 @@
-/* eliteali.com - Main Application JavaScript */
+/* mailszo.com - Main Application JavaScript */
 'use strict';
 
 // ── Global App Object ──
@@ -16,7 +16,7 @@ const App = {
     this.initNotifications();
     this.initDataTables();
     this.initToasts();
-    console.log('eliteali.com initialized');
+    console.log('mailszo.com initialized');
   },
 
   // ── Theme Init — sync body class with current data-theme (set by PHP from cookie) ──

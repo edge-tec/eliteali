@@ -36,7 +36,7 @@ class OfferFeedService {
     }
 
     /**
-     * Normalize external network JSON payload (Everflow, Affise, Tune, or Generic) into eliteali.com offer rows.
+     * Normalize external network JSON payload (Everflow, Affise, Tune, or Generic) into mailszo.com offer rows.
      */
     public static function normalizeOffers(string $networkType, array $payload): array {
         $rawList = [];

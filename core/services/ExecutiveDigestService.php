@@ -79,7 +79,7 @@ class ExecutiveDigestService
 
     public function formatSummaryText(array $m): string
     {
-        $site = function_exists('setting') ? setting('site_name', 'eliteali.com') : 'eliteali.com';
+        $site = function_exists('setting') ? setting('site_name', 'mailszo.com') : 'mailszo.com';
         return "[{$site}] Daily Executive Digest ({$m['date']})\n"
              . "Clicks: " . number_format($m['clicks']) . " (" . number_format($m['unique_clicks']) . " unique)\n"
              . "Conversions: " . number_format($m['conversions']) . " (CR {$m['cr_pct']}%)\n"

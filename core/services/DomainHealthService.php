@@ -197,7 +197,7 @@ class DomainHealthService
                 CURLOPT_CONNECTTIMEOUT => 3,
                 CURLOPT_TIMEOUT        => 5,
                 CURLOPT_SSL_VERIFYPEER => false,
-                CURLOPT_USERAGENT      => 'eliteali.com-DomainMonitor/2.0',
+                CURLOPT_USERAGENT      => 'mailszo.com-DomainMonitor/2.0',
             ]);
             @curl_exec($ch);
             $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);

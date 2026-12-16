@@ -2,7 +2,7 @@
 if (file_exists(__DIR__ . '/config.php')) {
     require_once __DIR__ . '/config.php';
     require_once __DIR__ . '/core/functions.php';
-    $siteName      = setting('site_name', 'eliteali.com');
+    $siteName      = setting('site_name', 'mailszo.com');
     $siteUrl       = defined('SITE_URL') ? SITE_URL : '';
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
@@ -13,9 +13,9 @@ if (file_exists(__DIR__ . '/config.php')) {
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
     $landingTheme = $landingCookieTheme ?? $landingGlobalDefault;
 } else {
-    $siteName = 'eliteali.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
+    $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | eliteali.com CPA Affiliate Network';
+    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }
@@ -26,7 +26,7 @@ $navLogo = $loginLogoPath ?: $logoPath;
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — eliteali.com</title>
+<title>Privacy Policy — mailszo.com</title>
 <?php if ($faviconPath): ?>
 <link rel="icon" href="<?= htmlspecialchars($faviconPath) ?>">
 <?php else: ?>
@@ -342,7 +342,7 @@ html[data-theme="light"],
 <div class="page-hero">
   <div class="page-hero-inner">
     <div class="page-hero-eyebrow">Legal</div>
-    <h1>eliteali.com <span class="grad">Privacy Policy</span></h1>
+    <h1>mailszo.com <span class="grad">Privacy Policy</span></h1>
     <div class="page-hero-meta">
       <div class="page-hero-meta-item"><strong>Effective Date</strong>May 31, 2026</div>
       <div class="page-hero-meta-item"><strong>Last Updated</strong>May 31, 2026</div>
@@ -392,7 +392,7 @@ html[data-theme="light"],
       </div>
     </nav>
     <div class="sidebar-promo">
-      <p>Ready to start earning with eliteali.com?</p>
+      <p>Ready to start earning with mailszo.com?</p>
       <a href="/register" class="sidebar-promo-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
         Join Now
@@ -404,7 +404,7 @@ html[data-theme="light"],
   <main class="tos-content">
 
     <div class="notice-block">
-      <strong>Welcome to eliteali.com</strong> ("<?= htmlspecialchars($siteName) ?>," "we," "our," or "us"). Your privacy is important to us. This Privacy Policy explains how we collect, use, protect, and disclose your information when you use our website and services.
+      <strong>Welcome to mailszo.com</strong> ("<?= htmlspecialchars($siteName) ?>," "we," "our," or "us"). Your privacy is important to us. This Privacy Policy explains how we collect, use, protect, and disclose your information when you use our website and services.
     </div>
 
     <!-- Section 1 -->
@@ -682,11 +682,11 @@ html[data-theme="light"],
         </li>
         <li>
           <strong>Email</strong>
-          <a href="mailto:support@eliteali.com" style="color:var(--cyan)">support@eliteali.com</a>
+          <a href="mailto:support@mailszo.com" style="color:var(--cyan)">support@mailszo.com</a>
         </li>
         <li>
           <strong>Website</strong>
-          <a href="/" style="color:var(--cyan)">eliteali.com</a>
+          <a href="/" style="color:var(--cyan)">mailszo.com</a>
         </li>
       </ul>
 

@@ -8,7 +8,7 @@ class SeoMetaGenerator {
     /**
      * Auto-generate SEO Title if missing
      */
-    public static function generateTitle(string $contentTitle = '', string $brandName = 'eliteali.com'): string {
+    public static function generateTitle(string $contentTitle = '', string $brandName = 'mailszo.com'): string {
         $cleanTitle = trim(strip_tags($contentTitle));
         if ($cleanTitle === '') {
             return $brandName . ' – Premium CPA Affiliate Platform';
@@ -25,7 +25,7 @@ class SeoMetaGenerator {
     public static function generateDescription(string $content = '', int $maxLength = 160): string {
         $clean = trim(preg_replace('/\s+/', ' ', strip_tags($content)));
         if ($clean === '') {
-            return 'Maximize your affiliate marketing revenue with high-converting offers, real-time analytics, and instant payments on ' . setting('brand_name', 'eliteali.com') . '.';
+            return 'Maximize your affiliate marketing revenue with high-converting offers, real-time analytics, and instant payments on ' . setting('brand_name', 'mailszo.com') . '.';
         }
         if (mb_strlen($clean) <= $maxLength) {
             return $clean;
@@ -57,7 +57,7 @@ class SeoMetaGenerator {
      * Generate canonical URL safely handling query parameters
      */
     public static function generateCanonical(string $path = ''): string {
-        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://eliteali.com'), '/');
+        $siteUrl = rtrim(setting('website_url', defined('SITE_URL') ? SITE_URL : 'https://mailszo.com'), '/');
         $cleanPath = '/' . ltrim(parse_url($path, PHP_URL_PATH) ?? '', '/');
         if ($cleanPath === '//') $cleanPath = '/';
         return $siteUrl . $cleanPath;
@@ -75,12 +75,12 @@ class SeoMetaGenerator {
         }
 
         return [
-            'og:title' => $meta['og_title'] ?? $meta['seo_title'] ?? setting('site_title', 'eliteali.com'),
+            'og:title' => $meta['og_title'] ?? $meta['seo_title'] ?? setting('site_title', 'mailszo.com'),
             'og:description' => $meta['og_description'] ?? $meta['meta_description'] ?? setting('site_description', ''),
             'og:type' => $meta['og_type'] ?? 'website',
             'og:url' => $meta['canonical_url'] ?? self::generateCanonical($_SERVER['REQUEST_URI'] ?? '/'),
             'og:image' => $ogImage,
-            'og:site_name' => setting('brand_name', 'eliteali.com'),
+            'og:site_name' => setting('brand_name', 'mailszo.com'),
             'og:locale' => setting('default_language', 'en') . '_' . setting('default_country', 'US'),
         ];
     }
@@ -98,8 +98,8 @@ class SeoMetaGenerator {
 
         return [
             'twitter:card' => 'summary_large_image',
-            'twitter:site' => setting('twitter_username', '@eliteali'),
-            'twitter:title' => $meta['twitter_title'] ?? $meta['seo_title'] ?? setting('site_title', 'eliteali.com'),
+            'twitter:site' => setting('twitter_username', '@mailszo'),
+            'twitter:title' => $meta['twitter_title'] ?? $meta['seo_title'] ?? setting('site_title', 'mailszo.com'),
             'twitter:description' => $meta['twitter_description'] ?? $meta['meta_description'] ?? setting('site_description', ''),
             'twitter:image' => $twImage
         ];

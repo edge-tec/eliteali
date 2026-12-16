@@ -1,9 +1,9 @@
 <?php
 /**
- * Cron Worker: eliteali.com Async Postback & Webhook Retry Queue Processor.
+ * Cron Worker: mailszo.com Async Postback & Webhook Retry Queue Processor.
  *
  * Recommended schedule (aaPanel):
- *   Every 2 minutes:  php /www/wwwroot/eliteali.com/cron/process_delivery_queue.php
+ *   Every 2 minutes:  php /www/wwwroot/mailszo.com/cron/process_delivery_queue.php
  */
 if (php_sapi_name() !== 'cli') {
     http_response_code(403);

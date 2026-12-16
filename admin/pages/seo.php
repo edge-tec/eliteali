@@ -217,7 +217,7 @@ $seoSettings = SeoManager::getSettings();
       </div>
       <div class="form-group">
         <label>Brand Name</label>
-        <input type="text" name="brand_name" class="form-control" value="<?= e($seoSettings['brand_name'] ?? 'eliteali.com') ?>" required>
+        <input type="text" name="brand_name" class="form-control" value="<?= e($seoSettings['brand_name'] ?? 'mailszo.com') ?>" required>
       </div>
       <div class="form-group" style="grid-column: span 2">
         <label>Meta Description</label>
@@ -242,7 +242,7 @@ $seoSettings = SeoManager::getSettings();
     <h3>Search Engine & Social Profiles</h3>
     <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
       <div class="form-group">
-        <label>Twitter / X Handle (e.g. @eliteali)</label>
+        <label>Twitter / X Handle (e.g. @mailszo)</label>
         <input type="text" name="twitter_username" class="form-control" value="<?= e($seoSettings['twitter_username'] ?? '') ?>">
       </div>
       <div class="form-group">

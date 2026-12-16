@@ -20,6 +20,6 @@ class SeoImageProcessor {
             return $pageTitle . ' – Image';
         }
 
-        return setting('brand_name', 'eliteali.com') . ' Asset';
+        return setting('brand_name', 'mailszo.com') . ' Asset';
     }
 }

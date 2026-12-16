@@ -1,6 +1,6 @@
 <?php
 /**
- * Phase 6 Migration: eliteali.com Enterprise Pro Ultra Suite
+ * Phase 6 Migration: mailszo.com Enterprise Pro Ultra Suite
  *
  * Non-destructive, idempotent schema for MySQL and SQLite (tests):
  *  1. `outbound_delivery_queue`         — Async Postback & Webhook Retry Queue (exponential backoff)

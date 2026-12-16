@@ -68,7 +68,7 @@ switch (true) {
 
     // GET /api/v1/status
     case $endpoint === 'status':
-        apiResponse(['status' => 'ok', 'version' => '2.0', 'platform' => setting('site_name', 'eliteali.com'), 'time' => date('c')]);
+        apiResponse(['status' => 'ok', 'version' => '2.0', 'platform' => setting('site_name', 'mailszo.com'), 'time' => date('c')]);
 
     // ── AUTH ──
 

@@ -9,7 +9,7 @@ class Mailer {
             'user'       => setting('smtp_user', ''),
             'pass'       => setting('smtp_pass', ''),
             'from'       => setting('smtp_from', ''),
-            'name'       => setting('smtp_name', setting('site_name', 'eliteali.com')),
+            'name'       => setting('smtp_name', setting('site_name', 'mailszo.com')),
             'encryption' => setting('smtp_encryption', 'tls'),
         ];
     }
@@ -185,7 +185,7 @@ class Mailer {
      * so it is clearly visible on the dark email background — matching dark-mode behaviour.
      */
     private static function wrapTemplate(string $subject, string $body): string {
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
         $siteUrl  = defined('SITE_URL') ? SITE_URL : setting('site_url', '');
         $logoPath = setting('logo_path', '');
 
@@ -232,7 +232,7 @@ HTML;
      * Placeholders: {{username}} {{email}} {{role}} {{site_name}}
      */
     public static function sendRegistration(array $user): bool {
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
         $role     = ucfirst($user['role'] ?? 'affiliate');
         [$subject, $body] = self::resolveTemplate(
             'registration',
@@ -251,7 +251,7 @@ HTML;
      * Placeholders: {{username}} {{email}} {{role}} {{site_name}} {{login_url}}
      */
     public static function sendAccountApproved(array $user): bool {
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
         $siteUrl  = defined('SITE_URL') ? SITE_URL : setting('site_url', '');
         $loginUrl = rtrim($siteUrl, '/') . '/login';
         $role     = ucfirst($user['role'] ?? 'affiliate');
@@ -272,7 +272,7 @@ HTML;
      * Placeholders: {{username}} {{email}} {{offer_name}} {{offer_id}} {{site_name}}
      */
     public static function sendOfferApprovalRequest(array $user, array $offer): bool {
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
         [$subject, $body] = self::resolveTemplate(
             'offer_approval_request',
             "Offer Access Request Submitted – {{offer_name}}",
@@ -296,7 +296,7 @@ HTML;
      * Placeholders: {{username}} {{email}} {{offer_name}} {{offers_url}} {{site_name}}
      */
     public static function sendOfferApproved(array $user, array $offer): bool {
-        $siteName  = setting('site_name', 'eliteali.com');
+        $siteName  = setting('site_name', 'mailszo.com');
         $siteUrl   = defined('SITE_URL') ? SITE_URL : setting('site_url', '');
         $offersUrl = rtrim($siteUrl, '/') . '/affiliate/offers';
         [$subject, $body] = self::resolveTemplate(
@@ -322,7 +322,7 @@ HTML;
      * Placeholders: {{username}} {{email}} {{offer_name}} {{site_name}}
      */
     public static function sendOfferRejected(array $user, array $offer): bool {
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
         [$subject, $body] = self::resolveTemplate(
             'offer_rejected',
             "Offer Access Request Declined – {{offer_name}}",
@@ -345,7 +345,7 @@ HTML;
      * Placeholders: {{username}} {{email}} {{amount}} {{period}} {{site_name}}
      */
     public static function sendInvoiceGenerated(array $user, float $amount, string $periodStart = '', string $periodEnd = ''): bool {
-        $siteName  = setting('site_name', 'eliteali.com');
+        $siteName  = setting('site_name', 'mailszo.com');
         $amountFmt = function_exists('formatMoney') ? formatMoney($amount) : '$' . number_format($amount, 2);
         $period    = ($periodStart && $periodEnd) ? "{$periodStart} – {$periodEnd}" : date('Y-m');
         [$subject, $body] = self::resolveTemplate(
@@ -371,7 +371,7 @@ HTML;
      * Placeholders: {{username}} {{email}} {{amount}} {{site_name}}
      */
     public static function sendInvoicePaid(array $user, float $amount): bool {
-        $siteName  = setting('site_name', 'eliteali.com');
+        $siteName  = setting('site_name', 'mailszo.com');
         $amountFmt = function_exists('formatMoney') ? formatMoney($amount) : '$' . number_format($amount, 2);
         [$subject, $body] = self::resolveTemplate(
             'invoice_paid',
@@ -395,7 +395,7 @@ HTML;
      * Placeholders: {{username}} {{email}} {{offer_name}} {{payout}} {{payout_type}} {{offers_url}} {{site_name}}
      */
     public static function sendNewOfferAvailable(array $user, array $offer): bool {
-        $siteName  = setting('site_name', 'eliteali.com');
+        $siteName  = setting('site_name', 'mailszo.com');
         $siteUrl   = defined('SITE_URL') ? SITE_URL : setting('site_url', '');
         $offersUrl = rtrim($siteUrl, '/') . '/affiliate/offers';
         $payoutFmt = function_exists('formatMoney') ? formatMoney((float)($offer['payout'] ?? 0)) : '$' . number_format((float)($offer['payout'] ?? 0), 2);
@@ -424,7 +424,7 @@ Payout: <strong>{{payout}}</strong> &nbsp;|&nbsp; Type: <strong>{{payout_type}}<
     // ── Legacy / unchanged methods ───────────────────────────────────────────
 
     public static function sendWelcome(array $user): bool {
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
         $body = "<h2>Welcome to {$siteName}!</h2>
 <p>Hi {$user['username']},</p>
 <p>Your account has been created successfully. You can now log in and start using the platform.</p>
@@ -433,7 +433,7 @@ Payout: <strong>{{payout}}</strong> &nbsp;|&nbsp; Type: <strong>{{payout_type}}<
     }
 
     public static function sendEmailVerification(array $user, string $token): bool {
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
 
         // Build the verification URL with a chain of fallbacks so the link in
         // the email is always reachable, even when the SITE_URL constant in
@@ -468,7 +468,7 @@ Payout: <strong>{{payout}}</strong> &nbsp;|&nbsp; Type: <strong>{{payout_type}}<
     }
 
     public static function sendPasswordReset(array $user, string $token): bool {
-        $siteName = setting('site_name', 'eliteali.com');
+        $siteName = setting('site_name', 'mailszo.com');
 
         $base = defined('SITE_URL') ? trim((string)SITE_URL) : '';
         if ($base === '') {

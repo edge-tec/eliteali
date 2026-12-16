@@ -191,7 +191,7 @@ class SeoManager {
         $pageMeta = self::getPageMeta($uri);
         $settings = self::getSettings();
 
-        $finalTitle = !empty($pageMeta['seo_title']) ? $pageMeta['seo_title'] : SeoMetaGenerator::generateTitle($pageTitle, self::getSetting('brand_name', 'eliteali.com'));
+        $finalTitle = !empty($pageMeta['seo_title']) ? $pageMeta['seo_title'] : SeoMetaGenerator::generateTitle($pageTitle, self::getSetting('brand_name', 'mailszo.com'));
         $finalDesc = !empty($pageMeta['meta_description']) ? $pageMeta['meta_description'] : SeoMetaGenerator::generateDescription($pageDescription);
         $finalCanonical = !empty($pageMeta['canonical_url']) ? $pageMeta['canonical_url'] : SeoMetaGenerator::generateCanonical($uri);
         $finalRobots = !empty($pageMeta['robots']) ? $pageMeta['robots'] : self::getSetting('default_robots', 'index, follow');
@@ -200,7 +200,7 @@ class SeoManager {
         $twTags = SeoMetaGenerator::generateTwitterCard(array_merge($pageMeta, ['seo_title' => $finalTitle, 'meta_description' => $finalDesc]));
 
         // Output tags
-        echo '<!-- Enterprise SEO Engine by eliteali.com -->' . "\n";
+        echo '<!-- Enterprise SEO Engine by mailszo.com -->' . "\n";
         echo '<title>' . htmlspecialchars($finalTitle, ENT_QUOTES, 'UTF-8') . '</title>' . "\n";
         echo '<meta name="description" content="' . htmlspecialchars($finalDesc, ENT_QUOTES, 'UTF-8') . '">' . "\n";
         if (!empty($pageMeta['focus_keyword'])) {
