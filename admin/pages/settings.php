@@ -1455,12 +1455,12 @@ function testGlobalPostback() {
       <div class="form-row">
         <div class="form-group">
           <label>Copyright Text</label>
-          <input type="text" name="footer_copyright" class="form-control" value="<?= e(s('footer_copyright')) ?>" placeholder="EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network">
+          <input type="text" name="footer_copyright" class="form-control" value="<?= e(s('footer_copyright')) ?>" placeholder="All Rights Reserved. | mailszo.com CPA Affiliate Network">
           <small style="color:var(--text-muted);font-size:11px">Leave empty for default. Year and site name are prepended automatically.</small>
         </div>
         <div class="form-group">
           <label>Powered By Text</label>
-          <input type="text" name="footer_powered_by" class="form-control" value="<?= e(s('footer_powered_by', 'Powered by EdgeSoft Ltd')) ?>" placeholder="Powered by EdgeSoft Ltd">
+          <input type="text" name="footer_powered_by" class="form-control" value="<?= e(s('footer_powered_by', '')) ?>" placeholder="">
           <small style="color:var(--text-muted);font-size:11px">Leave empty to hide.</small>
         </div>
       </div>

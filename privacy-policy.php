@@ -7,7 +7,7 @@ if (file_exists(__DIR__ . '/config.php')) {
     $logoPath      = setting('logo_path', '');
     $loginLogoPath = setting('login_logo_path', '');
     $faviconPath   = setting('favicon_path', '/assets/img/favicon.png?v=20261206');
-    $footerCopyright   = setting('footer_copyright', 'EdgeSoft Ltd. All Rights Reserved. | ' . strtolower($siteName) . ' CPA Affiliate Network');
+    $footerCopyright   = setting('footer_copyright', 'All Rights Reserved. | ' . strtolower($siteName) . ' CPA Affiliate Network');
     $footerPoweredBy   = setting('footer_powered_by', '');
     $landingCookieTheme = in_array($_COOKIE['pref_theme'] ?? '', ['dark','light']) ? $_COOKIE['pref_theme'] : null;
     $landingGlobalDefault = in_array(setting('default_theme','dark'), ['dark','light']) ? setting('default_theme','dark') : 'dark';
@@ -15,7 +15,7 @@ if (file_exists(__DIR__ . '/config.php')) {
 } else {
     $siteName = 'mailszo.com'; $siteUrl = ''; $logoPath = ''; $loginLogoPath = '';
     $faviconPath = '';
-    $footerCopyright = 'EdgeSoft Ltd. All Rights Reserved. | mailszo.com CPA Affiliate Network';
+    $footerCopyright = 'All Rights Reserved. | mailszo.com CPA Affiliate Network';
     $footerPoweredBy = '';
     $landingTheme = 'dark';
 }

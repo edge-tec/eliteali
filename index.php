@@ -1137,33 +1137,209 @@ $isAdvertiser = $regRole === 'advertiser';
 
 $loginLogo = setting('login_logo_path', '');
 $favicon = setting('favicon_path', '/assets/img/favicon.png?v=20261206');
-// Cookie overrides DB default (set instantly by JS on toggle)
-$cookieTheme = in_array($_COOKIE['pref_theme'] ?? '', ['dark','light']) ? $_COOKIE['pref_theme'] : null;
-$globalDefaultTheme = in_array(setting('default_theme', 'dark'), ['dark','light']) ? setting('default_theme', 'dark') : 'dark';
-$defaultTheme = $cookieTheme ?? $globalDefaultTheme;
+$authSiteName = setting('site_name', 'MAILSZO');
+$authBrand = strtoupper(preg_replace('/\.com$/i', '', $authSiteName));
 ?>
 <!DOCTYPE html>
-<html lang="en" data-theme="<?= e($defaultTheme) ?>">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title><?= e(setting('site_name', 'mailszo.com')) ?> – <?= $showRegister ? 'Register' : 'Sign In' ?></title>
+<title><?= e($authBrand) ?> – <?= $showRegister ? 'Register' : 'Sign In' ?></title>
 <?php if ($favicon): ?><link rel="icon" href="<?= e($favicon) ?>"><?php else: ?><link rel="icon" type="image/png" href="/assets/img/favicon.png?v=20261206">
 <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=20261206"><?php endif; ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/style.css?v=5.1">
+<style>
+:root{
+  --primary:#2563eb;
+  --purple-light:#2563eb;
+  --text-muted:#64748b;
+  --border:rgba(15,23,42,0.10);
+}
+*{box-sizing:border-box}
+body.auth-body{
+  margin:0;min-height:100dvh;
+  font-family:'Inter','Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  color:#0f172a;
+  background:
+    radial-gradient(ellipse 60% 50% at 10% 8%, rgba(191,219,254,0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 48% at 92% 90%, rgba(199,210,254,0.50) 0%, transparent 65%),
+    #f8faff;
+  display:flex;align-items:center;justify-content:center;
+  padding:28px 18px;
+}
+.auth-shell{
+  width:100%;max-width:980px;
+  background:#ffffff;
+  border:1px solid rgba(15,23,42,0.08);
+  border-radius:24px;
+  box-shadow:0 30px 70px -20px rgba(11,19,43,0.18), 0 6px 20px -6px rgba(37,99,235,0.08);
+  overflow:hidden;
+  display:grid;grid-template-columns:1fr;
+}
+.auth-shell.is-register{max-width:680px}
+.auth-brand-pane{
+  display:none;
+  background:linear-gradient(155deg,#0b132b 0%,#172554 52%,#2563eb 100%);
+  color:#fff;padding:44px 40px;position:relative;overflow:hidden;
+  flex-direction:column;justify-content:space-between;
+}
+.auth-brand-pane::before{
+  content:'';position:absolute;top:-90px;right:-70px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(99,102,241,0.42) 0%,transparent 70%);pointer-events:none;
+}
+.auth-brand-pane::after{
+  content:'';position:absolute;bottom:-100px;left:-60px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(56,189,248,0.28) 0%,transparent 70%);pointer-events:none;
+}
+.auth-pane-logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;position:relative;z-index:1}
+.auth-pane-logo span{font-family:'Plus Jakarta Sans',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.02em}
+.auth-pane-copy{position:relative;z-index:1;margin:36px 0}
+.auth-pane-copy h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:30px;font-weight:800;line-height:1.15;letter-spacing:-0.025em;margin:0 0 14px;color:#fff}
+.auth-pane-copy p{font-size:14.5px;color:#cbd5e1;line-height:1.68;margin:0 0 26px}
+.auth-perks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.auth-perks li{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#e2e8f0;font-weight:500}
+.auth-perk-dot{
+  width:22px;height:22px;border-radius:50%;background:rgba(16,185,129,0.20);border:1px solid rgba(52,211,153,0.45);
+  color:#34d399;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;
+}
+.auth-pane-stats{
+  position:relative;z-index:1;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:10px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);
+  border-radius:14px;padding:14px 16px;backdrop-filter:blur(10px);
+}
+.auth-pane-stats strong{display:block;font-family:'Plus Jakarta Sans',sans-serif;font-size:18px;font-weight:800;color:#fff}
+.auth-pane-stats span{font-size:11.5px;color:#bfdbfe}
+
+.auth-form-pane{padding:36px 34px;background:#ffffff}
+.auth-back{
+  display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;
+  color:#64748b;text-decoration:none;margin-bottom:22px;transition:color .2s;
+}
+.auth-back:hover{color:#2563eb}
+.auth-head{margin-bottom:24px}
+.auth-mobile-brand{display:inline-flex;align-items:center;gap:9px;margin-bottom:14px}
+.auth-mobile-brand span{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;color:#0b132b;letter-spacing:-0.02em}
+.auth-head h1{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:800;
+  letter-spacing:-0.025em;color:#0b132b;margin:0 0 6px;background:none;-webkit-text-fill-color:#0b132b;
+}
+.auth-head p{font-size:14px;color:#64748b;margin:0}
+
+.auth-form-pane .form-group{margin-bottom:16px}
+.auth-form-pane label{display:block;font-size:13px;font-weight:600;color:#334155;margin-bottom:6px}
+.auth-form-pane .form-control,
+.auth-form-pane .form-select,
+.auth-form-pane textarea.form-control{
+  width:100%;padding:11px 14px;border-radius:11px;
+  background:#f8fafc!important;color:#0f172a!important;
+  border:1px solid #cbd5e1!important;font-size:14px;
+  transition:border-color .2s, box-shadow .2s, background-color .2s;
+  outline:none;
+}
+.auth-form-pane .form-control::placeholder{color:#94a3b8}
+.auth-form-pane .form-control:focus,
+.auth-form-pane .form-select:focus,
+.auth-form-pane textarea.form-control:focus{
+  background:#ffffff!important;border-color:#2563eb!important;
+  box-shadow:0 0 0 4px rgba(37,99,235,0.12)!important;
+}
+.pw-wrap{position:relative}
+.pw-wrap .form-control{padding-right:44px}
+.pw-eye{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  background:transparent;border:none;color:#64748b;cursor:pointer;
+  padding:4px 6px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;
+}
+.pw-eye:hover{color:#2563eb}
+.auth-submit{
+  width:100%;padding:13px 20px;border:none;border-radius:11px;cursor:pointer;
+  background:linear-gradient(135deg,#2563eb 0%,#4f46e5 100%)!important;
+  color:#fff!important;font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;font-weight:700;
+  box-shadow:0 10px 24px -6px rgba(37,99,235,0.52);
+  transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease;
+}
+.auth-submit:hover{transform:translateY(-2px);box-shadow:0 16px 30px -6px rgba(37,99,235,0.58)}
+.auth-alt-links{
+  text-align:center;margin-top:20px;font-size:13.5px;color:#64748b;
+  display:flex;flex-direction:column;gap:8px;
+}
+.auth-alt-links a{color:#2563eb;font-weight:600;text-decoration:none}
+.auth-alt-links a:hover{text-decoration:underline}
+.auth-footer{
+  text-align:center;margin-top:24px;padding-top:18px;
+  border-top:1px solid rgba(15,23,42,0.08);
+  font-size:12px;color:#94a3b8;
+}
+.auth-form-pane .alert{border-radius:11px;font-size:13.5px;margin-bottom:16px}
+.auth-form-pane .alert-danger{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca}
+.auth-form-pane .alert-warning{background:#fffbeb;color:#b45309;border:1px solid #fde68a}
+.auth-form-pane .alert-success{background:#ecfdf5;color:#047857;border:1px solid #a7f3d0}
+.auth-form-pane .alert-info{background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe}
+@media (min-width:860px){
+  .auth-shell:not(.is-register){grid-template-columns:0.95fr 1.05fr}
+  .auth-shell:not(.is-register) .auth-brand-pane{display:flex}
+  .auth-shell:not(.is-register) .auth-mobile-brand{display:none}
+  .auth-form-pane{padding:44px 42px}
+}
+@media (max-width:640px){
+  body.auth-body{padding:16px 12px}
+  .auth-form-pane{padding:26px 20px}
+}
+</style>
 </head>
-<body class="theme-<?= e($defaultTheme) ?>">
-<div class="login-page" style="align-items:<?= $showRegister ? 'flex-start' : 'center' ?>;padding:<?= $showRegister ? '32px 24px' : '24px' ?>">
-  <div class="login-card" style="<?= $showRegister ? 'max-width:580px;' : '' ?>">
-    <div class="login-logo">
+<body class="auth-body theme-light">
+<div class="auth-shell <?= $showRegister ? 'is-register' : '' ?>">
+  <?php if (!$showRegister): ?>
+  <aside class="auth-brand-pane">
+    <a href="/" class="auth-pane-logo">
       <?php if ($loginLogo && file_exists($_SERVER['DOCUMENT_ROOT'] . $loginLogo)): ?>
-      <img src="<?= e($loginLogo) ?>" alt="<?= e(setting('site_name','mailszo.com')) ?>" style="max-height:60px;margin-bottom:12px">
+        <img src="<?= e($loginLogo) ?>" alt="<?= e($authBrand) ?>" style="max-height:38px;filter:brightness(0) invert(1)">
       <?php else: ?>
-      <h1><?= e(setting('site_name', 'mailszo.com')) ?></h1>
+        <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <path d="M4 28V9.5C4 7.6 6.2 6.6 7.7 7.8L18 16.5L28.3 7.8C29.8 6.6 32 7.6 32 9.5V28H26.2V16.8L18 23.6L9.8 16.8V28H4Z" fill="#60a5fa"/>
+        </svg>
+        <span><?= e($authBrand) ?></span>
       <?php endif; ?>
-      <p><?= $showRegister ? ($isAdvertiser ? 'Apply for an advertiser account' : 'Create your account') : 'Welcome back! Sign in to continue' ?></p>
+    </a>
+
+    <div class="auth-pane-copy">
+      <h2>Your Traffic.<br>Your Growth.<br>Your Earnings.</h2>
+      <p>Sign in to manage high-converting global offers, monitor real-time S2S conversions, and withdraw weekly payouts effortlessly.</p>
+      <ul class="auth-perks">
+        <li><span class="auth-perk-dot">&#10003;</span>500+ Direct High-Converting Offers</li>
+        <li><span class="auth-perk-dot">&#10003;</span>Real-Time SubID &amp; S2S Attribution</li>
+        <li><span class="auth-perk-dot">&#10003;</span>Fast Weekly Crypto &amp; Wire Payouts</li>
+      </ul>
+    </div>
+
+    <div class="auth-pane-stats">
+      <div><strong>10,000+</strong><span>Active Affiliates</span></div>
+      <div><strong>150+</strong><span>Global GEOs</span></div>
+    </div>
+  </aside>
+  <?php endif; ?>
+
+  <div class="auth-form-pane">
+    <a href="/" class="auth-back">&larr; Back to Home</a>
+
+    <div class="auth-head">
+      <div class="auth-mobile-brand">
+        <?php if ($loginLogo && file_exists($_SERVER['DOCUMENT_ROOT'] . $loginLogo)): ?>
+          <img src="<?= e($loginLogo) ?>" alt="<?= e($authBrand) ?>" style="max-height:42px">
+        <?php else: ?>
+          <svg width="28" height="28" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M4 28V9.5C4 7.6 6.2 6.6 7.7 7.8L18 16.5L28.3 7.8C29.8 6.6 32 7.6 32 9.5V28H26.2V16.8L18 23.6L9.8 16.8V28H4Z" fill="#2563eb"/>
+          </svg>
+          <span><?= e($authBrand) ?></span>
+        <?php endif; ?>
+      </div>
+      <h1><?= $showRegister ? ($isAdvertiser ? 'Advertiser Application' : 'Create Your Account') : 'Welcome Back' ?></h1>
+      <p><?= $showRegister ? ($isAdvertiser ? 'Launch performance campaigns across our global partner network.' : 'Join ' . e($authBrand) . ' free and start monetizing your traffic today.') : 'Sign in to your ' . e($authBrand) . ' partner console to continue.' ?></p>
     </div>
 
     <?php if (!empty($loginError) && $loginError === '__pending__'): ?>
@@ -1194,22 +1370,31 @@ $defaultTheme = $cookieTheme ?? $globalDefaultTheme;
     <?php if (!$showRegister): ?>
     <form method="POST" action="/login" data-loading>
       <div class="form-group">
-        <label>Email or Username</label>
-        <input type="text" name="email" class="form-control" placeholder="Enter email or username" required autofocus value="<?= e($_POST['email'] ?? '') ?>">
+        <label for="loginEmail">Email or Username</label>
+        <input id="loginEmail" type="text" name="email" class="form-control" placeholder="you@company.com or username" required autofocus value="<?= e($_POST['email'] ?? '') ?>">
       </div>
       <div class="form-group">
-        <label>Password <a href="/forgot-password" style="float:right;font-size:12px;color:var(--purple-light);text-decoration:none;margin-top:2px">Forgot password?</a></label>
-        <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+        <label for="loginPass" style="display:flex;justify-content:space-between;align-items:center">
+          <span>Password</span>
+          <a href="/forgot-password" style="font-size:12.5px;color:#2563eb;font-weight:600;text-decoration:none">Forgot password?</a>
+        </label>
+        <div class="pw-wrap">
+          <input id="loginPass" type="password" name="password" class="form-control" placeholder="Enter your password" required>
+          <button type="button" class="pw-eye" aria-label="Toggle password visibility" onclick="var i=document.getElementById('loginPass');i.type=i.type==='password'?'text':'password';">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
       </div>
       <input type="hidden" name="login" value="1">
       <?php if ($turnstileEnabled && $turnstileSiteKey): ?>
       <div class="cf-turnstile" data-sitekey="<?= e($turnstileSiteKey) ?>" style="margin:12px 0"></div>
       <?php endif; ?>
-      <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top:8px">Sign In</button>
+      <button type="submit" class="auth-submit" style="margin-top:8px">Sign In &rarr;</button>
     </form>
-    <p style="text-align:center;margin-top:20px;font-size:13px;color:var(--text-muted)">
-      Don't have an account? <a href="/register<?= $refCode ? '?ref=' . e($refCode) : '' ?>" style="color:var(--purple-light)">Register here</a>
-    </p>
+    <div class="auth-alt-links">
+      <span>Don't have an account? <a href="/register<?= $refCode ? '?ref=' . e($refCode) : '' ?>">Join as Affiliate</a></span>
+      <span>Looking to buy traffic? <a href="/register?role=advertiser">Become an Advertiser</a></span>
+    </div>
 
     <?php else: ?>
     <style>
@@ -1585,29 +1770,11 @@ $defaultTheme = $cookieTheme ?? $globalDefaultTheme;
     </script>
     <?php endif; ?>
 
-    <div style="text-align:center;margin-top:28px;padding-top:20px;border-top:1px solid var(--border)">
-      <p style="font-size:11px;color:var(--text-muted)">&copy; <?= date('Y') ?> <?= e(setting('site_name', 'mailszo.com')) ?>. EdgeSoft Ltd. All Rights Reserved. | <?= e(strtolower(setting('site_name', 'mailszo.com'))) ?> CPA Affiliate Network</p>
+    <div class="auth-footer">
+      &copy; <?= date('Y') ?> <?= e($authBrand) ?>. All Rights Reserved. | <?= e(strtolower($authSiteName)) ?> Performance Affiliate Network
     </div>
   </div>
 </div>
 <script src="/assets/js/app.js"></script>
-<script>
-// ── Login/Register page: sync theme dynamically from localStorage changes ──
-window.addEventListener('storage', function(e) {
-  if (e.key === 'pref-theme' && (e.newValue === 'light' || e.newValue === 'dark')) {
-    document.documentElement.setAttribute('data-theme', e.newValue);
-    document.body.className = document.body.className.replace(/\btheme-\S+/g, '').trim();
-    document.body.classList.add('theme-' + e.newValue);
-    const loginLogo = document.querySelector('.login-logo img');
-    if (loginLogo) loginLogo.style.filter = e.newValue === 'dark' ? 'brightness(0) invert(1)' : '';
-  }
-});
-// Apply logo filter on initial load
-(function() {
-  const theme = document.documentElement.getAttribute('data-theme') || 'dark';
-  const loginLogo = document.querySelector('.login-logo img');
-  if (loginLogo) loginLogo.style.filter = theme === 'dark' ? 'brightness(0) invert(1)' : '';
-})();
-</script>
 </body>
 </html>
