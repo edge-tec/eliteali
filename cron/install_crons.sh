@@ -9,9 +9,9 @@ LOG_DIR="/var/log/edgecash"
 CRON_FILE="/etc/cron.d/edgecash"
 LOGROTATE_FILE="/etc/logrotate.d/edgecash"
 
-# 1. Auto-detect aaPanel PHP CLI binary with pdo_mysql loaded (fallback to /usr/bin/php)
+# 1. Auto-detect PHP CLI binary with pdo_mysql loaded (Hostvra / LiteSpeed / aaPanel / Linux)
 PHP_BIN=""
-for p in /www/server/php/84/bin/php /www/server/php/83/bin/php /www/server/php/82/bin/php /www/server/php/81/bin/php /usr/bin/php; do
+for p in /usr/local/lsws/lsphp84/bin/php /usr/local/lsws/lsphp83/bin/php /usr/local/lsws/lsphp82/bin/php /usr/local/lsws/lsphp81/bin/php /www/server/php/84/bin/php /www/server/php/83/bin/php /www/server/php/82/bin/php /www/server/php/81/bin/php /usr/bin/php8.3 /usr/bin/php8.2 /usr/bin/php8.1 /usr/bin/php; do
     if [ -x "$p" ] && "$p" -m 2>/dev/null | grep -qi "^pdo_mysql$"; then
         PHP_BIN="$p"
         break

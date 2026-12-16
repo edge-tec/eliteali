@@ -1,0 +1,14 @@
+.DS_Store
+*.log
+*.bak
+*.bak.*
+.env
+install/installed.lock
+storage/logs/*
+storage/cache/*
+!storage/.htaccess
+uploads/*
+!uploads/.htaccess
+!uploads/kyc/
+uploads/kyc/*
+!uploads/kyc/.htaccess
