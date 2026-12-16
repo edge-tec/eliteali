@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════
+   CLICKFLARE STYLE THEME — Deep Black / Cyan Neon / Glassmorphism
+═══════════════════════════════════════════ */
+[data-theme-id="clickflare"] {
+  --bg-primary:   #050810;
+  --bg-secondary: #080c18;
+  --bg-tertiary:  #0d1221;
+  --bg-card:      rgba(8,12,24,.85);
+  --bg-input:     rgba(5,8,16,.9);
+  --bg-sidebar:   rgba(3,5,10,.95);
+
+  --text-primary:   #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted:     #475569;
+
+  --border:       rgba(6,182,212,.2);
+  --border-light: rgba(6,182,212,.08);
+
+  --purple:       #06b6d4;
+  --purple-light: #22d3ee;
+  --green:        #10b981;
+  --red:          #f43f5e;
+  --yellow:       #fbbf24;
+  --orange:       #fb923c;
+  --cyan:         #22d3ee;
+  --pink:         #e879f9;
+
+  --radius:    8px;
+  --radius-sm: 4px;
+
+  --shadow-3d-hover: 0 8px 48px rgba(6,182,212,.25), 0 0 0 1px rgba(6,182,212,.25), inset 0 1px 0 rgba(255,255,255,.05);
+  --glow-purple:     0 0 24px rgba(6,182,212,.5),  0 0 48px rgba(6,182,212,.2);
+  --glow-cyan:       0 0 24px rgba(34,211,238,.5), 0 0 48px rgba(34,211,238,.2);
+}
+
+/* Animated gradient BG */
+@keyframes gradientBG {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Sidebar: glass */
+[data-theme-id="clickflare"] .sidebar {
+  background: rgba(3,5,10,.92);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-right: 1px solid rgba(6,182,212,.15);
+  box-shadow: 4px 0 40px rgba(0,0,0,.7), 0 0 60px rgba(6,182,212,.04);
+}
+[data-theme-id="clickflare"] .sidebar-logo {
+  background: linear-gradient(90deg, #06b6d4, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+}
+
+[data-theme-id="clickflare"] .nav-item.active .nav-link,
+[data-theme-id="clickflare"] .nav-link.active {
+  background: rgba(6,182,212,.1);
+  color: #22d3ee;
+  border-left: 2px solid #06b6d4;
+  box-shadow: inset 0 0 30px rgba(6,182,212,.06), 0 0 16px rgba(6,182,212,.1);
+  text-shadow: 0 0 12px rgba(6,182,212,.6);
+}
+[data-theme-id="clickflare"] .nav-link:hover { background: rgba(6,182,212,.06); color: #22d3ee; }
+[data-theme-id="clickflare"] .nav-link svg { filter: drop-shadow(0 0 4px rgba(6,182,212,.5)); }
+
+/* Topbar */
+[data-theme-id="clickflare"] .topbar {
+  background: rgba(5,8,16,.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(6,182,212,.15);
+  box-shadow: 0 2px 24px rgba(0,0,0,.5), 0 0 40px rgba(6,182,212,.03);
+}
+
+/* Cards: crisp dark surface without mobile backdrop-filter corruption */
+[data-theme-id="clickflare"] .card {
+  background: rgba(8,12,24,.92);
+  border: 1px solid rgba(6,182,212,.15);
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0,0,0,.5), inset 0 1px 0 rgba(6,182,212,.08);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme-id="clickflare"] .card:hover {
+    border-color: rgba(6,182,212,.35);
+    box-shadow: 0 8px 48px rgba(6,182,212,.18), 0 0 0 1px rgba(6,182,212,.2), inset 0 1px 0 rgba(6,182,212,.12);
+  }
+}
+[data-theme-id="clickflare"] .card-header {
+  background: rgba(6,182,212,.05);
+  border-bottom: 1px solid rgba(6,182,212,.12);
+}
+
+/* Primary button: cyan neon */
+[data-theme-id="clickflare"] .btn-primary {
+  background: linear-gradient(135deg, #0891b2 0%, #06b6d4 50%, #22d3ee 100%);
+  border: none;
+  box-shadow: 0 4px 0 rgba(0,0,0,.4), 0 0 20px rgba(6,182,212,.3);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme-id="clickflare"] .btn-primary:hover {
+    box-shadow: 0 6px 0 rgba(0,0,0,.4), 0 0 40px rgba(6,182,212,.55), 0 0 80px rgba(6,182,212,.2);
+    transform: translateY(-2px);
+  }
+}
+
+/* Stat widgets: glass + neon bottom */
+[data-theme-id="clickflare"] .stat-widget {
+  background: rgba(8,12,24,.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(6,182,212,.15);
+  border-bottom: 2px solid #06b6d4;
+  box-shadow: 0 4px 24px rgba(0,0,0,.4), inset 0 1px 0 rgba(6,182,212,.06);
+}
+[data-theme-id="clickflare"] .stat-widget:hover {
+  box-shadow: 0 8px 40px rgba(6,182,212,.22), 0 0 0 1px rgba(6,182,212,.25);
+  border-color: rgba(6,182,212,.3);
+}
+[data-theme-id="clickflare"] .stat-value { color: #22d3ee; text-shadow: 0 0 16px rgba(6,182,212,.5); }
+
+/* Tables */
+[data-theme-id="clickflare"] .data-table {
+  background: transparent;
+}
+[data-theme-id="clickflare"] .data-table th {
+  background: rgba(6,182,212,.06);
+  color: #22d3ee;
+  font-size: 10px;
+  letter-spacing: .1em;
+  border-bottom: 1px solid rgba(6,182,212,.2);
+  text-shadow: 0 0 8px rgba(6,182,212,.4);
+}
+[data-theme-id="clickflare"] .data-table tbody tr:hover {
+  background: rgba(6,182,212,.05);
+  box-shadow: 0 2px 16px rgba(6,182,212,.1);
+}
+
+/* Forms */
+[data-theme-id="clickflare"] .form-control,
+[data-theme-id="clickflare"] .form-select {
+  background: rgba(5,8,16,.92);
+  border-color: rgba(6,182,212,.2);
+}
+[data-theme-id="clickflare"] .form-control:focus,
+[data-theme-id="clickflare"] .form-select:focus {
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6,182,212,.2), 0 0 20px rgba(6,182,212,.2);
+}
+
+/* Badges: neon */
+[data-theme-id="clickflare"] .badge-active,
+[data-theme-id="clickflare"] .badge-approved {
+  box-shadow: 0 0 8px rgba(16,185,129,.4);
+  text-shadow: 0 0 6px rgba(16,185,129,.6);
+}
+
+/* Green numbers in tables */
+[data-theme-id="clickflare"] .text-success,
+[data-theme-id="clickflare"] .fw-600 { text-shadow: 0 0 8px rgba(16,185,129,.3); }
+
+/* Page title glow */
+[data-theme-id="clickflare"] .page-header h1 {
+  text-shadow: 0 0 24px rgba(6,182,212,.3), 0 2px 8px rgba(0,0,0,.5);
+}

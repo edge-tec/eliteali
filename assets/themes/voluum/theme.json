@@ -1,0 +1,8 @@
+{
+  "id": "voluum",
+  "name": "Voluum Style",
+  "description": "Data-dense dark theme with electric blue accents, inspired by Voluum",
+  "preview_gradient": "linear-gradient(135deg,#0a0f1a,#111827)",
+  "accent_color": "#2563eb",
+  "font": "Inter"
+}

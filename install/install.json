@@ -1,0 +1,65 @@
+{
+  "_comment": "eliteali.com Auto-Install Configuration. Fill in all required fields then run: php install/auto_install.php OR visit /install/auto_install.php",
+
+  "site": {
+    "name": "eliteali.com",
+    "url": "http://localhost",
+    "timezone": "UTC",
+    "currency": "USD"
+  },
+
+  "database": {
+    "host": "localhost",
+    "port": 3306,
+    "name": "edgecash",
+    "username": "root",
+    "password": "",
+    "charset": "utf8mb4",
+    "prefix": ""
+  },
+
+  "admin": {
+    "username": "admin",
+    "email": "admin@example.com",
+    "password": "Admin@123456",
+    "first_name": "Super",
+    "last_name": "Admin"
+  },
+
+  "settings": {
+    "min_payout": "50",
+    "require_affiliate_approval": true,
+    "auto_approve_conversions": false,
+    "auto_hide_conversions": false,
+    "fraud_vpn": true,
+    "fraud_bot": true,
+    "fraud_duplicate": true,
+    "fraud_duplicate_window": "24",
+    "proxycheck_key": "",
+    "iphub_key": ""
+  },
+
+  "smtp": {
+    "host": "",
+    "port": 587,
+    "username": "",
+    "password": "",
+    "from_email": "",
+    "from_name": "",
+    "encryption": "tls"
+  },
+
+  "demo_data": {
+    "enabled": false,
+    "affiliates": 3,
+    "advertisers": 2,
+    "offers": 5
+  },
+
+  "options": {
+    "overwrite_existing": false,
+    "backup_existing_config": true,
+    "run_migrations": true,
+    "set_file_permissions": true
+  }
+}

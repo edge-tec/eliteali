@@ -1,0 +1,174 @@
+/* ═══════════════════════════════════════════
+   BINOM STYLE THEME — Near-Black / Neon Green / Terminal Power-User
+═══════════════════════════════════════════ */
+[data-theme-id="binom"] {
+  --bg-primary:   #060708;
+  --bg-secondary: #0a0c0e;
+  --bg-tertiary:  #0f1113;
+  --bg-card:      #0a0c0e;
+  --bg-input:     #060708;
+  --bg-sidebar:   #040506;
+
+  --text-primary:   #d4f7dc;
+  --text-secondary: #6b8f71;
+  --text-muted:     #3a5c3f;
+
+  --border:       rgba(0,200,83,.15);
+  --border-light: rgba(0,200,83,.07);
+
+  --purple:       #00c853;
+  --purple-light: #69f0ae;
+  --green:        #00c853;
+  --red:          #ff5252;
+  --yellow:       #ffd740;
+  --orange:       #ff6d00;
+  --cyan:         #18ffff;
+  --pink:         #e040fb;
+
+  --radius:    2px;
+  --radius-sm: 1px;
+
+  --shadow-3d-hover: 0 8px 32px rgba(0,200,83,.2), 0 0 0 1px rgba(0,200,83,.3);
+  --glow-purple:     0 0 16px rgba(0,200,83,.5), 0 0 32px rgba(0,200,83,.2);
+}
+
+/* Global font override */
+[data-theme-id="binom"] body,
+[data-theme-id="binom"] .data-table,
+[data-theme-id="binom"] .form-control {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: 12px;
+}
+
+/* Terminal cursor blink on active nav */
+@keyframes termBlink { 0%,100%{opacity:1}50%{opacity:0} }
+
+/* Sidebar: dark terminal */
+[data-theme-id="binom"] .sidebar {
+  background: #040506;
+  border-right: 1px solid rgba(0,200,83,.2);
+  box-shadow: 4px 0 20px rgba(0,0,0,.8);
+}
+[data-theme-id="binom"] .sidebar-logo {
+  color: #00c853;
+  font-family: monospace;
+  letter-spacing: .12em;
+  text-shadow: 0 0 12px rgba(0,200,83,.7);
+}
+[data-theme-id="binom"] .nav-section-label { color: rgba(0,200,83,.4); font-size: 9px; letter-spacing: .15em; }
+
+[data-theme-id="binom"] .nav-item.active .nav-link,
+[data-theme-id="binom"] .nav-link.active {
+  background: rgba(0,200,83,.08);
+  color: #69f0ae;
+  border-left: 2px solid #00c853;
+  text-shadow: 0 0 8px rgba(0,200,83,.7);
+}
+[data-theme-id="binom"] .nav-link:hover { background: rgba(0,200,83,.05); color: #69f0ae; }
+
+/* Topbar */
+[data-theme-id="binom"] .topbar {
+  background: #040506;
+  border-bottom: 1px solid rgba(0,200,83,.15);
+  box-shadow: 0 1px 16px rgba(0,0,0,.6);
+}
+
+/* Cards: minimal, terminal boxes */
+[data-theme-id="binom"] .card {
+  background: #0a0c0e;
+  border: 1px solid rgba(0,200,83,.12);
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.6);
+}
+[data-theme-id="binom"] .card:hover {
+  border-color: rgba(0,200,83,.4);
+  box-shadow: 0 4px 24px rgba(0,200,83,.15);
+}
+[data-theme-id="binom"] .card-header {
+  background: rgba(0,200,83,.05);
+  border-bottom: 1px solid rgba(0,200,83,.15);
+  font-family: monospace;
+  font-size: 11px;
+  letter-spacing: .06em;
+  color: #69f0ae;
+}
+
+/* Primary button: terminal green */
+[data-theme-id="binom"] .btn-primary {
+  background: transparent;
+  border: 1px solid #00c853;
+  color: #00c853;
+  text-shadow: 0 0 8px rgba(0,200,83,.7);
+  box-shadow: 0 0 0 0 rgba(0,200,83,0), inset 0 0 0 rgba(0,200,83,0);
+  border-radius: 2px;
+  font-family: monospace;
+  letter-spacing: .05em;
+  transition: all .15s ease;
+}
+[data-theme-id="binom"] .btn-primary:hover {
+  background: rgba(0,200,83,.12);
+  box-shadow: 0 0 20px rgba(0,200,83,.4), inset 0 0 12px rgba(0,200,83,.05);
+  color: #69f0ae;
+  transform: translateY(-1px);
+}
+
+/* Tables: ultra-compact terminal */
+[data-theme-id="binom"] .data-table th {
+  background: rgba(0,200,83,.06);
+  color: rgba(0,200,83,.7);
+  font-size: 9px;
+  letter-spacing: .12em;
+  padding: 5px 10px;
+  border-bottom: 1px solid rgba(0,200,83,.15);
+}
+[data-theme-id="binom"] .data-table td { padding: 5px 10px; font-size: 11px; }
+[data-theme-id="binom"] .data-table tbody tr:hover {
+  background: rgba(0,200,83,.04);
+  box-shadow: inset 0 0 0 1px rgba(0,200,83,.15);
+}
+
+/* Stat widgets */
+[data-theme-id="binom"] .stat-widget {
+  background: #0a0c0e;
+  border: 1px solid rgba(0,200,83,.15);
+  border-radius: 2px;
+}
+[data-theme-id="binom"] .stat-value {
+  color: #00c853;
+  font-size: 28px;
+  text-shadow: 0 0 16px rgba(0,200,83,.6);
+  font-family: monospace;
+}
+[data-theme-id="binom"] .stat-widget:hover {
+  border-color: rgba(0,200,83,.4);
+  box-shadow: 0 0 24px rgba(0,200,83,.15);
+}
+
+/* Forms */
+[data-theme-id="binom"] .form-control,
+[data-theme-id="binom"] .form-select {
+  background: #060708;
+  border: 1px solid rgba(0,200,83,.2);
+  border-radius: 2px;
+  font-family: monospace;
+  color: #d4f7dc;
+}
+[data-theme-id="binom"] .form-control:focus,
+[data-theme-id="binom"] .form-select:focus {
+  border-color: #00c853;
+  box-shadow: 0 0 0 2px rgba(0,200,83,.2), 0 0 16px rgba(0,200,83,.15);
+}
+
+/* Badges */
+[data-theme-id="binom"] .badge { border-radius: 1px; font-family: monospace; font-size: 9px; }
+[data-theme-id="binom"] .badge-active { color: #00c853; background: rgba(0,200,83,.1); }
+
+/* Scanline overlay effect */
+[data-theme-id="binom"] .main-content::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,200,83,.008) 2px, rgba(0,200,83,.008) 4px);
+  pointer-events: none;
+  z-index: 9999;
+}

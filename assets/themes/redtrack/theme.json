@@ -1,0 +1,8 @@
+{
+  "id": "redtrack",
+  "name": "RedTrack Style",
+  "description": "Navy blue dark theme with amber/orange accents and rounded cards",
+  "preview_gradient": "linear-gradient(135deg,#0a1628,#0f2040)",
+  "accent_color": "#f97316",
+  "font": "Inter"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "clickflare",
+  "name": "ClickFlare Style",
+  "description": "Deep black with cyan/teal gradient accents, neon glow, glassmorphism cards",
+  "preview_gradient": "linear-gradient(135deg,#050810,#080c18)",
+  "accent_color": "#06b6d4",
+  "font": "Inter"
+}

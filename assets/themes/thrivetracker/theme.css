@@ -1,0 +1,188 @@
+/* ═══════════════════════════════════════════
+   THRIVETRACKER STYLE THEME — Dark Charcoal / Bold Orange / Big Metrics
+═══════════════════════════════════════════ */
+[data-theme-id="thrivetracker"] {
+  --bg-primary:   #1a1a2e;
+  --bg-secondary: #16213e;
+  --bg-tertiary:  #0f3460;
+  --bg-card:      #16213e;
+  --bg-input:     #1a1a2e;
+  --bg-sidebar:   #12122a;
+
+  --text-primary:   #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+
+  --border:       rgba(249,115,22,.2);
+  --border-light: rgba(249,115,22,.08);
+
+  --purple:       #f97316;
+  --purple-light: #fb923c;
+  --green:        #4ade80;
+  --red:          #f87171;
+  --yellow:       #fbbf24;
+  --orange:       #f97316;
+  --cyan:         #22d3ee;
+  --pink:         #f472b6;
+
+  --radius:    12px;
+  --radius-sm: 8px;
+
+  --shadow-3d-hover: 0 12px 48px rgba(249,115,22,.22), 0 4px 16px rgba(0,0,0,.5), 0 0 0 1px rgba(249,115,22,.2);
+  --glow-purple:     0 0 28px rgba(249,115,22,.5), 0 0 56px rgba(249,115,22,.2);
+}
+
+/* Animated gradient sidebar */
+@keyframes sidebarGlow {
+  0%,100% { box-shadow: 4px 0 32px rgba(249,115,22,.15); }
+  50%      { box-shadow: 4px 0 48px rgba(249,115,22,.3); }
+}
+
+/* Sidebar */
+[data-theme-id="thrivetracker"] .sidebar {
+  background: linear-gradient(180deg, #12122a 0%, #1a1a2e 60%, #12122a 100%);
+  border-right: 1px solid rgba(249,115,22,.15);
+  animation: sidebarGlow 6s ease-in-out infinite;
+}
+[data-theme-id="thrivetracker"] .sidebar-logo {
+  background: linear-gradient(135deg, #f97316 0%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  font-size: 20px;
+}
+
+[data-theme-id="thrivetracker"] .nav-item.active .nav-link,
+[data-theme-id="thrivetracker"] .nav-link.active {
+  background: linear-gradient(90deg, rgba(249,115,22,.2), rgba(249,115,22,.05));
+  color: #fb923c;
+  border-left: 3px solid #f97316;
+  border-radius: 0 8px 8px 0;
+  box-shadow: 0 0 16px rgba(249,115,22,.15);
+}
+[data-theme-id="thrivetracker"] .nav-link:hover {
+  background: rgba(249,115,22,.08);
+  color: #fb923c;
+  border-radius: 8px;
+}
+[data-theme-id="thrivetracker"] .nav-section-label { color: rgba(249,115,22,.5); font-size: 9px; letter-spacing: .15em; }
+
+/* Topbar: gradient */
+[data-theme-id="thrivetracker"] .topbar {
+  background: linear-gradient(90deg, #12122a 0%, #1a1a2e 100%);
+  border-bottom: 2px solid rgba(249,115,22,.15);
+  box-shadow: 0 4px 24px rgba(0,0,0,.4);
+}
+
+/* Cards: elevated with gradient top */
+[data-theme-id="thrivetracker"] .card {
+  background: linear-gradient(145deg, #1c2245 0%, #16213e 100%);
+  border: 1px solid rgba(249,115,22,.1);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,.4);
+}
+@media (hover: hover) and (pointer: fine) {
+  [data-theme-id="thrivetracker"] .card:hover {
+    border-color: rgba(249,115,22,.3);
+    box-shadow: 0 12px 48px rgba(249,115,22,.2), 0 4px 16px rgba(0,0,0,.5);
+  }
+}
+[data-theme-id="thrivetracker"] .card-header {
+  background: linear-gradient(90deg, rgba(249,115,22,.12) 0%, rgba(249,115,22,.03) 100%);
+  border-bottom: 1px solid rgba(249,115,22,.15);
+  border-radius: 12px 12px 0 0;
+}
+[data-theme-id="thrivetracker"] .card-title { color: #fb923c; font-weight: 700; }
+
+/* Primary button: bold gradient */
+[data-theme-id="thrivetracker"] .btn-primary {
+  background: linear-gradient(135deg, #f97316 0%, #fbbf24 100%);
+  background-size: 200% 200%;
+  border: none;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 0 24px rgba(249,115,22,.3);
+  color: #fff;
+}
+[data-theme-id="thrivetracker"] .btn-primary:hover {
+  box-shadow: 0 8px 0 rgba(0,0,0,.4), 0 0 40px rgba(249,115,22,.55);
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+}
+[data-theme-id="thrivetracker"] .btn-primary:active {
+  box-shadow: 0 2px 0 rgba(0,0,0,.35);
+  transform: translateY(3px);
+}
+
+/* Stat widgets: BIG metrics */
+[data-theme-id="thrivetracker"] .stat-widget {
+  background: linear-gradient(145deg, #1f2650 0%, #16213e 100%);
+  border: 1px solid rgba(249,115,22,.12);
+  border-radius: 12px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+}
+[data-theme-id="thrivetracker"] .stat-widget::after {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 80px; height: 80px;
+  background: radial-gradient(circle, rgba(249,115,22,.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+[data-theme-id="thrivetracker"] .stat-value {
+  font-size: 36px;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f97316 0%, #fbbf24 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+[data-theme-id="thrivetracker"] .stat-widget:hover {
+  border-color: rgba(249,115,22,.35);
+  box-shadow: 0 12px 40px rgba(249,115,22,.2);
+}
+
+/* Tables */
+[data-theme-id="thrivetracker"] .data-table th {
+  background: rgba(249,115,22,.06);
+  color: #fb923c;
+  font-size: 11px;
+  letter-spacing: .06em;
+  font-weight: 700;
+}
+[data-theme-id="thrivetracker"] .data-table tbody tr:hover {
+  background: rgba(249,115,22,.05);
+  box-shadow: 0 2px 16px rgba(249,115,22,.1);
+}
+
+/* Forms */
+[data-theme-id="thrivetracker"] .form-control,
+[data-theme-id="thrivetracker"] .form-select {
+  background: rgba(26,26,46,.8);
+  border-color: rgba(249,115,22,.2);
+  border-radius: 10px;
+}
+[data-theme-id="thrivetracker"] .form-control:focus,
+[data-theme-id="thrivetracker"] .form-select:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249,115,22,.2), 0 4px 16px rgba(249,115,22,.15);
+}
+
+/* Badges */
+[data-theme-id="thrivetracker"] .badge { border-radius: 20px; font-weight: 700; }
+[data-theme-id="thrivetracker"] .badge-active { box-shadow: 0 0 10px rgba(74,222,128,.3); }
+
+/* Page header: gradient title */
+[data-theme-id="thrivetracker"] .page-header h1 {
+  background: linear-gradient(135deg, #f97316 0%, #fbbf24 60%, #fff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 900;
+  font-size: 26px;
+}

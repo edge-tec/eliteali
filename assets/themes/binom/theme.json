@@ -1,0 +1,8 @@
+{
+  "id": "binom",
+  "name": "Binom Style",
+  "description": "Near-black terminal feel with neon green accents, ultra-compact for power users",
+  "preview_gradient": "linear-gradient(135deg,#060708,#0a0c0e)",
+  "accent_color": "#00c853",
+  "font": "JetBrains Mono, Fira Code, monospace"
+}

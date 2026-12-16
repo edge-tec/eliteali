@@ -1,0 +1,132 @@
+/* ═══════════════════════════════════════════
+   REDTRACK STYLE THEME — Navy Blue / Amber Orange
+═══════════════════════════════════════════ */
+[data-theme-id="redtrack"] {
+  --bg-primary:   #0a1628;
+  --bg-secondary: #0f2040;
+  --bg-tertiary:  #162a52;
+  --bg-card:      #0f2040;
+  --bg-input:     #0a1628;
+  --bg-sidebar:   #071020;
+
+  --text-primary:   #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted:     #64748b;
+
+  --border:       rgba(249,115,22,.15);
+  --border-light: rgba(249,115,22,.07);
+
+  --purple:       #f97316;
+  --purple-light: #fb923c;
+  --green:        #22c55e;
+  --red:          #ef4444;
+  --yellow:       #eab308;
+  --orange:       #f97316;
+  --cyan:         #38bdf8;
+  --pink:         #f472b6;
+
+  --radius:    10px;
+  --radius-sm: 6px;
+
+  --shadow-3d-hover: 0 8px 40px rgba(249,115,22,.2), 0 2px 8px rgba(0,0,0,.5), 0 0 0 1px rgba(249,115,22,.2);
+  --glow-purple:     0 0 20px rgba(249,115,22,.4), 0 0 40px rgba(249,115,22,.15);
+}
+
+/* Sidebar */
+[data-theme-id="redtrack"] .sidebar {
+  background: linear-gradient(180deg, #071020 0%, #0a1628 100%);
+  border-right: 1px solid rgba(249,115,22,.1);
+  box-shadow: 4px 0 24px rgba(0,0,0,.5);
+}
+[data-theme-id="redtrack"] .sidebar-logo { color: #fb923c; font-weight: 800; }
+
+[data-theme-id="redtrack"] .nav-item.active .nav-link,
+[data-theme-id="redtrack"] .nav-link.active {
+  background: linear-gradient(90deg, rgba(249,115,22,.2) 0%, rgba(249,115,22,.05) 100%);
+  color: #fb923c;
+  border-radius: 8px;
+  border-left: 3px solid #f97316;
+}
+[data-theme-id="redtrack"] .nav-link:hover {
+  background: rgba(249,115,22,.08);
+  border-radius: 8px;
+  color: #fb923c;
+}
+
+/* Topbar */
+[data-theme-id="redtrack"] .topbar {
+  background: linear-gradient(90deg, #071020 0%, #0a1628 100%);
+  border-bottom: 1px solid rgba(249,115,22,.12);
+  box-shadow: 0 2px 16px rgba(0,0,0,.4);
+}
+
+/* Cards */
+[data-theme-id="redtrack"] .card {
+  background: linear-gradient(145deg, #0f2040 0%, #0c1a35 100%);
+  border: 1px solid rgba(249,115,22,.1);
+  border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+[data-theme-id="redtrack"] .card:hover {
+  border-color: rgba(249,115,22,.3);
+  box-shadow: 0 8px 32px rgba(249,115,22,.15), 0 2px 8px rgba(0,0,0,.4);
+}
+[data-theme-id="redtrack"] .card-header {
+  background: rgba(249,115,22,.05);
+  border-bottom: 1px solid rgba(249,115,22,.1);
+  border-radius: 10px 10px 0 0;
+}
+
+/* Primary button */
+[data-theme-id="redtrack"] .btn-primary {
+  background: linear-gradient(135deg, #f97316 0%, #ea6c0a 100%);
+  border-color: #f97316;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 rgba(0,0,0,.3), 0 0 0 0 rgba(249,115,22,0);
+}
+[data-theme-id="redtrack"] .btn-primary:hover {
+  background: linear-gradient(135deg, #fb923c 0%, #f97316 100%);
+  box-shadow: 0 6px 0 rgba(0,0,0,.35), 0 0 24px rgba(249,115,22,.4);
+  transform: translateY(-2px);
+}
+
+/* Stat widgets */
+[data-theme-id="redtrack"] .stat-widget {
+  background: linear-gradient(145deg, #0f2040 0%, #0c1a35 100%);
+  border: 1px solid rgba(249,115,22,.12);
+  border-radius: 10px;
+  border-bottom: 3px solid #f97316;
+}
+[data-theme-id="redtrack"] .stat-widget:hover { box-shadow: 0 8px 32px rgba(249,115,22,.2); }
+
+/* Tables */
+[data-theme-id="redtrack"] .data-table th {
+  background: rgba(249,115,22,.05);
+  color: #fb923c;
+  font-size: 11px;
+  letter-spacing: .05em;
+}
+[data-theme-id="redtrack"] .data-table tbody tr:hover { background: rgba(249,115,22,.05); }
+
+/* Badges */
+[data-theme-id="redtrack"] .badge { border-radius: 20px; }
+
+/* Forms */
+[data-theme-id="redtrack"] .form-control,
+[data-theme-id="redtrack"] .form-select {
+  background: rgba(10,22,40,.8);
+  border-color: rgba(249,115,22,.18);
+  border-radius: 8px;
+}
+[data-theme-id="redtrack"] .form-control:focus,
+[data-theme-id="redtrack"] .form-select:focus {
+  border-color: #f97316;
+  box-shadow: 0 0 0 3px rgba(249,115,22,.2), 0 4px 12px rgba(249,115,22,.15);
+}
+
+/* Tabs */
+[data-theme-id="redtrack"] .tab-btn.active {
+  background: linear-gradient(135deg, #f97316 0%, #ea6c0a 100%);
+  color: #fff;
+  border-radius: 6px;
+}

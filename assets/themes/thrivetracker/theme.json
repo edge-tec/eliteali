@@ -1,0 +1,8 @@
+{
+  "id": "thrivetracker",
+  "name": "ThriveTracker Style",
+  "description": "Dark charcoal with bold orange/yellow accents, big metrics, gradient headers",
+  "preview_gradient": "linear-gradient(135deg,#1a1a2e,#16213e)",
+  "accent_color": "#f97316",
+  "font": "Inter"
+}

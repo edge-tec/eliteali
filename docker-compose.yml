@@ -1,0 +1,63 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: edgecash-app
+    restart: always
+    volumes:
+      - .:/var/www/html
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=affscash2
+      - DB_USER=root
+      - DB_PASS=secret
+    depends_on:
+      - db
+    networks:
+      - edgecash-net
+
+  db:
+    image: mysql:8.0
+    container_name: edgecash-db
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=secret
+      - MYSQL_DATABASE=affscash2
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - edgecash-net
+
+  nginx:
+    image: nginx:alpine
+    container_name: edgecash-nginx
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./certbot/www:/var/www/certbot:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+    depends_on:
+      - app
+    networks:
+      - edgecash-net
+
+  certbot:
+    image: certbot/certbot
+    container_name: edgecash-certbot
+    volumes:
+      - ./certbot/www:/var/www/certbot
+      - ./certbot/conf:/etc/letsencrypt
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+
+volumes:
+  db_data:
+
+networks:
+  edgecash-net:
+    driver: bridge
