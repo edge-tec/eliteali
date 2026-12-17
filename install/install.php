@@ -1,16 +1,30 @@
 <?php
+session_start();
+$step = (int)($_GET['step'] ?? 1);
+$receipt = $_SESSION['install_receipt'] ?? null;
+unset($_SESSION['install_receipt']);
+$installed = false;
+
 // Prevent re-running the web installer on an already installed production site
 if (file_exists(__DIR__ . '/../config.php')) {
     require_once __DIR__ . '/../config.php';
-    if (defined('INSTALLED') && INSTALLED === true) {
+    $installed = defined('INSTALLED') && INSTALLED === true;
+    if ($installed && !($step === 3 && $_SERVER['REQUEST_METHOD'] === 'GET' && is_array($receipt))) {
         http_response_code(403);
         exit('mailszo.com is already installed. Remove config.php to reinstall.');
     }
 }
 define('INSTALL_MODE', true);
-session_start();
 
-$step = isset($_GET['step']) ? (int)$_GET['step'] : 1;
+$hasDetails = isset(
+    $_SESSION['install']['admin_user'],
+    $_SESSION['install']['admin_email'],
+    $_SESSION['install']['admin_password']
+);
+if (!$installed && $step !== 1 && !($step === 2 && $hasDetails)) {
+    header('Location: install.php?step=1');
+    exit;
+}
 $error = '';
 $success = '';
 
@@ -69,10 +83,17 @@ if ($step === 2 && $_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach ($defaults as $k => $v) $s->execute([$k, $v]);
 
         $cfg = "<?php\ndefine('DB_HOST', " . var_export($host, true) . ");\ndefine('DB_PORT', " . var_export((int)$port, true) . ");\ndefine('DB_NAME', " . var_export($name, true) . ");\ndefine('DB_USER', " . var_export($user, true) . ");\ndefine('DB_PASS', " . var_export($pass, true) . ");\ndefine('SITE_URL', " . var_export(rtrim($_SESSION['install']['site_url'] ?? '', '/'), true) . ");\ndefine('SITE_NAME', " . var_export($_SESSION['install']['site_name'] ?? 'mailszo.com', true) . ");\ndefine('APP_KEY', " . var_export(bin2hex(random_bytes(32)), true) . ");\ndefine('INSTALLED', true);\n";
-        file_put_contents(dirname(__DIR__) . '/config.php', $cfg);
+        if (file_put_contents(dirname(__DIR__) . '/config.php', $cfg, LOCK_EX) !== strlen($cfg)) {
+            throw new RuntimeException('Could not save config.php. Check directory permissions.');
+        }
         file_put_contents(__DIR__ . '/installed.lock', date('Y-m-d H:i:s'));
 
-        header('Location: install.php?step=3');
+        $_SESSION['install_receipt'] = [
+            'site_url' => $_SESSION['install']['site_url'] ?? '/',
+            'admin_email' => $_SESSION['install']['admin_email'],
+        ];
+        unset($_SESSION['install']);
+        header('Location: install.php?step=3', true, 303);
         exit;
     } catch (Exception $e) {
         $error = $e->getMessage();
@@ -255,10 +276,10 @@ $checks = [
     <p class="sub" style="text-align:center">mailszo.com has been installed successfully.</p>
     <div class="success-detail">
       <p>Login URL</p>
-      <strong><?= htmlspecialchars($_SESSION['install']['site_url'] ?? '/') ?></strong>
+      <strong><?= htmlspecialchars($receipt['site_url'] ?? '/') ?></strong>
       <hr class="divider" style="margin:12px 0">
       <p>Admin Email</p>
-      <strong><?= htmlspecialchars($_SESSION['install']['admin_email'] ?? '') ?></strong>
+      <strong><?= htmlspecialchars($receipt['admin_email'] ?? '') ?></strong>
     </div>
     <div class="alert alert-danger">
       <strong>Security:</strong> Delete or restrict access to the <code>/install</code> directory immediately!
