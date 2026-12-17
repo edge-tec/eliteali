@@ -8,6 +8,47 @@ require_once __DIR__ . '/../core/mailer.php';
 
 $user = requireRole('manager', 'admin');
 
+// Ensure manager tables & columns exist (prevents blank 500 on fresh installs)
+try {
+    $_mdb = db();
+    try { $_mdb->query("SELECT 1 FROM manager_commissions LIMIT 1"); }
+    catch (Throwable $e) {
+        $_mdb->exec("CREATE TABLE IF NOT EXISTS `manager_commissions` (
+          `id` INT NOT NULL AUTO_INCREMENT,
+          `manager_id` INT NOT NULL,
+          `affiliate_id` INT NOT NULL,
+          `conversion_id` INT NOT NULL,
+          `advertiser_revenue` DECIMAL(10,4) NOT NULL DEFAULT 0.0000,
+          `affiliate_payout` DECIMAL(10,4) NOT NULL DEFAULT 0.0000,
+          `net_profit` DECIMAL(10,4) NOT NULL DEFAULT 0.0000,
+          `commission_rate` DECIMAL(5,2) NOT NULL DEFAULT 10.00,
+          `commission_amount` DECIMAL(10,4) NOT NULL DEFAULT 0.0000,
+          `status` ENUM('pending','paid') NOT NULL DEFAULT 'pending',
+          `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (`id`),
+          KEY `manager_id` (`manager_id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    }
+    try { $_mdb->query("SELECT 1 FROM manager_payment_requests LIMIT 1"); }
+    catch (Throwable $e) {
+        $_mdb->exec("CREATE TABLE IF NOT EXISTS `manager_payment_requests` (
+          `id` INT NOT NULL AUTO_INCREMENT,
+          `manager_id` INT NOT NULL,
+          `amount` DECIMAL(15,4) NOT NULL,
+          `method` VARCHAR(50) DEFAULT NULL,
+          `details` TEXT DEFAULT NULL,
+          `status` ENUM('pending','processing','paid','rejected') NOT NULL DEFAULT 'pending',
+          `notes` TEXT DEFAULT NULL,
+          `pdf_path` VARCHAR(255) DEFAULT NULL,
+          `processed_by` INT DEFAULT NULL,
+          `processed_at` DATETIME DEFAULT NULL,
+          `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+          PRIMARY KEY (`id`),
+          KEY `manager_id` (`manager_id`)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    }
+} catch (Throwable $e) {}
+
 $uri = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 $segments = explode('/', $uri);
 $page = $segments[1] ?? '';
@@ -50,8 +91,12 @@ if ($page === 'impersonate' && isset($_GET['id'])) {
     redirect('/manager/affiliates');
 }
 
-if (!empty($_SESSION['require_2fa_enrollment']) && $page !== 'security') {
-    redirect('/manager/security');
+if (!empty($_SESSION['require_2fa_enrollment'])) {
+    if (setting('enforce_2fa_manager', '0') !== '1') {
+        unset($_SESSION['require_2fa_enrollment']);
+    } elseif ($page !== 'security') {
+        redirect('/manager/security');
+    }
 }
 
 // Mark notifications read

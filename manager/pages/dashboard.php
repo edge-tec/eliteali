@@ -236,14 +236,24 @@ if (!empty($mgAffIds)) {
     for ($h = 0; $h < 24; $h++) { $hourlyLabels[] = sprintf('%02d:00', $h); $hourlyClicks[] = 0; }
 }
 
-$s = $db->prepare("SELECT COUNT(*) FROM users WHERE manager_id=?"); $s->execute([$mgId]); $totalAffs = (int)$s->fetchColumn();
-$s = $db->prepare("SELECT COALESCE(SUM(commission_amount),0) FROM manager_commissions WHERE manager_id=?"); $s->execute([$mgId]); $totalComm = (float)$s->fetchColumn();
-$s = $db->prepare("SELECT COALESCE(SUM(commission_amount),0) FROM manager_commissions WHERE manager_id=? AND status='pending'"); $s->execute([$mgId]); $pendingComm = (float)$s->fetchColumn();
-$s = $db->prepare("SELECT COALESCE(SUM(commission_amount),0) FROM manager_commissions WHERE manager_id=? AND DATE(created_at)>=DATE_SUB(CURDATE(),INTERVAL 30 DAY)"); $s->execute([$mgId]); $monthComm = (float)$s->fetchColumn();
+$totalAffs = 0; $totalComm = 0.0; $pendingComm = 0.0; $monthComm = 0.0;
+$recentAffs = []; $recentComms = [];
+try {
+    $s = $db->prepare("SELECT COUNT(*) FROM users WHERE manager_id=?"); $s->execute([$mgId]); $totalAffs = (int)$s->fetchColumn();
+} catch (Throwable $e) {}
+try {
+    $s = $db->prepare("SELECT COALESCE(SUM(commission_amount),0) FROM manager_commissions WHERE manager_id=?"); $s->execute([$mgId]); $totalComm = (float)$s->fetchColumn();
+    $s = $db->prepare("SELECT COALESCE(SUM(commission_amount),0) FROM manager_commissions WHERE manager_id=? AND status='pending'"); $s->execute([$mgId]); $pendingComm = (float)$s->fetchColumn();
+    $s = $db->prepare("SELECT COALESCE(SUM(commission_amount),0) FROM manager_commissions WHERE manager_id=? AND DATE(created_at)>=DATE_SUB(CURDATE(),INTERVAL 30 DAY)"); $s->execute([$mgId]); $monthComm = (float)$s->fetchColumn();
+} catch (Throwable $e) {}
 $balance = (float)($user['manager_balance'] ?? 0);
 
-$recentAffs = $db->prepare("SELECT u.*, (SELECT COUNT(*) FROM conversions WHERE affiliate_id=u.id AND status='approved') as convs FROM users u WHERE u.manager_id=? ORDER BY u.created_at DESC LIMIT 5"); $recentAffs->execute([$mgId]); $recentAffs = $recentAffs->fetchAll();
-$recentComms = $db->prepare("SELECT mc.*, u.username as affiliate_name, o.name as offer_name FROM manager_commissions mc LEFT JOIN users u ON u.id=mc.affiliate_id LEFT JOIN conversions cv ON cv.id=mc.conversion_id LEFT JOIN offers o ON o.id=cv.offer_id WHERE mc.manager_id=? ORDER BY mc.created_at DESC LIMIT 10"); $recentComms->execute([$mgId]); $recentComms = $recentComms->fetchAll();
+try {
+    $recentAffs = $db->prepare("SELECT u.*, (SELECT COUNT(*) FROM conversions WHERE affiliate_id=u.id AND status='approved') as convs FROM users u WHERE u.manager_id=? ORDER BY u.created_at DESC LIMIT 5"); $recentAffs->execute([$mgId]); $recentAffs = $recentAffs->fetchAll();
+} catch (Throwable $e) { $recentAffs = []; }
+try {
+    $recentComms = $db->prepare("SELECT mc.*, u.username as affiliate_name, o.name as offer_name FROM manager_commissions mc LEFT JOIN users u ON u.id=mc.affiliate_id LEFT JOIN conversions cv ON cv.id=mc.conversion_id LEFT JOIN offers o ON o.id=cv.offer_id WHERE mc.manager_id=? ORDER BY mc.created_at DESC LIMIT 10"); $recentComms->execute([$mgId]); $recentComms = $recentComms->fetchAll();
+} catch (Throwable $e) { $recentComms = []; }
 ?>
 
 <script>
