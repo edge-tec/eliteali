@@ -22,10 +22,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCsrf($_POST['csrf'] ?? '')) {
         $existing->execute([$affId, $url]);
         $already = $existing->fetchColumn();
         if ($already) {
-            flash('success', 'Already shortened: ' . $already);
+            $_SESSION['auto_copy_short_url'] = $already;
+            flash('success', 'Already shortened (copied): ' . $already);
         } else {
             $short = shortenUrl($url, $affId);
-            flash($short ? 'success' : 'danger', $short ? 'URL shortened: ' . $short : 'Failed to shorten URL. Please try again.');
+            if ($short) {
+                $_SESSION['auto_copy_short_url'] = $short;
+                flash('success', 'URL shortened & copied: ' . $short);
+            } else {
+                flash('danger', 'Failed to shorten URL. Please try again.');
+            }
         }
     }
     redirect($_returnTo);

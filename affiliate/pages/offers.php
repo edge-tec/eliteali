@@ -708,6 +708,24 @@ function generateShort() {
       if (d.short) {
         out.value = d.short;
         out.style.borderColor = 'var(--green)';
+        const markCopied = () => {
+          btn.innerHTML = '✓ Copied!';
+          setTimeout(() => { btn.innerHTML = orig; }, 2200);
+        };
+        const fallbackCopy = () => {
+          try {
+            out.focus();
+            out.select();
+            out.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            markCopied();
+          } catch (e) {}
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(d.short).then(markCopied).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
       } else {
         out.value = '';
         out.placeholder = 'Failed: ' + (d.error || 'unknown error');
@@ -721,7 +739,10 @@ function generateShort() {
       out.placeholder = 'Network error — ' + err.message;
       out.style.borderColor = 'var(--red)';
     })
-    .finally(() => { btn.disabled = false; btn.innerHTML = orig; });
+    .finally(() => {
+      btn.disabled = false;
+      if (btn.innerHTML === 'Shortening…') btn.innerHTML = orig;
+    });
 }
 
 document.querySelectorAll('.lb-param').forEach(i => i.addEventListener('input', updateLbPreview));

@@ -454,6 +454,25 @@ function renderLayout(string $role, string $pageTitle, string $content, array $u
   }
 })();
 </script>
+<?php if (!empty($_SESSION['auto_copy_short_url'])): $autoCopyUrl = $_SESSION['auto_copy_short_url']; unset($_SESSION['auto_copy_short_url']); ?>
+<script>
+(function(){
+  var u = <?= json_encode((string)$autoCopyUrl) ?>;
+  if (!u) return;
+  function fb(){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = u; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, 99999);
+      document.execCommand('copy'); document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(u).catch(fb);
+  } else { fb(); }
+})();
+</script>
+<?php endif; ?>
 </body>
 </html>
 <?php
