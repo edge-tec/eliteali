@@ -78,7 +78,7 @@ $smartlinks = $smartlinks->fetchAll();
           <option value="<?= $c['id'] ?>"
             data-base="<?= e(getTrackingDomain() . '/go/' . $c['id']) ?>"
             data-name="<?= e($c['offer_name']) ?>"
-            data-payout="<?= e(formatMoney($c['payout'])) ?>"
+            data-payout="<?= ($c['payout_type'] ?? '') === 'RevShare' ? 'RevShare' : e(formatMoney($c['payout'])) ?>"
             data-type="<?= e($c['payout_type']) ?>"
             data-geo="<?= e($c['geo_targets']) ?>">
             <?= e($c['offer_name']) ?>

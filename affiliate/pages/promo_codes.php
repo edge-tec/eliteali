@@ -24,7 +24,7 @@ $codes = $st->fetchAll();
         <tr>
           <td class="mono fw-600" style="font-size:15px"><?= e($c['code']) ?></td>
           <td><?= e($c['offer_name'] ?? '#' . $c['offer_id']) ?></td>
-          <td class="mono"><?= $c['commission_type'] === 'fixed' ? formatMoney((float)$c['commission_value']) : ($c['commission_type'] === 'revshare' ? $c['commission_value'] . '%' : formatMoney((float)$c['offer_payout'])) ?></td>
+          <td class="mono"><?= $c['commission_type'] === 'fixed' ? formatMoney((float)$c['commission_value']) : ($c['commission_type'] === 'revshare' ? 'RevShare' : formatMoney((float)$c['offer_payout'])) ?></td>
           <td class="mono"><?= (int)$c['conversion_count'] ?><?= $c['conversion_limit'] ? ' / ' . (int)$c['conversion_limit'] : '' ?></td>
           <td style="font-size:12px"><?= e($c['expires_at'] ?: 'No Expiry') ?></td>
           <td><span class="badge badge-<?= $c['status'] === 'active' ? 'active' : 'paused' ?>"><?= e($c['status']) ?></span></td>

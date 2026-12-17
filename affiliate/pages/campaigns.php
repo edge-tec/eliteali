@@ -87,8 +87,7 @@ try {
         </div>
         <div style="text-align:right">
           <?php if ($isRev): ?>
-            <div style="font-size:22px;font-weight:800;color:var(--green)"><?= $rsPreview > 0 ? formatMoney($rsPreview) : 'RevShare' ?></div>
-            <div style="font-size:11px;color:var(--text-muted)">RevShare payout</div>
+            <div style="font-size:20px;font-weight:800;color:var(--green)">RevShare</div>
           <?php else: ?>
             <div style="font-size:24px;font-weight:800;color:var(--green)"><?= formatMoney($payout) ?></div>
             <div style="font-size:11px;color:var(--text-muted)">per conversion</div>

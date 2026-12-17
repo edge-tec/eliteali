@@ -330,7 +330,7 @@ try {
         <div style="margin-bottom:6px"><span style="color:var(--text-muted);font-weight:600">Payout Type:</span> <span><?= e($offer['payout_type']) ?></span></div>
         <?php endif; ?>
         <?php if ($isRevShareOffer): ?>
-        <div style="margin-bottom:6px"><span style="color:var(--text-muted);font-weight:600">Est. Payout:</span> <span><?= $revSharePreviewPayout > 0 ? formatMoney($revSharePreviewPayout) : 'Dynamic (RevShare)' ?></span></div>
+        <div style="margin-bottom:6px"><span style="color:var(--text-muted);font-weight:600">Payout:</span> <span>RevShare</span></div>
         <?php endif; ?>
         <?php if ($offer['tracking_type']): ?>
         <div style="margin-bottom:6px"><span style="color:var(--text-muted);font-weight:600">Tracking:</span> <span><?= e(ucfirst($offer['tracking_type'])) ?></span></div>
@@ -362,8 +362,7 @@ try {
         <div>
           <div style="color:var(--text-muted);font-weight:600;margin-bottom:3px">PAYOUT</div>
           <?php if ($isRevShareOffer): ?>
-            <div style="color:var(--green);font-size:14px;font-weight:800"><?= $revSharePreviewPayout > 0 ? formatMoney($revSharePreviewPayout) : 'RevShare' ?></div>
-            <div style="font-size:9px;color:var(--text-muted);margin-top:2px">RevShare</div>
+            <div style="color:var(--green);font-size:14px;font-weight:800">RevShare</div>
           <?php else: ?>
             <div style="color:var(--green);font-size:14px;font-weight:800"><?= formatMoney($effPayout) ?></div>
             <?php if ($hasOverride): ?>
