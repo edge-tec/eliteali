@@ -1270,10 +1270,9 @@ updateSecUI();
           <td>
             <?php if (($o['payout_type'] ?? '') === 'RevShare'):
               $rsPct = (float)($o['revshare_percentage'] ?? 0);
-              $rsPay = calculateRevSharePayout((float)($o['revenue'] ?? 0), $rsPct);
             ?>
-              <span class="text-success fw-600"><?= $rsPay > 0 ? formatMoney($rsPay) : formatPercent($rsPct) ?></span>
-              <div style="font-size:10px;color:var(--text-muted)"><?= formatPercent($rsPct) ?> of revenue</div>
+              <span class="text-success fw-600"><?= formatPercent($rsPct) ?></span>
+              <div style="font-size:10px;color:var(--text-muted)">RevShare</div>
             <?php else: ?>
               <span class="text-success fw-600"><?= formatMoney($o['payout']) ?></span>
             <?php endif; ?>
@@ -1353,10 +1352,9 @@ updateSecUI();
         <div>
           <?php if (($o['payout_type'] ?? '') === 'RevShare'):
             $rsPct = (float)($o['revshare_percentage'] ?? 0);
-            $rsPay = calculateRevSharePayout((float)($o['revenue'] ?? 0), $rsPct);
           ?>
-            <div style="font-size:20px;font-weight:800;color:var(--green)"><?= $rsPay > 0 ? formatMoney($rsPay) : formatPercent($rsPct) ?></div>
-            <div style="font-size:10px;color:var(--text-muted)"><?= formatPercent($rsPct) ?> RevShare</div>
+            <div style="font-size:20px;font-weight:800;color:var(--green)"><?= formatPercent($rsPct) ?></div>
+            <div style="font-size:10px;color:var(--text-muted)">RevShare</div>
           <?php else: ?>
             <div style="font-size:20px;font-weight:800;color:var(--green)"><?= formatMoney($o['payout']) ?></div>
             <div style="font-size:10px;color:var(--text-muted)"><?= e($o['payout_type']) ?></div>
