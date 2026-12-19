@@ -953,7 +953,8 @@ class Tracker {
         }
         $offers = $s->fetchAll();
         if (empty($offers)) {
-            return !empty($smartlink['fallback_url']) ? $smartlink['fallback_url'] : null;
+            $fb = normalizeRedirectUrl($smartlink['fallback_url'] ?? '');
+            return $fb !== '' ? $fb : null;
         }
 
         $ip = getClientIP();
@@ -992,7 +993,8 @@ class Tracker {
         }
 
         if (empty($filtered)) {
-            if (!empty($smartlink['fallback_url'])) return $smartlink['fallback_url'];
+            $fb = normalizeRedirectUrl($smartlink['fallback_url'] ?? '');
+            if ($fb !== '') return $fb;
             $filtered = $offers;
         }
 
@@ -1021,18 +1023,28 @@ class Tracker {
         $clickResult = self::processClick($trackParams);
 
         // Build redirect URL
-        $url = $selected['tracking_url'];
-        $url = str_replace('{click_id}', $clickResult['click_id'], $url);
-        $url = str_replace('{affiliate_id}', $smartlink['affiliate_id'], $url);
-        $url = str_replace('{traffic_source}', urlencode($clickResult['traffic_source'] ?? 'Direct'), $url);
-        $url = str_replace('{source}', urlencode($clickResult['traffic_source'] ?? 'Direct'), $url);
-        $url = str_replace('{referer}', urlencode($_SERVER['HTTP_REFERER'] ?? ''), $url);
-        $subs = ['sub1', 'sub2', 'sub3', 'sub4', 'sub5'];
-        foreach ($subs as $sub) {
-            $url = str_replace("{{$sub}}", $params[$sub] ?? '', $url);
-        }
+        $url = (string)($selected['tracking_url'] ?? '');
+        $replacements = [
+            '{click_id}'       => $clickResult['click_id'] ?? '',
+            '{aff_id}'         => $smartlink['affiliate_id'] ?? '',
+            '{affiliate_id}'   => $smartlink['affiliate_id'] ?? '',
+            '{offer_id}'       => $selected['offer_id'] ?? '',
+            '{traffic_source}' => urlencode($clickResult['traffic_source'] ?? 'Direct'),
+            '{source}'         => urlencode($clickResult['traffic_source'] ?? 'Direct'),
+            '{referer}'        => urlencode($_SERVER['HTTP_REFERER'] ?? ''),
+            '{sub1}'           => $params['sub1'] ?? '',
+            '{sub2}'           => $params['sub2'] ?? '',
+            '{sub3}'           => $params['sub3'] ?? '',
+            '{sub4}'           => $params['sub4'] ?? '',
+            '{sub5}'           => $params['sub5'] ?? '',
+            '{country}'        => $geo['country'] ?? '',
+            '{geo}'            => $geo['country'] ?? '',
+            '{device}'         => $uaData['device'] ?? '',
+            '{ip}'             => $ip,
+        ];
+        $url = normalizeRedirectUrl(strtr($url, $replacements));
 
-        return $url;
+        return $url !== '' ? $url : null;
     }
 
     private static function weightedRandom(array $offers): ?array {

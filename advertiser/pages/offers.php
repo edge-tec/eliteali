@@ -27,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && verifyCsrf($_POST['csrf'] ?? '')) {
             trim($_POST['name']),
             trim($_POST['description'] ?? ''),
             trim($_POST['preview_url'] ?? ''),
-            trim($_POST['tracking_url']),
+            normalizeRedirectUrl($_POST['tracking_url'] ?? ''),
             $payoutVal,
             $revenueVal,
             $rsPct,

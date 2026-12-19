@@ -18,25 +18,25 @@ DirectoryIndex index.php index.html
     RewriteRule \.(sql|sh|md|log|bak|env|ini|yml|yaml)$ - [F,L]
 
     # 2. Tracking routes: /go/{slug} and /s/{smartlink}
-    RewriteRule ^go/([a-zA-Z0-9_-]+)/?$ track/index.php?slug=$1 [L,QSA]
-    RewriteRule ^s/([a-zA-Z0-9_-]+)/?$ track/index.php?smartlink=$1 [L,QSA]
+    RewriteRule ^go/([a-zA-Z0-9_-]+)/?$ /track/index.php?slug=$1 [L,QSA]
+    RewriteRule ^s/([a-zA-Z0-9_-]+)/?$ /track/index.php?smartlink=$1 [L,QSA]
 
     # 3. Postback endpoints
-    RewriteRule ^pb/?$ postback/index.php [L,QSA]
-    RewriteRule ^postback/?$ postback/index.php [L,QSA]
+    RewriteRule ^pb/?$ /postback/index.php [L,QSA]
+    RewriteRule ^postback/?$ /postback/index.php [L,QSA]
 
     # 4. REST API
-    RewriteRule ^api/v1/(.*)$ api/index.php?endpoint=$1 [L,QSA]
+    RewriteRule ^api/v1/(.*)$ /api/index.php?endpoint=$1 [L,QSA]
 
     # 5. Panel routing (admin / affiliate / advertiser / manager)
     # Route through root index.php even though these directories exist on disk
     RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteRule ^(admin|affiliate|advertiser|manager)(/.*)?$ index.php [L,QSA]
+    RewriteRule ^(admin|affiliate|advertiser|manager)(/.*)?$ /index.php [L,QSA]
 
     # 6. Front controller catch-all (clean URLs, robots.txt, sitemap.xml, llms.txt)
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^ index.php [L,QSA]
+    RewriteRule ^ /index.php [L,QSA]
 </IfModule>
 
 # Block direct access to sensitive file types (fallback if mod_rewrite unavailable)

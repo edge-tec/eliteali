@@ -15,7 +15,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $affiliateId = (int)($_POST['affiliate_id'] ?? 0) ?: null;
         $type = $_POST['type'] ?? 'custom';
         $rotation = $_POST['rotation'] ?? 'weighted';
-        $fallbackUrl = trim($_POST['fallback_url'] ?? '') ?: null;
+        $fallbackUrl = normalizeRedirectUrl($_POST['fallback_url'] ?? '') ?: null;
         $id = (int)($_POST['id'] ?? 0);
 
         if ($id) {

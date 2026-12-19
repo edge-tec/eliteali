@@ -37,15 +37,51 @@ function db(): PDO {
     
     return $pdo;
 }
+function normalizeRedirectUrl(?string $url): string {
+    $url = trim((string)$url);
+    $url = str_replace(["\r", "\n", "\0"], '', $url);
+    if ($url === '') {
+        return '';
+    }
+    $url = html_entity_decode($url, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+    $url = trim($url);
+    if ($url === '') {
+        return '';
+    }
+    if (preg_match('#^(javascript|data|vbscript):#i', $url)) {
+        return '';
+    }
+    if (!preg_match('#^https?://#i', $url)) {
+        if (strpos($url, '//') === 0) {
+            $url = 'https:' . $url;
+        } else {
+            $url = 'https://' . ltrim($url, '/');
+        }
+    }
+    return $url;
+}
+
 function getTrackingDomain(): string {
-    $domain = setting('global_tracking_domain', '');
-    if ($domain) return rtrim($domain, '/');
+    $domain = trim((string)setting('global_tracking_domain', ''));
+    if ($domain !== '') {
+        $domain = rtrim($domain, '/');
+        if (!preg_match('#^https?://#i', $domain)) {
+            $domain = 'https://' . ltrim($domain, '/');
+        }
+        return $domain;
+    }
     return defined('SITE_URL') ? rtrim(SITE_URL, '/') : '';
 }
 
 function getLandingDomain(): string {
-    $domain = setting('global_landing_domain', '');
-    if ($domain) return rtrim($domain, '/');
+    $domain = trim((string)setting('global_landing_domain', ''));
+    if ($domain !== '') {
+        $domain = rtrim($domain, '/');
+        if (!preg_match('#^https?://#i', $domain)) {
+            $domain = 'https://' . ltrim($domain, '/');
+        }
+        return $domain;
+    }
     return defined('SITE_URL') ? rtrim(SITE_URL, '/') : '';
 }
 

@@ -1,4 +1,31 @@
 <?php
+// ── FAST-PATH TRACKING / POSTBACK / API ROUTING ──
+// Ensures /go/{id}, /s/{slug}, /pb, /postback, and /api/v1/* work reliably on
+// Apache, LiteSpeed, OpenLiteSpeed, Nginx, and PHP built-in server even when
+// web-server rewrite rules forward all non-file requests to index.php.
+$_earlyUri = trim((string)parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/');
+if (file_exists(__DIR__ . '/config.php')) {
+    if (preg_match('#^go/([a-zA-Z0-9_-]+)$#', $_earlyUri, $_m)) {
+        $_GET['slug'] = $_m[1];
+        require __DIR__ . '/track/index.php';
+        exit;
+    }
+    if (preg_match('#^s/([a-zA-Z0-9_-]+)$#', $_earlyUri, $_m)) {
+        $_GET['smartlink'] = $_m[1];
+        require __DIR__ . '/track/index.php';
+        exit;
+    }
+    if ($_earlyUri === 'pb' || $_earlyUri === 'postback') {
+        require __DIR__ . '/postback/index.php';
+        exit;
+    }
+    if (preg_match('#^api/v1/(.*)$#', $_earlyUri, $_m)) {
+        $_GET['endpoint'] = $_m[1];
+        require __DIR__ . '/api/index.php';
+        exit;
+    }
+}
+
 // Hardened session cookie flags before session_start()
 if (session_status() === PHP_SESSION_NONE) {
     $_isHttps = (!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off')

@@ -52,8 +52,8 @@ if ($slug) {
         'twclid' => $input['twclid'] ?? null,
     ];
 
-    $destUrl = Tracker::routeSmartlink($slug, $params);
-    if ($destUrl) {
+    $destUrl = normalizeRedirectUrl(Tracker::routeSmartlink($slug, $params));
+    if ($destUrl !== '') {
         echo json_encode([
             'status' => 'success',
             'type' => 'smartlink',
@@ -62,7 +62,7 @@ if ($slug) {
         exit;
     }
 
-    $fallback = setting('smartlink_fallback', '');
+    $fallback = normalizeRedirectUrl(setting('smartlink_fallback', ''));
     echo json_encode([
         'status' => 'fallback',
         'offer_url' => $fallback ?: null,
@@ -206,10 +206,11 @@ if ($geoBlocked || $devBlocked || $capBlocked || $advTargetBlocked) {
             $params['campaign_id'] = $campaignId;
         } catch (Exception $e) {}
     } elseif ($failover && $failover['type'] === 'url') {
+        $failoverUrl = normalizeRedirectUrl($failover['url'] ?? '');
         echo json_encode([
             'status'       => 'failover_url',
-            'offer_url'    => $failover['url'],
-            'fallback_url' => $failover['url'],
+            'offer_url'    => $failoverUrl ?: null,
+            'fallback_url' => $failoverUrl ?: null,
             'country'      => $geo['country'] ?? '',
             'device'       => $uaData['device'] ?? '',
         ], JSON_UNESCAPED_SLASHES);
@@ -308,12 +309,13 @@ $replacements = [
     '{sub4}'           => $params['sub4'] ?? '',
     '{sub5}'           => $params['sub5'] ?? '',
     '{country}'        => $geo['country'] ?? '',
+    '{geo}'            => $geo['country'] ?? '',
     '{device}'         => $uaData['device'] ?? '',
     '{ip}'             => $ip,
 ];
 
 // Expand query macros
-$url = strtr($url, $replacements);
+$url = normalizeRedirectUrl(strtr($url, $replacements));
 
 // Set attribution cookie
 setcookie('_ac2_' . $campaignId, $result['click_id'], time() + (86400 * 30), '/');

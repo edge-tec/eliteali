@@ -16,15 +16,15 @@ if ($slug) {
         'aff_click_id' => $_GET['click_id'] ?? $_GET['aff_click_id'] ?? $_GET['cid'] ?? null,
     ];
 
-    $url = Tracker::routeSmartlink($slug, $params);
-    if ($url) {
+    $url = normalizeRedirectUrl(Tracker::routeSmartlink($slug, $params));
+    if ($url !== '') {
         header('Location: ' . $url, true, 302);
         exit;
     }
 
     // Fallback
-    $fallback = setting('smartlink_fallback', '');
-    if ($fallback) { header('Location: ' . $fallback); exit; }
+    $fallback = normalizeRedirectUrl(setting('smartlink_fallback', ''));
+    if ($fallback !== '') { header('Location: ' . $fallback, true, 302); exit; }
     http_response_code(404);
     die('No offers available.');
 }
@@ -166,8 +166,13 @@ if ($geoBlocked || $devBlocked || $capBlocked || $advTargetBlocked) {
             $params['campaign_id'] = $campaignId;
         } catch (Exception $e) {}
     } elseif ($failover && $failover['type'] === 'url') {
-        header('Location: ' . $failover['url'], true, 302);
-        exit;
+        $failoverUrl = normalizeRedirectUrl($failover['url'] ?? '');
+        if ($failoverUrl !== '') {
+            header('Location: ' . $failoverUrl, true, 302);
+            exit;
+        }
+        http_response_code(403);
+        die('Offer not available.');
     } else {
         if ($geoBlocked) {
             http_response_code(403);
@@ -234,8 +239,8 @@ if (
         'affiliate_id' => $campaign['affiliate_id'] ?? null,
         'aff_click_id' => $params['aff_click_id'] ?? null,
     ]);
-    $blockRedirect = setting('block_redirect_url', '');
-    if ($blockRedirect) { header('Location: ' . $blockRedirect, true, 302); exit; }
+    $blockRedirect = normalizeRedirectUrl(setting('block_redirect_url', ''));
+    if ($blockRedirect !== '') { header('Location: ' . $blockRedirect, true, 302); exit; }
     http_response_code(403);
     die('Access denied.');
 }
@@ -297,6 +302,7 @@ $replacements = [
     '{sub4}'           => $params['sub4'] ?? '',
     '{sub5}'           => $params['sub5'] ?? '',
     '{country}'        => $geo['country'] ?? '',
+    '{geo}'            => $geo['country'] ?? '',
     '{device}'         => $uaData['device'] ?? '',
     '{ip}'             => $ip,
 ];
@@ -305,7 +311,7 @@ $replacements = [
 // so a malicious visitor can't override system-generated {click_id}, {aff_id}, etc.
 $reservedMacros = ['slug','sub1','sub2','sub3','sub4','sub5','lp','smartlink',
     'source','traffic_source','referer','sub_id_1','sub_id_2','sub_id_3','sub_id_4','sub_id_5',
-    'click_id','aff_id','affiliate_id','offer_id','campaign_id','country','device','ip'];
+    'click_id','aff_id','affiliate_id','offer_id','campaign_id','country','geo','device','ip'];
 foreach ($_GET as $k => $v) {
     if (!in_array($k, $reservedMacros)) {
         $url = str_replace("{{$k}}", urlencode($v), $url);
@@ -313,6 +319,11 @@ foreach ($_GET as $k => $v) {
 }
 
 $url = strtr($url, $replacements);
+$url = normalizeRedirectUrl($url);
+if ($url === '') {
+    http_response_code(404);
+    die('Offer destination URL is not configured.');
+}
 
 // Pass through any extra params from query string
 $extraParams = array_diff_key($_GET, array_flip(['slug', 'smartlink', 'sub1', 'sub2', 'sub3', 'sub4', 'sub5']));

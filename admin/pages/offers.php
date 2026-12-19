@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'offer_type'      => trim($_POST['offer_type'] ?? ''),
             'description'     => trim($_POST['description'] ?? ''),
             'preview_url'     => trim($_POST['preview_url'] ?? ''),
-            'tracking_url'    => trim($_POST['tracking_url'] ?? ''),
+            'tracking_url'    => normalizeRedirectUrl($_POST['tracking_url'] ?? ''),
             'payout'          => $isRevShare ? 0.0 : (float)($_POST['payout'] ?? 0),
             'revenue'         => (float)($_POST['revenue'] ?? 0),
             'revshare_percentage' => $isRevShare ? $rsPercent : 0.0,
@@ -188,7 +188,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'postback_whitelist_ips'  => trim($_POST['postback_whitelist_ips'] ?? ''),
             'direct_tracking_enabled' => isset($_POST['direct_tracking_enabled']) ? 1 : 0,
             'failover_offer_id'       => !empty($_POST['failover_offer_id']) ? (int)$_POST['failover_offer_id'] : null,
-            'failover_url'            => trim($_POST['failover_url'] ?? '') ?: null,
+            'failover_url'            => normalizeRedirectUrl($_POST['failover_url'] ?? '') ?: null,
             'click_daily_cap'         => !empty($_POST['click_daily_cap']) ? (int)$_POST['click_daily_cap'] : null,
         ];
 
@@ -230,7 +230,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $lpWeights = $_POST['lp_weight'] ?? [];
             $lpDefault = (int)($_POST['lp_default'] ?? 0);
             foreach ($lpUrls as $i => $lpUrl) {
-                $lpUrl = trim($lpUrl);
+                $lpUrl = normalizeRedirectUrl($lpUrl);
                 if (!$lpUrl) continue;
                 $w = max(1, min(1000, (int)($lpWeights[$i] ?? 100)));
                 try {
